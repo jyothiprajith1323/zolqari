@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { environmentSiteConfig } from '../../site.config.mjs';
+import identity from '../../../marketplace/metadata.json';
 
 const config = environmentSiteConfig();
 const base = config.base.replace(/\/$/, '') + '/';
@@ -18,7 +19,7 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     expect(response?.ok()).toBe(true);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Intelligence');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(identity.headline[0]);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     if (width <= 860) {
       const menu = page.getByRole('button', { name: 'Menu' });
@@ -122,5 +123,5 @@ test('required routes, canonical URLs and static host headers', async ({ page, r
   expect(headers).toContain('Cache-Control: public, max-age=31536000, immutable');
   const missing = await request.get(base + 'missing-test-page/');
   expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain('Return to Codex Advisor');
+  expect(await missing.text()).toContain(`Return to ${identity.name}`);
 });

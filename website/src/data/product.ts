@@ -1,12 +1,15 @@
 import metadata from '../../../marketplace/metadata.json';
 import policy from './generated/policy.json';
 
-export const product = metadata;
+export const product = {
+  ...metadata,
+  repository: `https://github.com/${metadata.repositoryOwner}/${metadata.repositorySlug}`,
+};
 export const sourceVersion = policy.version;
 export const releaseUrl = `${product.repository}/releases/tag/v${product.publishedRelease}`;
 
 export const install = [
-  { title: 'Get the reviewed release', type: 'Shell', command: `git clone --branch v${product.publishedRelease} ${product.repository}.git\ncd codex-advisor` },
+  { title: 'Get the reviewed release', type: 'Shell', command: `git clone --branch v${product.publishedRelease} ${product.repository}.git\ncd ${product.repositorySlug}` },
   { title: 'Install the standalone skill', type: 'Shell', command: 'bash scripts/install.sh --global --skill-only' },
   { title: 'Open a fresh Codex session', type: 'Native Codex command', command: 'codex' },
   { title: 'Select the advisor skill', type: 'Codex skill invocation', command: '$advisor plan Rename a variable and verify the affected test' },

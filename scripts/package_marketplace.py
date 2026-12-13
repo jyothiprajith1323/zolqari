@@ -2,6 +2,8 @@
 
 import argparse
 import ast
+import json
+import re
 import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -55,6 +57,18 @@ def archive(destination, entries):
             out.writestr(item, data, compresslevel=9)
 
 
+def standalone_instructions():
+    identity = json.loads(content(ROOT / "marketplace/metadata.json"))
+    name, description = identity["name"], identity["standaloneDescription"]
+    if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 -]{0,59}", name)
+            or not isinstance(description, str) or not description.strip() or len(description) > 1024
+            or len(description.splitlines()) != 1):
+        raise AdvisorError("Invalid standalone marketplace display name or description.")
+    template = content(ROOT / "marketplace/agensi/skill.md").decode()
+    values = {"VERSION": VERSION, "PRODUCT_NAME": name, "STANDALONE_DESCRIPTION": json.dumps(description)}
+    return re.sub(r"@(VERSION|PRODUCT_NAME|STANDALONE_DESCRIPTION)@", lambda item: values[item[1]], template).encode()
+
+
 def build(destination, *, replace_generated=False):
     destination = destination.absolute()
     no_symlinks(destination)
@@ -71,7 +85,7 @@ def build(destination, *, replace_generated=False):
     companion = {name: data for name, data in skill.items()
                  if name.startswith(("advisor/bin/", "advisor/scripts/"))}
     agensi = {
-        "SKILL.md": content(ROOT / "marketplace/agensi/skill.md").replace(b"@VERSION@", VERSION.encode()),
+        "SKILL.md": standalone_instructions(),
         "scripts/route.py": standalone_script(),
     }
     with tempfile.TemporaryDirectory(prefix="advisor-package-", dir=destination.parent) as temp:

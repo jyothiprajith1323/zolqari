@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { product } from '../data/product';
 ---
-<Layout title="Page not found — Codex Advisor" description="Return to Codex Advisor." path="404.html">
-  <div class="wrap doc-hero"><h1>Page not found.</h1><a class="button primary" href={import.meta.env.BASE_URL}>Return to Codex Advisor</a></div>
+<Layout title={`Page not found — ${product.name}`} description={`Return to ${product.name}.`} path="404.html">
+  <div class="wrap doc-hero"><h1>Page not found.</h1><a class="button primary" href={import.meta.env.BASE_URL}>Return to {product.name}</a></div>
 </Layout>

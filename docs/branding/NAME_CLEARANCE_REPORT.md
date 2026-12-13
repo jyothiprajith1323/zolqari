@@ -1,8 +1,10 @@
-# Naming and trademark screening — TernRelay
+# Naming and trademark screening
+
+## Superseded TernRelay proposal
 
 **Search date:** 2026-12-13 UTC
 
-**Publication decision:** **BLOCKED**. Tern, a product for orchestrating AI coding agents, publicly uses the spoken and spaced form **Tern Relay**. The proposed unspaced spelling preserves the same words and pronunciation. A second developer-tool project already uses **tern-relay**. The project owner chose to continue evaluating the name with official results and trademark counsel. The current decision is a preliminary product naming screen.
+**Publication decision:** **BLOCKED**. Tern, a product for orchestrating AI coding agents, publicly uses the spoken and spaced form **Tern Relay**. The proposed unspaced spelling preserves the same words and pronunciation. A second developer-tool project already uses **tern-relay**. This historical finding was superseded by the project owner’s decision to reject TernRelay as the public identity.
 
 ## Scope and queries
 
@@ -35,3 +37,59 @@ Checked `TernRelay`, `Tern Relay`, `Tern-Relay`, `TernRelai`, `TurnRelay`, `Turn
 Complete the interactive register searches for the listed variants, both with and without class filters, and prioritize classes 9 and 42. Record country or office, status, filing and priority dates, application or registration ID, named owner, goods and services, and the direct public record link. Review both live and relevant inactive records. The market overlap still requires assessment if the official searches return zero matches. Revisit unregistered uses, geographic scope, and exact or confusingly similar uses with counsel before any publication decision.
 
 The current repository and production URL retain the existing name while review is pending. The branch contains only local, reversible engineering changes. Reassess the naming evidence before undertaking any Cloudflare project, DNS record, OpenRepos claim, repository rename, public preview, or marketplace listing.
+
+## Phase 15 naming recovery
+
+**Search date:** 2026-12-13 UTC.
+
+**Decision:** TernRelay is rejected as the public identity. **Zolqari** is the recommended replacement, with **Elqovin** and **Relyvex** as backups. The recommendation is a preliminary screen. Public changes require explicit approval of a candidate.
+
+### Preliminary batch screen
+
+Searched each proposed name as an exact web phrase with software, AI, developer tooling and trademark terms. Clear exact-name conflicts were removed before detailed registry work. For survivors, grouped word-break/spelling variants and likely phonetic spellings. Scoped listing queries searched Agensi, skills.sh and Claude plugin pages for the original batch and the shortlist. Their indexed results did not surface an exact listing for the finalists. Their live or account-gated catalogs were not exhaustively checked.
+
+The exact slug check used GitHub repository-name search and an account or organization lookup, npm registry metadata, PyPI project JSON, crates.io crate metadata, Verisign .com RDAP, the OpenRepos register and reserved list, and a public DNS CNAME query for each `sourcepage.io` label. These observations are point-in-time checks. A lookup response does not reserve a name. [GitHub search](https://github.com/search), [npm registry](https://registry.npmjs.org/), [PyPI](https://pypi.org/), [crates.io](https://crates.io/), [Verisign RDAP](https://rdap.verisign.com/com/v1/), [OpenRepos register](https://github.com/openrepos-org/register).
+
+| Original name | Disposition | Evidence that affected the decision |
+| --- | --- | --- |
+| Veytrix | Reject | Exact use by a software/AI studio and a consultancy advertising agentic AI. [Veytrix Tech](https://veytrix.tech/), [Veytrix Technologies](https://www.veytrix.co.uk/) |
+| Orqiven | Hold outside shortlist | The exact .com exists in RDAP. The screen did not establish a conflicting software product or verify the domain operator's business. The name also has uncertain pronunciation and weaker exact-domain evidence than the leading candidates. [Registry record](https://rdap.verisign.com/com/v1/domain/orqiven.com) |
+| Routiqo | Reject | Prior exact product use and multiple exact GitHub repository names. The product's closure notice leaves residual brand-use and rights questions. [Product closure notice](https://routiqo.app/closed/), [GitHub exact-named project](https://github.com/devansh6291/Routiqo) |
+| Kernivo | Reject | Existing exact-name developer application platform with MCP support. [Kernivo](https://kernivo.dev/) |
+| Nexvyr | Reject | Exact name used for commercial scheduling and management software. [Nexvyr](https://www.agendanexvry.com.br/) |
+| Tavriq | Reject | Exact name used for AI automation and a near-homophone used for agent infrastructure and coding-agent tools. [Tavriq developer profile](https://github.com/tavriq), [Tavric Labs](https://github.com/tavric-labs) |
+| Relyvex | Advance with caution | The adjacent spelling **ReliveX** is used for consumer wellness devices. The exact Relyvex .com exists. No software overlap was found in the reviewed sources. [Commercial use](https://relivex.com/en-gb/pages/company-legitimacy), [Registry record](https://rdap.verisign.com/com/v1/domain/relyvex.com) |
+| Veyrune | Reject | Exact public use for browser game software and close **Vairune** use for an AI memory product. [Veyrune software project](https://github.com/umangvijay/VeyRune), [Vairune](https://www.vairune.com/) |
+
+The eight original slugs all returned HTTP 404 in the exact npm, PyPI and crates.io lookups and HTTP 200 in .com RDAP. The available package identifiers did not override commercial conflicts. Of the new names, **Juvrilo** was set aside because an exact storefront already uses it. **Kelzuni** was set aside because results associated that string with reported phishing URLs on the intended hosting platform. Neither was pursued in trademark registries. [Juvrilo storefront](https://shop.tiktok.com/us/pdp/gothic-rose-skull-building-set-abs-material-collectors-gift/1732849246850093658), [Kelzuni indexed rule](https://dev.evebox.org/pub/julioliraup/antiphishing/6039968).
+
+### Ranked shortlist
+
+Scores are comparative judgments on a 0–10 scale, multiplied by the specified weights. Trademark scores discount missing jurisdictions and incomplete class review. A material conflict would disqualify a candidate regardless of score.
+
+| Rank | Candidate | Commercial 30% | Trademark 30% | Distinctiveness 15% | Pronunciation 10% | Repo/package 10% | Free subdomain 5% | Weighted / 100 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Zolqari** · zol-KAR-ee | 9 | 7 | 9 | 7.5 | 9 | 8 | **82.0** |
+| 2 | **Elqovin** · el-KOH-vin | 8.5 | 6.5 | 8.5 | 7.5 | 9 | 8 | **78.25** |
+| 3 | **Relyvex** · reh-LIH-veks | 7 | 5 | 8 | 8.5 | 9 | 8 | **69.5** |
+
+Zolqari is seven letters, separates the identity from model providers, makes a short lowercase command or listing slug, and has fewer substantive adjacent uses than the backups. The expected `q`/`k` spelling ambiguity was checked using `Zol Qari`, `Zolkari`, and `Zolcari`. Results found name/handle references rather than a material software use in the reviewed results. Elqovin's searches included `El Qovin`, `Elkovin`, and `Elcovin`. Elcovin appears in a Colombian industry directory for PVC resin, with no verified registry owner or current status. Relyvex variants included `Rely Vex`, `Relivex`, and `Relivexx`. Its close wellness-device spelling makes it the weaker backup. [Zolkari name reference](https://namesdir.com/S_Zolkar), [Elcovin industry directory](https://acoplasticos.org/wp-content/uploads/2023/12/PEC-2023_compressed.pdf#page=200), [ReliveX](https://relivex.com/en-gb/pages/company-legitimacy).
+
+All three finalists returned no name matches in GitHub repository search, HTTP 404 for the same GitHub account slug and each exact package identifier, and no CNAME answer, merged claim or reserved label for their preferred `sourcepage.io` name. Zolqari and Elqovin returned HTTP 404 from .com RDAP. Relyvex returned 200. No `pages.dev` hostname is assigned. The future OpenRepos application needs its actual Cloudflare hostname and the project's published badge. OpenRepos permits one free claim per eligible project. [Registrar lookup for Zolqari](https://rdap.verisign.com/com/v1/domain/zolqari.com), [OpenRepos rules](https://github.com/openrepos-org/register), [OpenRepos terms](https://openrepos.org/terms).
+
+### Finalist trademark screen and manual follow-up
+
+The focus is Nice class **9** for downloadable software and **42** for software services. Also check related goods and services and unfiltered matches for the listed variants. Capture the authority, mark, applicant or owner, serial/registration ID, status, dates, classes, goods/services, and a direct public link for each relevant result.
+
+| Jurisdiction | Observed access and exact follow-up |
+| --- | --- |
+| USPTO | The Wordmark form opened and accepted candidate inputs, but stable result counts were not verified. The separate RELIVEX docket was verified. For manual follow-up, use Wordmark for the individual spellings. Then use expert mode with `CM:"Zolqari"`, `CM:"Zolkari"`, and analogous terms for the backups, both unfiltered and with `AND IC:(009 042)`. Review related classes and open plausible matches in TSDR. [USPTO search](https://tmsearch.uspto.gov/), [official search guide](https://www.uspto.gov/trademarks/search/federal-trademark-searching) |
+| WIPO | The Global Brand Database presented an anti-bot challenge. Open the official portal in a browser, complete the challenge, search under Brand Name for each exact and phonetic variant, then apply Nice classes 9 and 42 in turn. Also check unfiltered similar results and open candidate records for status and designated territories. [WIPO Global Brand Database](https://branddb.wipo.int/) |
+| EUIPO and TMview | The official EUIPO basic results showed zero trade marks for Zolqari, Zolkari, Elqovin, Elkovin, Elcovin, Relyvex and Relivex. These were unfiltered basic queries. For class validation, use Advanced search → Trade marks, search the mark name in exact and similar modes, and apply Nice classes 9 and 42. In TMview choose the relevant offices or territories and repeat the searches. TMview did not resolve in the prior browser check and its coverage remains pending. [EUIPO Zolqari result](https://euipo.europa.eu/eSearch/#basic/1+1+1+1/100+100+100+100/Zolqari), [EUIPO search tools and TMview link](https://www.euipo.europa.eu/en/search-ip) |
+| India | The IP India public portal requires CAPTCHA and OTP. Complete both in the portal, then search Wordmark and Phonetic for each candidate/variant, separately in classes 9 and 42. Open plausible matches to capture the proprietors and goods/services. Share public records and serial numbers only. [Indian Trade Marks Registry](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/) |
+
+The USPTO opposition docket verifies that **JS Commerce Group LLC** asserted the **RELIVEX** application **99678353**. The class-based filing source lists class **10**, including electric and other massage apparatus. The docket records **RELIVEX MASSAGER** application **99619636** as abandoned after the opposition decision. TSDR is the source for the current status of 99678353. Third-party status snapshots differ, so this screen makes no registration claim for it. The name similarity warrants keeping Relyvex below the two coined alternatives, even though the identified goods differ from the proposed tooling. [Official TTAB docket](https://ttabvue.uspto.gov/ttabvue/v?pno=91309235&pty=OPP), [official TSDR status record](https://tsdr.uspto.gov/#caseNumber=99678353&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch), [filed goods and class](https://trademarks.justia.com/996/78/relivex-99678353.html).
+
+### Publication gate
+
+Approval is required for one public identity before repository renaming, Cloudflare project creation, marketplace publication, or subdomain registration. Registry searches with pending access and class filters remain scope limits. No claim of legal clearance is made. The approved identity will replace the public display values in the [canonical configuration](IDENTITY_CONFIGURATION.md); the current installation and runtime IDs remain compatible. The current public repository and site continue under Codex Advisor.

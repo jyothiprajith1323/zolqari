@@ -4,15 +4,25 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from fixtures import ROOT, environment
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from package_marketplace import build
+from package_marketplace import build, content, standalone_instructions
 
 
 class MarketplaceTests(unittest.TestCase):
+    def test_standalone_brand_can_change_without_changing_skill_id(self):
+        config = ROOT / "marketplace/metadata.json"
+        identity = json.loads(content(config))
+        with patch("package_marketplace.content", side_effect=lambda path: (
+            json.dumps({**identity, "name": "Preview Brand"}).encode() if path == config else content(path)
+        )):
+            self.assertIn(b"\n# Preview Brand\n", standalone_instructions())
+            self.assertIn(b"\nname: codex-advisor\n", standalone_instructions())
+
     def test_archives_are_reproducible_and_agensi_script_runs_in_isolation(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()

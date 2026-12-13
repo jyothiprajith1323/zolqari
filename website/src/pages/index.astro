@@ -7,14 +7,14 @@ import Glyph from '../components/Glyph.astro';
 import { compatibility, faq, features, install, modes, product, releaseUrl, sourceVersion } from '../data/product';
 const base = import.meta.env.BASE_URL;
 ---
-<Layout title="Codex Advisor — Task routing for Codex CLI" description={product.summary}>
+<Layout title={`${product.name} — ${product.socialTitleDescriptor}`} description={product.summary}>
   <section class="hero wrap" id="overview" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span></span> OPEN-SOURCE ROUTING FOR CODEX CLI</p>
-      <h1 id="hero-title">Intelligence<br />behind your<br /><em>intelligence.</em></h1>
+      <h1 id="hero-title">{product.headline.slice(0, -1).map((line) => <>{line}<br /></>)}<em>{product.headline.at(-1)}</em></h1>
       <p class="hero-description">Route engineering tasks by risk, choose a fitting reasoning level, and know when to bring in a specialist.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#install">Install Codex Advisor <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#install">Install {product.name} <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="#demo">Try Interactive Demo <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-meta"><a href={releaseUrl}>Latest release <strong>v{product.publishedRelease}</strong></a>
@@ -23,9 +23,9 @@ const base = import.meta.env.BASE_URL;
     <div class="hero-visual">
       <div class="hero-dots" aria-hidden="true"></div>
       <div class="terminal">
-        <div class="terminal-top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span>codex-advisor / plan</span><div class="window-mark" aria-hidden="true">◇</div></div>
+        <div class="terminal-top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span>{product.cliDisplayName} / plan</span><div class="window-mark" aria-hidden="true">◇</div></div>
         <div class="terminal-body">
-          <p class="prompt"><span aria-hidden="true">$ </span><span class="typed">codex-advisor plan</span></p>
+          <p class="prompt"><span aria-hidden="true">$ </span><span class="typed">{product.cliDisplayName} plan</span></p>
           <p class="terminal-task">“Debug a concurrency issue in the worker”</p>
           <dl>
             <div><dt>CLASSIFICATION</dt><dd>Debugging</dd></div>
@@ -85,7 +85,7 @@ const base = import.meta.env.BASE_URL;
     <div class="section-head"><div><p class="eyebrow"><span></span> FAQ</p><h2 id="faq-title">Common questions.</h2></div></div>
     <div class="faq">{faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </section>
-  <section class="wrap final-note"><div><p>{product.tagline}</p><a href="#install" class="button primary">Install Codex Advisor <span aria-hidden="true">↗</span></a></div></section>
+  <section class="wrap final-note"><div><p>{product.tagline}</p><a href="#install" class="button primary">Install {product.name} <span aria-hidden="true">↗</span></a></div></section>
 </Layout>
 <script>
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mode]')) link.addEventListener('click', () => {

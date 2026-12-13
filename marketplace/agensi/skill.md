@@ -1,9 +1,9 @@
 ---
 name: codex-advisor
-description: Classify engineering tasks, recommend reasoning effort, and plan verification and bounded escalation from observed evidence. Use when asked to route a coding task or diagnose a repeated failure.
+description: @STANDALONE_DESCRIPTION@
 version: @VERSION@
 ---
-# Codex Advisor
+# @PRODUCT_NAME@
 
 Give an advisory routing decision for the current engineering task. Return its category and risk, suggested effort, first verification check, and any escalation condition. Use only the objective and the observations the user supplies. Keep permissions and the active model unchanged. Explain which observations would change the route. Do not claim that a model or specialist ran.
 
