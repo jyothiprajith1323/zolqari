@@ -1,0 +1,27 @@
+{
+  "name": "codex-advisor-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepare:data": "python3 -B scripts/export.py",
+    "dev": "npm run prepare:data && astro dev",
+    "build": "npm run prepare:data && astro build",
+    "typecheck": "npm run prepare:data && astro check",
+    "test": "npm run prepare:data && node --test tests/policy.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/bitcount-prop-single": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Playground from '../components/Playground.astro';
+import Command from '../components/Command.astro';
+import Glyph from '../components/Glyph.astro';
+import { architecture, compatibility, faq, features, install, modes, product, releaseUrl, sourceVersion } from '../data/product';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Codex Advisor — Task routing for Codex CLI" description={product.summary}>
+  <section class="hero wrap" id="overview" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> OPEN-SOURCE ROUTING FOR CODEX CLI</p>
+      <h1 id="hero-title">Intelligence<br />behind your<br /><em>intelligence.</em></h1>
+      <p class="hero-description">Route engineering tasks by risk, choose a fitting reasoning level, and know when to bring in a specialist.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#install">Install Codex Advisor <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="#demo">Try Interactive Demo <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-meta"><a href={releaseUrl}>Latest release <strong>v{product.publishedRelease}</strong></a>
+        <a href={product.repository}>View Source <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="terminal">
+        <div class="terminal-top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span>codex-advisor / plan</span><div class="window-mark" aria-hidden="true">◇</div></div>
+        <div class="terminal-body">
+          <p class="prompt"><span aria-hidden="true">$ </span><span class="typed">codex-advisor plan</span></p>
+          <p class="terminal-task">“Debug a concurrency issue in the worker”</p>
+          <dl>
+            <div><dt>CLASSIFICATION</dt><dd>Debugging</dd></div>
+            <div><dt>RISK</dt><dd class="signal">High</dd></div>
+            <div><dt>REASONING EFFORT</dt><dd>High</dd></div>
+            <div><dt>MODEL</dt><dd>Current session</dd></div>
+          </dl>
+          <div class="terminal-check"><Glyph kind="route" /><div><strong>Next check</strong><p>Reproduce the failure and test one falsifiable hypothesis.</p></div></div>
+          <p class="terminal-end"><span></span> EXAMPLE ROUTE <b></b> ADVISORY ONLY</p>
+        </div>
+      </div>
+      <div class="hero-caption"><span>THE ROUTING LAYER</span><span>INPUT <i></i> DECISION</span></div>
+    </div>
+  </section>
+  <div class="principles"><div class="wrap principle-inner">
+    <span><Glyph kind="tools" /> Local deterministic planner</span>
+    <span><Glyph kind="limit" /> Bounded escalation</span>
+    <span><Glyph kind="safe" /> No extra API key</span>
+  </div></div>
+  <section class="wrap section problem" aria-labelledby="problem-title">
+    <div><p class="eyebrow"><span></span> WHY ADVISOR</p><h2 id="problem-title">Match the effort<br />to the work.</h2></div>
+    <div><p>A rename, a failing build and a concurrency bug call for different levels of investigation. Treating all three alike can mean extra work on easy changes and shallow checks on risky ones.</p>
+      <ul><li>Start with a fitting effort recommendation instead of repeatedly picking a model by hand.</li>
+        <li>Limit handoffs, context sharing and repeat attempts when the evidence has changed.</li>
+        <li>Coordinate resource capacity and tie verification to the task’s actual risk.</li></ul></div>
+  </section>
+  <Playground />
+  <section class="wrap section" id="architecture" aria-labelledby="architecture-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> How it works</p><h2 id="architecture-title">Follow the route.</h2></div>
+      <p>Select a stage to see what the advisor evaluates and what the parent session owns.</p></div>
+    <ol class="routing-steps" id="routing-steps">
+      {architecture.map((step, i) => <li style={`--step:${i}`}>
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-detail" data-stage={i}>
+          <span class="node-dot" aria-hidden="true"></span>{step.title}</button>
+      </li>)}
+    </ol>
+    <div class="node-detail" id="node-detail" aria-live="polite"><strong>{architecture[0].title}</strong><p>{architecture[0].detail}</p></div>
+    <script type="application/json" id="architecture-data" set:html={JSON.stringify(architecture).replaceAll('<', '\\u003c')} />
+    <noscript><ol>{architecture.map((step) => <li><strong>{step.title}</strong> {step.detail}</li>)}</ol></noscript>
+  </section>
+  <section class="wrap section" aria-labelledby="feature-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> Capabilities</p><h2 id="feature-title">A disciplined workflow.</h2></div>
+      <p>Released features ship in v{product.publishedRelease}. Source preview features are available in the v{sourceVersion} development checkout.</p></div>
+    <div class="feature-grid">
+      {features.map(([glyph, title, description, stage]) => <article>
+        <div class="feature-top"><Glyph kind={glyph} /><span class="chip">{stage}</span></div>
+        <h3>{title}</h3><p>{description}</p>
+      </article>)}
+    </div>
+  </section>
+  <section class="wrap section" id="modes" aria-labelledby="modes-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> Operating modes</p><h2 id="modes-title">Choose how to work.</h2></div>
+      <p>Compare the four modes in the source preview. Auto chooses a policy per task. Required checks still apply in every mode.</p></div>
+    <div class="mode-grid">{modes.map((mode) => <article>
+      <h3>{mode.name}</h3><p>{mode.note}</p><a href="#demo" data-mode={mode.name.toLowerCase()}>Try {mode.name} <span aria-hidden="true">↗</span></a>
+    </article>)}</div>
+  </section>
+  <section class="wrap section" id="install" aria-labelledby="install-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> Installation</p><h2 id="install-title">Start with the skill.</h2></div>
+      <p>Use Bash, Python 3.11+ and Codex CLI 0.177.4+. Review the tagged checkout before running its installer. Choose the skill from the dollar-sign picker in a fresh session.</p></div>
+    <div class="commands">{install.map((entry) => <Command {...entry} />)}</div>
+    <p class="section-link">Use user TOML for defaults and <code>.codex-advisor.toml</code> for repository overrides. <a href={`${base}docs/#configuration`}>Read configuration and package options ↗</a></p>
+  </section>
+  <section class="wrap section" id="compatibility" aria-labelledby="compatibility-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> Compatibility</p><h2 id="compatibility-title">Know what runs where.</h2></div></div>
+    <div class="compat-list">{compatibility.map(([target, state, evidence]) => <div class="compat-row"><strong>{target}</strong><span class="chip">{state}</span><p>{evidence}</p></div>)}</div>
+  </section>
+  <section class="wrap section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> FAQ</p><h2 id="faq-title">Common questions.</h2></div></div>
+    <div class="faq">{faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  </section>
+  <section class="wrap final-note"><div><p>{product.tagline}</p><a href="#install" class="button primary">Install Codex Advisor <span aria-hidden="true">↗</span></a></div></section>
+</Layout>
+<script>
+  const data = document.querySelector('#architecture-data');
+  const detail = document.querySelector('#node-detail');
+  const stages = [...document.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+  const nodes: { title: string; detail: string }[] = JSON.parse(data?.textContent ?? '[]');
+  for (const button of stages) button.addEventListener('click', () => {
+    const node = nodes[Number(button.dataset.stage)];
+    if (!node || !detail) return;
+    for (const stage of stages) stage.setAttribute('aria-pressed', String(stage === button));
+    detail.querySelector('strong')!.textContent = node.title;
+    detail.querySelector('p')!.textContent = node.detail;
+  });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mode]')) link.addEventListener('click', () => {
+    const form = document.querySelector<HTMLFormElement>('#route-form');
+    const mode = form?.querySelector<HTMLSelectElement>('#mode');
+    if (!form || !mode || !link.dataset.mode) return;
+    mode.value = link.dataset.mode;
+    form.requestSubmit();
+  });
+</script>

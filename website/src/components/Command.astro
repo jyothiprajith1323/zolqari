@@ -1,0 +1,8 @@
+---
+interface Props { title: string; type: string; command: string; }
+const { title, type, command } = Astro.props;
+---
+<div class="command">
+  <div class="command-head"><span>{title} <small>{type}</small></span><button type="button" data-copy aria-label={`Copy command for ${title}`}>Copy</button></div>
+  <pre tabindex="0"><code>{command}</code></pre><span class="sr-only" role="status"></span>
+</div>

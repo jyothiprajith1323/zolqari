@@ -1,28 +1,50 @@
 # Codex Advisor
 
-Codex Advisor is a local skill for choosing how much investigation an engineering task needs. It recommends a model and reasoning effort, specifies the checks that would verify the result, and gives a bounded next step when a correction fails.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="website/public/icons/logo-light.svg">
+  <img src="website/public/icons/logo-dark.svg" width="276" height="64" alt="Codex Advisor">
+</picture>
 
-A variable rename should usually need one focused check. A deadlock needs a reproducible failure and a hypothesis about the lock ordering. Advisor makes that distinction visible before you spend another turn on it.
+**Intelligence behind your intelligence.**
 
-## Install
+Codex Advisor is an open-source routing toolkit for Codex CLI. It recommends model and reasoning settings, identifies the checks that would verify a change, and gives a bounded next step when a correction fails.
 
-Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Clone this repository, then run:
+[Product website](https://jyothiprajith1323.github.io/codex-advisor/) · [Interactive routing demo](https://jyothiprajith1323.github.io/codex-advisor/#demo) · [Releases](https://github.com/jyothiprajith1323/codex-advisor/releases)
+
+A variable rename can start with one focused check. A deadlock needs a reproducible failure and a hypothesis about lock ordering. Advisor helps choose the investigation that fits the work. The planner is deterministic and the browser demo is a local policy simulation.
+
+## Install the latest release
+
+Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Review the tagged checkout before installing:
 
 ```sh
+git clone --branch v0.1.0 https://github.com/jyothiprajith1323/codex-advisor.git
 cd codex-advisor
-bash scripts/install.sh
+bash scripts/install.sh --global --skill-only
 ```
 
-This installs the skill in `~/.agents/skills/advisor`. For project installation, use `bash scripts/install.sh --project /path/to/project`. Use `--dry-run` to preview. Persistent guidance is opt-in. [Installation, updates, and removal](docs/installation.md)
+Open a fresh Codex session and select `$advisor` from the skill picker. See [installation, updates and removal](docs/installation.md) for scoped and persistent options.
+
+## Native plugin preview
+
+The development checkout includes the optional native plugin for clients with native plugin commands. From a reviewed source checkout:
+
+```sh
+python3 -B scripts/package_plugin.py ../codex-advisor-marketplace-0.2.0
+codex plugin marketplace add ../codex-advisor-marketplace-0.2.0
+codex plugin add codex-advisor@codex-advisor-local
+```
+
+Keep the exported marketplace directory for discovery and updates.
 
 ## Quick start
 
-Start a fresh Codex session in your project. Type these invocations into the Codex composer.
+Start a fresh Codex session and select `$codex-advisor:advisor` from the `$` picker. Select `$advisor` with the standalone installer.
 
 ```text
-$advisor plan Rename a variable and verify the affected test
-$advisor explain Debug a concurrency issue in the worker
-$advisor status
+$codex-advisor:advisor plan Rename a variable and verify the affected test
+$codex-advisor:advisor explain Debug a concurrency issue in the worker
+$codex-advisor:advisor status
 ```
 
 The terminal companion runs the same policy without a Codex conversation:
@@ -33,24 +55,25 @@ The terminal companion runs the same policy without a Codex conversation:
 ./bin/codex-advisor doctor
 ```
 
-The installed companion lives in the skill's `bin` directory. Use its full path from any working directory to apply that project's settings, or add the directory to your own `PATH`.
+The installed companion lives in the skill's `bin` directory. Use its full path from any project to apply that project's settings. `codex plugin list --marketplace codex-advisor-local --json` reports the native plugin's installed and enabled state.
 
 ## Commands
 
-| Codex composer | Terminal command | Result |
+| After selecting the skill | Terminal command | Result |
 | --- | --- | --- |
-| `$advisor`, `$advisor status` | `codex-advisor [status]` | Show effective settings and managed installations |
-| `$advisor on` | `codex-advisor on` | Enable advisory mode in user state |
-| `$advisor off` | `codex-advisor off` | Disable routing in user state |
-| `$advisor plan <task>` | `codex-advisor plan '<task>'` | Classify the task, recommend a configuration, and specify verification |
-| `$advisor models` | `codex-advisor models` | Show the local registry and its availability labels |
-| `$advisor auto` | `codex-advisor auto` | Enable automatic routing policy for already authorized native handoffs |
-| `$advisor explain <task>` | `codex-advisor explain '<task>'` | Show routing signals, constraints, and the escalation rule |
-| `$advisor budget` | `codex-advisor budget` | Show the escalation ceiling and direct you to official usage views |
-| `$advisor doctor` | `codex-advisor doctor` | Check CLI compatibility, TOML, files, and activation |
-| `$advisor help` | `codex-advisor help` | Show available operations |
+| Bare invocation or `status` | `codex-advisor [status]` | Show settings and installation evidence |
+| `balanced` or `on` | `codex-advisor balanced` | Enable the default policy |
+| `economy` | `codex-advisor economy` | Prefer focused checks and limit extra review |
+| `conservation` | `codex-advisor conservation` | Prioritize essential work and required checks |
+| `quality` | `codex-advisor quality` | Add verification for medium- and high-risk work |
+| `auto` | `codex-advisor auto` | Select a policy per task and consider explicitly authorized native handoffs |
+| `off` | `codex-advisor off` | Disable Advisor routing in user state |
+| `explain [task]` | `codex-advisor explain ['<task>']` | Show the policy or explain a particular recommendation |
+| `plan <task>` | `codex-advisor plan '<task>'` | Classify the task, recommend settings, and specify verification |
+| `doctor` | `codex-advisor doctor` | Check CLI and installation evidence, resource availability, policy, and MCP declarations |
+| `models`, `budget`, `help` | `codex-advisor models`, `budget`, or `help` | Inspect the local registry, policy limits, or command help |
 
-`$advisor` selects a skill. `codex-advisor` runs a shell command. Advisor registers no native slash command. Use Codex's built-in `/model` to apply a recommendation, `/status` to check session settings or token usage, and `/usage` where available for account limits. Remaining subscription limits are unavailable to the companion. [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
+The installed CLI exposes a fixed set of native slash commands. Use the `$` skill picker for Advisor. Codex's built-in `/model` applies user-selected model changes, `/status` shows session settings and token usage, and `/usage` shows account limits where available. [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
 
 ## Routing
 
@@ -83,18 +106,15 @@ After one compiler fix, repeat the same check. If the same error remains, Adviso
 
 ## Compatibility
 
-| Environment | Status |
-| --- | --- |
-| WSL with Codex CLI 0.177.4 | Tested with real skill discovery, prompt activation, and removal |
-| Linux and macOS | Installer targets these platforms. Linux and macOS CI jobs run the offline suite |
-| Later Codex CLI releases | Local version and help checks apply. Verify with `doctor` |
-| Native Windows | Unsupported |
+WSL2 provides the local integration evidence for Codex CLI 0.177.4. Linux and macOS are included in offline CI. The native plugin and optional specialist roles remain source-preview features. Custom agents ship as optional templates for Codex's documented agent directories. Confirm your model and role availability in your session before delegating. [Feature and version matrix](docs/compatibility.md)
 
-Classification uses English keyword signals and caller-supplied observations. Use `--category` when local evidence points to a different category. Native subagents depend on the active session and confirmed role configuration. The companion cannot inspect account access, change the active model, start a model turn, or measure subscription savings.
+## Marketplace distribution
+
+The [distribution guide](marketplace/installation.md) covers the full installation, standalone skill, terminal companion, native marketplace preview, and an isolated Agensi test package. The standalone Agensi build can provide guidance without local installation. Review the [Agensi compatibility report](marketplace/agensi/compatibility.md) before submitting.
 
 ## Troubleshooting
 
-- If `$advisor` is missing, start a fresh session from the installed scope and check Codex's skill list.
+- If the skill is missing, start a fresh session and check `/plugins` or `/skills` for the installed scope.
 - If persistent routing fails, run `doctor` and check for an instruction override or truncation. See [installation troubleshooting](docs/installation.md).
 - If Advisor keeps the current model, check the model's availability and effort in Codex's model picker and then review `codex-advisor models`.
 

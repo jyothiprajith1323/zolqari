@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Command from '../../components/Command.astro';
+import { product, sourceVersion } from '../../data/product';
+const base = import.meta.env.BASE_URL;
+const packages = [
+  ['full', 'Full installation', 'Managed install, update and uninstall with the standalone skill.'],
+  ['skill', 'Standalone skill', 'Portable Codex skill folder with the bundled planner and handoff reference.'],
+  ['companion', 'Terminal companion', 'Bash and Python planner without skill activation.'],
+  ['native', 'Native plugin marketplace', 'Local Codex marketplace archive for compatible clients.'],
+  ['agensi', 'Agensi test package', 'One SKILL.md and one self-contained, optional Python script.'],
+];
+---
+<Layout title="Documentation and downloads — Codex Advisor" description="Install Codex Advisor, configure routing, and download the standalone skill, companion, or native plugin preview." path="docs/">
+  <div class="wrap">
+    <header class="doc-hero"><p class="eyebrow"><span></span> Documentation</p><h1>Using Codex Advisor.</h1>
+      <p>Install a standalone skill, run a terminal recommendation, or evaluate a native plugin from a reviewed source checkout.</p></header>
+    <section class="doc-section" id="commands"><h2>Commands</h2>
+      <div class="commands">
+        <Command title="Preview a local route" type="Standalone terminal" command="./bin/codex-advisor plan 'Implement a REST endpoint'" />
+        <Command title="Run the installed skill" type="Codex skill invocation" command="$advisor plan Investigate a concurrency bug" />
+        <Command title="Inspect settings" type="Standalone terminal" command="./bin/codex-advisor status" />
+        <Command title="Check the source-preview budget" type="Standalone terminal" command="./bin/codex-advisor budget --remaining-percent 23" />
+        <Command title="Choose the active model yourself" type="Native Codex command" command="/model" />
+        <Command title="Inspect current session information" type="Native Codex command" command="/status" />
+      </div>
+      <p class="section-link">See the <a href={`${base}#install`}>release quick start</a> and <a href={product.repository + '/blob/main/docs/installation.md'}>managed installation and removal guide</a>.</p>
+    </section>
+    <section class="doc-section" id="configuration"><h2>Configuration</h2>
+      <p>User preferences live in <code>~/.config/codex-advisor/config.toml</code> or under the configured XDG directory. Apply repository preferences with <code>.codex-advisor.toml</code> at the Git root. Confirm availability in your own Codex session before adding candidate models.</p>
+      <p>Use <code>doctor</code> for installation diagnostics and <code>plan --help</code> for supported routing inputs. <a href={product.repository + '/blob/main/docs/configuration.md'}>Read the configuration reference</a>.</p>
+    </section>
+    <section class="doc-section" id="downloads"><h2>Distribution packages</h2>
+      <p>These ZIP files come from the source preview v{sourceVersion}. For tagged software, use the <a href={product.repository + '/releases'}>public release history</a>. Unpack archives before use.</p>
+      <div class="package-list">
+        {packages.map(([kind, name, description]) => <article><h3>{name}</h3><p>{description}</p>
+          <a download href={`${base}downloads/codex-advisor-${kind}-${sourceVersion}.zip`}>Download {name} ZIP</a>
+        </article>)}
+      </div>
+    </section>
+    <section class="doc-section" id="native"><h2>Native plugin preview</h2>
+      <p>Use a fresh session and a Codex CLI that provides native plugin commands. The marketplace directory must remain available for discovery and updates.</p>
+      <div class="commands">
+        <Command title="Export a local marketplace" type="Shell, from reviewed source" command={`python3 -B scripts/package_plugin.py ../codex-advisor-marketplace-${sourceVersion}`} />
+        <Command title="Register local marketplace" type="Native Codex command" command={`codex plugin marketplace add ../codex-advisor-marketplace-${sourceVersion}`} />
+        <Command title="Install plugin from local marketplace" type="Native Codex command" command="codex plugin add codex-advisor@codex-advisor-local" />
+        <Command title="Select plugin skill" type="Codex skill invocation" command="$codex-advisor:advisor plan Rename a variable" />
+      </div>
+    </section>
+  </div>
+</Layout>

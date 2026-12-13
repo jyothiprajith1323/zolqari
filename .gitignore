@@ -1,2 +1,12 @@
 __pycache__/
 *.py[cod]
+
+# Generated website and distribution files
+website/node_modules/
+website/.astro/
+website/dist/
+website/test-results/
+website/playwright-report/
+website/src/data/generated/
+website/public/downloads/
+marketplace/packages/*.zip
