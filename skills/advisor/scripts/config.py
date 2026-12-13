@@ -8,13 +8,17 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 CATEGORIES = (
     "trivial", "routine", "moderate", "complex", "architecture",
     "security", "debugging", "verification",
 )
 LEVELS = ("routine", "moderate", "complex")
+OPERATING_MODES = ("balanced", "economy", "quality", "conservation")
+PRESETS = (*OPERATING_MODES, "auto")
+RESOURCE_LIMITS = {"max_specialists": 1, "max_heavy_jobs": 1}
+ESCALATION_CEILING = 16
 MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}", re.ASCII)
 AGENT_ID = re.compile(r"[a-z][a-z0-9_-]{0,63}", re.ASCII)
 APP = "codex-advisor"
@@ -42,10 +46,12 @@ class Model:
 class Config:
     enabled: bool = True
     mode: str = "advisory"
+    policy: str = "balanced"
     preferred_model: str | None = None
     efforts: dict = field(default_factory=dict)
     thresholds: dict = field(default_factory=lambda: {"moderate": 2, "complex": 4})
     max_escalations: int = 2
+    resources: dict = field(default_factory=lambda: RESOURCE_LIMITS.copy())
     review: str = "high-risk"
     logging: str = "off"
     models: dict[str, Model] = field(default_factory=dict)
@@ -58,7 +64,8 @@ def config_home():
 
 def project_root(cwd):
     for path in (cwd, *cwd.parents):
-        if (path / ".git").exists():
+        git = path / ".git"
+        if git.is_file() or (git / "HEAD").is_file():
             return path
     return cwd
 
@@ -157,7 +164,7 @@ def parse_models(table):
 def parse_layer(data, project=False):
     allowed = {
         "enabled", "mode", "preferred_model", "efforts", "thresholds",
-        "max_escalations", "review", "logging",
+        "max_escalations", "resources", "review", "logging",
     }
     fields(data, allowed if project else allowed | {"models"}, "configuration")
     result = {}
@@ -167,7 +174,10 @@ def parse_layer(data, project=False):
         elif key == "preferred_model":
             result[key] = model_id(value)
         elif key == "max_escalations":
-            result[key] = integer(value, 0, 2, key)
+            result[key] = integer(value, 0, ESCALATION_CEILING, key)
+        elif key == "resources":
+            fields(value, RESOURCE_LIMITS.keys(), key)
+            result[key] = {k: integer(v, 0, 64, f"resources.{k}") for k, v in value.items()}
         elif key == "thresholds":
             fields(value, {"moderate", "complex"}, key)
             result[key] = {k: integer(v, 1, 20, f"thresholds.{k}") for k, v in value.items()}
@@ -192,15 +202,27 @@ def load_config(cwd, control=None):
     project = parse_layer(read_toml(project_root(cwd) / ".codex-advisor.toml"), project=True)
     if control is None:
         control = read_toml(config_home() / "state.toml")
-    fields(control, {"enabled", "mode"}, "Advisor state")
+    fields(control, {"enabled", "mode", "policy"}, "Advisor state")
     if "enabled" in control:
         boolean(control["enabled"], "state enabled")
     if "mode" in control:
         choice(control["mode"], ("advisory", "automatic"), "state mode")
+    if "policy" in control:
+        choice(control["policy"], OPERATING_MODES, "state policy")
+        if control.get("mode") != "advisory":
+            raise AdvisorError("A manual operating mode requires advisory mode")
     merged = {**user, **project}
     merged["enabled"] = control.get("enabled", user.get("enabled", True)) and project.get("enabled", True)
     user_mode = control.get("mode", user.get("mode", defaults.mode))
     merged["mode"] = "automatic" if user_mode == project.get("mode", user_mode) == "automatic" else "advisory"
+    merged["policy"] = control.get("policy", "auto" if user_mode == "automatic" else defaults.policy)
+    ceiling = user.get("max_escalations", defaults.max_escalations)
+    merged["max_escalations"] = min(ceiling, project.get("max_escalations", ceiling))
+    limits = defaults.resources | user.get("resources", {})
+    merged["resources"] = {
+        key: min(value, project.get("resources", {}).get(key, value))
+        for key, value in limits.items()
+    }
     merged["logging"] = user.get("logging", "off") if project.get("logging") != "off" else "off"
     merged["review"] = "always" if "always" in (user.get("review"), project.get("review")) else "high-risk"
     merged["thresholds"] = defaults.thresholds | user.get("thresholds", {}) | project.get("thresholds", {})
@@ -231,6 +253,8 @@ def set_state(cwd, action):
     state = {"enabled": action != "off"}
     if action != "off":
         state["mode"] = "automatic" if action == "auto" else "advisory"
+    if action in ("economy", "quality", "conservation"):
+        state["policy"] = action
     config = load_config(cwd, control=state)
     root = config_home()
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -239,5 +263,7 @@ def set_state(cwd, action):
     data = f"enabled = {'false' if action == 'off' else 'true'}\n"
     if "mode" in state:
         data += f'mode = "{state["mode"]}"\n'
+    if "policy" in state:
+        data += f'policy = "{state["policy"]}"\n'
     atomic_write(path, data.encode())
     return config

@@ -12,9 +12,11 @@ if sys.version_info < (3, 11):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from config import AdvisorError, CATEGORIES, VERSION, load_config, model_id, project_root, set_state
-from integration import BLOCK, codex_home, contents, digest, probe, read_manifest, regular, skill_root
-from policy import EVENTS, decide
+from config import (AdvisorError, CATEGORIES, ESCALATION_CEILING, OPERATING_MODES, PRESETS,
+                    VERSION, integer, load_config, model_id, project_root, set_state)
+from integration import (BLOCK, codex_home, contents, digest, mcp_inventory, native_cache, probe,
+                         read_manifest, regular, resource_snapshot, skill_root)
+from policy import EVENTS, decide, resource_slots, usage_status
 
 
 def arguments():
@@ -27,14 +29,20 @@ def arguments():
         ("status", "show effective settings and activation"),
         ("on", "enable the advisor"),
         ("off", "disable the advisor"),
-        ("auto", "enable automatic routing in already authorized native sessions"),
+        ("balanced", "use the default routing policy"),
+        ("economy", "use focused checks and minimize additional review"),
+        ("quality", "add verification for medium- and high-risk work"),
+        ("conservation", "prioritize essential work and minimize overhead"),
+        ("auto", "select a task policy and consider already authorized native handoffs"),
         ("models", "show locally configured model capabilities"),
         ("budget", "show policy limits and official usage entry points"),
         ("doctor", "diagnose local CLI and advisor installation"),
         ("validate", "validate effective TOML configuration"),
         ("help", "show command help"),
     ):
-        commands.add_parser(name, help=description)
+        command = commands.add_parser(name, help=description)
+        if name in ("status", "budget", "doctor"):
+            usage_arguments(command)
     for name in ("plan", "explain"):
         command = commands.add_parser(name, help="route an engineering task or failure")
         command.add_argument("objective", nargs="?")
@@ -48,7 +56,19 @@ def arguments():
         command.add_argument("--escalations", type=int, default=0, help="upward transitions already used for this task")
         command.add_argument("--native-delegation", action="store_true",
                              help="indicate a native agent tool is exposed in this turn")
+        command.add_argument("--usage-constrained", action="store_true",
+                             help="indicate an observed usage constraint without claiming remaining quota")
+        usage_arguments(command)
+        command.add_argument("--policy", choices=OPERATING_MODES, help="select an operating mode for this task")
+        command.add_argument("--essential", action="store_true", help="continue essential work at checkpoint thresholds")
+        command.add_argument("--independent", action="store_true", help="indicate work independent of active specialists")
     return parser
+
+
+def usage_arguments(command):
+    command.add_argument("--remaining-percent", type=float, help="user-supplied remaining usage percent")
+    command.add_argument("--active-specialists", type=int, help="count observed in this session's native agent view")
+    command.add_argument("--active-heavy-jobs", type=int, help="count of heavy builds in the coordinated workspace")
 
 
 def installations(cwd):
@@ -66,7 +86,7 @@ def installations(cwd):
             try:
                 manifest = read_manifest(root)
                 entry.update(owned=True, version=manifest["version"])
-                if contents(root) != manifest["files"]:
+                if contents(root, manifest["files"]) != manifest["files"]:
                     raise AdvisorError("Installed skill content differs from its ownership manifest.")
                 if manifest["instructions"]:
                     if manifest["activation_key"] != digest(os.fsencode(directory)):
@@ -92,26 +112,41 @@ def installations(cwd):
 
 def settings(config):
     return {
-        "enabled": config.enabled, "mode": config.mode, "verification": config.review,
+        "enabled": config.enabled, "mode": config.mode, "policy": config.policy, "verification": config.review,
         "logging": config.logging, "max_escalations": config.max_escalations,
+        "resource_limits": config.resources,
     }
 
 
-def task_output(args, config):
+def task_output(args, config, observations):
     if args.stdin and args.objective is not None:
         raise AdvisorError("Provide the objective as an argument or with --stdin.")
     objective = sys.stdin.read(8_001) if args.stdin else args.objective
+    if args.action == "explain" and objective is None and not (
+        args.category or args.selected_model is not None or args.context_tokens or args.event != "none"
+        or args.corrected or args.same_failure or args.escalations or args.native_delegation
+        or args.usage_constrained or args.policy or args.essential or args.independent
+    ):
+        return settings(config) | {
+            "selection": "Auto uses risk, complexity, escalation evidence, and observed usage constraints.",
+            "delegation": "A verified native role and explicit authorization are required.",
+            "execution": "none",
+        } | observations
     if not objective or not objective.strip() or len(objective) > 8_000:
         raise AdvisorError("Provide an objective from 1 to 8000 characters.")
     if args.same_failure and not args.corrected:
         raise AdvisorError("--same-failure requires --corrected.")
-    if not 0 <= args.escalations <= 2 or not 0 <= args.context_tokens <= 100_000_000:
+    if not 0 <= args.escalations <= ESCALATION_CEILING or not 0 <= args.context_tokens <= 100_000_000:
         raise AdvisorError("Invalid escalation or context count.")
     result = decide(
         config, objective, category=args.category,
         selected=model_id(args.selected_model) if args.selected_model is not None else None,
         context=args.context_tokens, event=args.event, attempted=args.corrected,
         matched_failure=args.same_failure, used=args.escalations, native=args.native_delegation,
+        usage_constrained=args.usage_constrained,
+        remaining=args.remaining_percent, operating_mode=args.policy, essential=args.essential,
+        active_specialists=args.active_specialists, independent=args.independent,
+        active_heavy_jobs=args.active_heavy_jobs,
     )
     if args.action == "explain" and result["enabled"]:
         result["policy"] = {
@@ -125,6 +160,22 @@ def task_output(args, config):
     return result
 
 
+def observations(args):
+    remaining = getattr(args, "remaining_percent", None)
+    if remaining is not None and not 0 <= remaining <= 100:
+        raise AdvisorError("Remaining usage percent must be from 0 to 100.")
+    specialists = getattr(args, "active_specialists", None)
+    heavy_jobs = getattr(args, "active_heavy_jobs", None)
+    for field, value in (("active specialists", specialists), ("active heavy jobs", heavy_jobs)):
+        if value is not None:
+            integer(value, 0, 1_000_000, field)
+    return {"usage": usage_status(remaining)}
+
+
+def observed_slots(args, config):
+    return {"resources": resource_slots(config, args.active_specialists, args.active_heavy_jobs)}
+
+
 def main():
     parser = arguments()
     args = parser.parse_args()
@@ -135,26 +186,34 @@ def main():
     cwd = args.project.resolve()
     if not cwd.is_dir():
         raise AdvisorError("Project path must be an existing directory.")
+    observed = observations(args)
     if action == "doctor":
         capabilities = probe()
         installed = installations(cwd)
+        plugin = native_cache()
         try:
-            advisor = settings(load_config(cwd))
+            config = load_config(cwd)
+            advisor = settings(config)
+            observed.update(observed_slots(args, config))
         except (AdvisorError, OSError) as error:
             advisor = {"problem": str(error) if isinstance(error, AdvisorError) else "Could not read Advisor configuration."}
-        result = {"codex": capabilities, "advisor": advisor, "installations": installed}
+        result = {"codex": capabilities, "advisor": advisor, "installations": installed, "plugin": plugin,
+                  "host": resource_snapshot(), "mcp": mcp_inventory(cwd)} | observed
         print(json.dumps(result, indent=2))
-        return int(
-            not capabilities["supported"] or "problem" in advisor
-            or not any(item["present"] and item["owned"] for item in installed.values())
-            or any(item.get("issue") for item in installed.values())
-        )
-    if action in ("on", "off", "auto"):
+        legacy_found = any(item["present"] and item["owned"] for item in installed.values())
+        native_found = capabilities["native_plugin_cli"] and plugin["cached_versions"]
+        return int(not capabilities["supported"] or "problem" in advisor or not (legacy_found or native_found)
+                   or any(item.get("issue") for item in installed.values()) or bool(plugin.get("issue")))
+    if action in ("on", "off", *PRESETS):
         result = settings(set_state(cwd, action))
     else:
         config = load_config(cwd)
+        if action in ("status", "budget", "plan", "explain"):
+            observed.update(observed_slots(args, config))
         if action == "status":
-            result = settings(config) | {"installations": installations(cwd), "version": VERSION}
+            result = settings(config) | {
+                "installations": installations(cwd), "plugin": native_cache(), "version": VERSION,
+            } | observed
         elif action == "models":
             result = {
                 "source": "User Advisor configuration; account availability is unverified by Advisor.",
@@ -165,14 +224,15 @@ def main():
         elif action == "budget":
             result = {
                 "max_escalations": config.max_escalations,
-                "remaining_subscription_limits": "unavailable to Advisor",
+                "remaining_subscription_limits": ("user-supplied observation" if args.remaining_percent is not None
+                                                  else "unavailable to Advisor"),
                 "session_usage": "See Codex /status.",
                 "account_usage": "See Codex /usage where available.",
-            }
+            } | observed
         elif action == "validate":
             result = {"valid": True, "version": VERSION}
         else:
-            result = task_output(args, config)
+            result = task_output(args, config, observed)
     print(json.dumps(result, indent=2))
     return 0
 

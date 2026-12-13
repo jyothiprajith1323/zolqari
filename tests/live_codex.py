@@ -5,6 +5,7 @@ import selectors
 import shutil
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from fixtures import ROOT, environment
@@ -15,41 +16,53 @@ def run(cmd, env, cwd):
                           timeout=30, check=True).stdout
 
 
-def discover(binary, env, cwd):
-    requests = (
-        {"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "advisor_smoke", "version": "0.1.0"}}},
-        {"method": "initialized"},
-        {"id": 2, "method": "skills/list", "params": {"cwds": [str(cwd)], "forceReload": True}},
-    )
-    with subprocess.Popen([binary, "app-server", "--listen", "stdio://"], env=env, cwd=cwd,
+@contextmanager
+def client(command, env, cwd):
+    with subprocess.Popen(command, env=env, cwd=cwd,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           bufsize=0) as server, selectors.DefaultSelector() as selector:
         selector.register(server.stdout, selectors.EVENT_READ)
+
+        def send(request):
+            server.stdin.write((json.dumps(request) + "\n").encode())
+
+        def receive():
+            if not selector.select(15):
+                raise AssertionError("Timed out waiting for a Codex app-server response.")
+            line = server.stdout.readline()
+            if not line:
+                raise AssertionError("Codex app-server stopped unexpectedly.")
+            return json.loads(line)
+
+        def request(request_id, method, params):
+            send({"id": request_id, "method": method, "params": params})
+            for _ in range(100):
+                reply = receive()
+                if reply.get("id") == request_id:
+                    assert "result" in reply, f"{method} rejected: {reply.get('error')}"
+                    return reply["result"]
+            raise AssertionError(f"Missing {method} response.")
+
         try:
-            for request in requests:
-                server.stdin.write((json.dumps(request) + "\n").encode())
-                if "id" not in request:
-                    continue
-                for _ in range(100):
-                    if not selector.select(10):
-                        raise AssertionError("Timed out waiting for a Codex app-server response.")
-                    line = server.stdout.readline()
-                    if not line:
-                        raise AssertionError("Codex app-server stopped unexpectedly.")
-                    reply = json.loads(line)
-                    if reply.get("id") == request["id"]:
-                        if "result" not in reply:
-                            raise AssertionError("Codex app-server rejected the request.")
-                        break
-                else:
-                    raise AssertionError("Missing Codex app-server response.")
-            return [skill for entry in reply["result"]["data"] for skill in entry["skills"]]
+            request(1, "initialize", {"clientInfo": {"name": "advisor_smoke", "version": "0.2.0"}})
+            send({"method": "initialized"})
+            yield request, receive
         finally:
             server.terminate()
             try:
                 server.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 server.kill()
+
+
+def skills(request, cwd):
+    result = request(2, "skills/list", {"cwds": [str(cwd)], "forceReload": True})
+    return [skill for entry in result["data"] for skill in entry["skills"]]
+
+
+def discover(binary, env, cwd):
+    with client([binary, "app-server", "--listen", "stdio://"], env, cwd) as (request, _):
+        return skills(request, cwd)
 
 
 def check():

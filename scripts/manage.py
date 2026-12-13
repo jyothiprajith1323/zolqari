@@ -34,7 +34,7 @@ def owned(root):
     if not root.is_dir():
         raise AdvisorError(f"Existing path is outside Advisor ownership: {root}")
     manifest = read_manifest(root)
-    if contents(root) != manifest["files"]:
+    if contents(root, manifest["files"]) != manifest["files"]:
         raise AdvisorError(f"Advisor files were edited. Preserve or reconcile them before continuing: {root}")
     return manifest
 
@@ -114,7 +114,7 @@ def backup(root, old, edit):
     storage.mkdir(mode=0o700, parents=True, exist_ok=True)
     result = Path(tempfile.mkdtemp(prefix="change-", dir=storage))
     if old:
-        for name in (*FILES, MANIFEST):
+        for name in (*old["files"], MANIFEST):
             source = root / name
             no_symlinks(source)
             data = regular(source)
@@ -194,7 +194,7 @@ def execute(args, root, directory, dry_run=False):
                 raise AdvisorError(f"Source bundle file missing: {name_in_bundle}")
             checksum[name_in_bundle] = digest(data[0])
         desired = {
-            "owner": APP, "schema": 1, "version": VERSION, "files": checksum,
+            "owner": APP, "schema": 2, "version": VERSION, "files": checksum,
             "instructions": name, "created": created, "activation_key": key,
         }
         if old and args.action == "install" and old["files"] != checksum:

@@ -107,8 +107,28 @@ def escalation(event, matched_failure, attempted, used, limit):
     return "escalate", "Seek one read-only diagnosis, then return the bounded plan to the original implementer."
 
 
+def usage_status(remaining):
+    if remaining is None:
+        return {"source": "unavailable", "remaining_percent": None, "suggested_mode": None, "checkpoint": False}
+    mode = "balanced" if remaining > 60 else "economy" if remaining >= 30 else "conservation"
+    return {"source": "user-supplied", "remaining_percent": remaining,
+            "suggested_mode": mode, "checkpoint": remaining < 15}
+
+
+def resource_slots(config, active_specialists, active_heavy_jobs):
+    occupancy = {"max_specialists": active_specialists, "max_heavy_jobs": active_heavy_jobs}
+    slots = {}
+    for key, limit in config.resources.items():
+        active = occupancy[key]
+        available = max(0, limit - active) if active is not None else None
+        slots[key] = {"limit": limit, "active": active, "available": available if limit else 0}
+    return slots
+
+
 def decide(config, text, *, category=None, selected=None, context=0, event="none",
-           attempted=False, matched_failure=False, used=0, native=False):
+           attempted=False, matched_failure=False, used=0, native=False, usage_constrained=False,
+           remaining=None, operating_mode=None, essential=False, active_specialists=None,
+           independent=False, active_heavy_jobs=None):
     if not config.enabled:
         return {"enabled": False, "action": "disabled", "execution": "none"}
     if event in ("architecture", "security"):
@@ -117,6 +137,20 @@ def decide(config, text, *, category=None, selected=None, context=0, event="none
     if task.ambiguous and event not in ("pass", *STOP):
         event = "requirements"
     action, reason = escalation(event, matched_failure, attempted, used, config.max_escalations)
+    preset = "auto" if config.mode == "automatic" else config.policy
+    usage = usage_status(remaining)
+    effective = operating_mode or usage["suggested_mode"] or preset
+    if usage["checkpoint"]:
+        effective = "conservation"
+        if not essential and action in ("start", "correct", "escalate"):
+            action, reason = "checkpoint", "Record the current state and recommend pausing nonessential work."
+    if effective == "auto":
+        if task.risk == "high" or action == "escalate":
+            effective = "quality"
+        elif task.risk == "low" or usage_constrained:
+            effective = "economy"
+        else:
+            effective = "balanced"
     capability = max(LEVELS.index(task.complexity) + 1, 3 if event in ("architecture", "security") else 1)
     level = EFFORT[task.category]
     if capability == 3:
@@ -144,12 +178,25 @@ def decide(config, text, *, category=None, selected=None, context=0, event="none
         rationale = "Use an eligible user-preferred model or the lowest relative-cost confirmed candidate."
     else:
         rationale = "Keep the current model. No confirmed registry entry meets the requirements."
+    resources = resource_slots(config, active_specialists, active_heavy_jobs)
     native_eligible = bool(
-        config.mode == "automatic" and native and agent and
-        (action == "escalate" or (action == "start" and task.risk == "high"))
+        config.mode == "automatic" and native and agent and not usage_constrained
+        and resources["max_specialists"]["available"]
+        and (active_specialists == 0 or independent)
+        and effective != "conservation"
+        and (effective != "economy" or (action == "escalate" and task.risk == "high"))
+        and used < config.max_escalations
+        and (action == "escalate" or (action == "start" and task.risk == "high"))
     )
+    verification = VERIFY["complex" if task.risk == "high" and EFFORT[task.category] != "high"
+                          else task.category]
+    if action in ("start", "correct", "escalate") and (
+        config.review == "always" or (effective == "quality" and task.risk != "low")
+    ):
+        verification += " Review the deciding risk and run a second check that covers a distinct failure mode."
     return {
-        "enabled": True, "mode": config.mode, "task": asdict(task),
+        "enabled": True, "mode": config.mode, "policy": preset, "effective_policy": effective,
+        "task": asdict(task),
         "recommendation": {
             "model": model or "current", "effort": effort or level,
             "availability": "user-confirmed" if effort else "unverified",
@@ -159,8 +206,8 @@ def decide(config, text, *, category=None, selected=None, context=0, event="none
         "native_agent": agent if native_eligible else None,
         "action": action, "reason": reason, "escalations_used": used,
         "max_escalations": config.max_escalations,
-        "verification": VERIFY["complex" if task.risk == "high" and EFFORT[task.category] != "high"
-                               else task.category],
+        "resources": resources, "usage": usage,
+        "verification": verification,
         "focused_review": config.review == "always" or task.risk == "high" or event == "security",
         "execution": "none",
     }

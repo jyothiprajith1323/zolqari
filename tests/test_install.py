@@ -13,6 +13,7 @@ from fixtures import ROOT, environment, fake_codex
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import manage
+from integration import LEGACY_FILES
 
 
 class InstallationTests(unittest.TestCase):
@@ -101,6 +102,26 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual((self.project / "AGENTS.md").read_bytes(), initial)
         self.assertEqual(cfg.read_text(), "max_escalations = 0")
         self.assertFalse(any(self.project.glob(".agents/.advisor-transaction-*")))
+
+    def test_schema_one_install_upgrades_and_can_be_removed(self):
+        args = ("--project", str(self.project))
+        self.shell("install", *args, "--persistent")
+        manifest_path = self.local_skill / manage.MANIFEST
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest.update(schema=1, version="0.1.0",
+                        files={name: manifest["files"][name] for name in LEGACY_FILES})
+        manifest_path.write_text(json.dumps(manifest))
+        shutil.rmtree(self.local_skill / "references/agents")
+        instructions = self.project / "AGENTS.md"
+        initial = instructions.read_bytes()
+        self.shell("update", *args)
+        self.assertEqual(json.loads(manifest_path.read_bytes())["schema"], 2)
+        self.assertEqual(instructions.read_bytes(), initial)
+        backups = list(self.settings.glob("backups/*/skill"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(manage.contents(backups[0], LEGACY_FILES), manifest["files"])
+        self.shell("uninstall", *args)
+        self.assertFalse(self.local_skill.exists())
 
     def test_missing_unsupported_and_incomplete_codex(self):
         executable = self.fake / "codex"

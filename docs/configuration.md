@@ -13,7 +13,9 @@ The `on`, `off`, and `auto` commands write a separate user `state.toml`. `on` se
 | `enabled` | `true` | Boolean |
 | `mode` | `"advisory"` | `"advisory"` or `"automatic"` |
 | `preferred_model` | Current or best eligible | Identifier in the user registry |
-| `max_escalations` | `2` | Integer from 0 to 2 |
+| `max_escalations` | `2` | User ceiling from 0 to 16. A project may lower it |
+| `resources.max_specialists` | `1` | User ceiling from 0 to 64. A project may lower it |
+| `resources.max_heavy_jobs` | `1` | User ceiling from 0 to 64. A project may lower it |
 | `review` | `"high-risk"` | `"high-risk"` or `"always"`. Either scope can require always |
 | `logging` | `"off"` | `"off"` or `"stderr"`. Project settings can turn logging off |
 | `thresholds.moderate` | `2` | Integer from 1 to 20, lower than the complex threshold |
@@ -57,3 +59,48 @@ categories = ["architecture", "debugging"]
 - Project TOML may prefer an existing user registry model. It cannot introduce a model or assert account availability.
 
 Use `./bin/codex-advisor validate` after editing settings. Use `plan --help` for options, including `--category`, `--selected-model`, `--context-tokens`, and observed escalation evidence.
+
+## Operating modes and usage
+
+| Mode | Behavior |
+| --- | --- |
+| BALANCED | Normal routing and risk-based verification |
+| ECONOMY | Local checks first. A native consultation can qualify after an evidenced high-risk escalation |
+| QUALITY | Review the deciding risk and cover a distinct failure mode for medium- and high-risk work |
+| CONSERVATION | Essential work and required verification with local execution |
+
+The lowercase commands save the default mode. Use `plan --policy MODE` for a per-task override. `auto` opts into evaluating authorized native handoffs and uses task risk to pick a mode when usage is unavailable. A supplied percentage takes precedence over the persisted default. A per-task `--policy` takes precedence over the suggested mode except at the checkpoint threshold. Modes retain task risk floors, mandatory checks, and provider quota stops.
+
+Use a remaining percentage from the active Codex usage view or another explicit user observation. The Advisor helper is offline and does not read account credentials or infer allowance from process or call counts. An integrated client can use the official App Server usage method when it has an existing connection and the relevant account context. The helper labels its input as user-supplied and does not persist it. `--usage-constrained` remains available for qualitative evidence. [Codex App Server account usage](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md#provider-spend-in-account-usage-reads)
+
+| Remaining | Suggested mode |
+| --- | --- |
+| Above 60% | BALANCED |
+| 30–60% inclusive | ECONOMY |
+| 15% to below 30% | CONSERVATION |
+| Below 15% | CONSERVATION and checkpoint. Use `--essential` for work that must continue |
+
+```sh
+codex-advisor budget --remaining-percent 23
+codex-advisor plan 'Review authorization boundaries' --remaining-percent 23
+codex-advisor doctor --active-specialists 0 --active-heavy-jobs 1
+```
+
+## Resource limits and project MCP
+
+Pass `--active-specialists` from the current native agent view before considering a handoff and `--active-heavy-jobs` from the builds coordinated by the parent. An unknown count yields unknown capacity. Wait for an available slot before scheduling a heavy job. Use the build tool's worker limit as needed, such as `cargo test --jobs 1`, since one build can start many workers. Coordinate with other sessions when they share the same machine. On Linux and WSL, doctor reports same-user process counts from the visible namespace and cgroup v2 limits when visible. Those counts do not identify native agents, independent sessions, or individual build jobs.
+
+For a trusted local checkout, put scoped settings in `.codex/config.toml`. The following opt-in example caps native specialist threads and skips initialization of two existing servers **in that checkout**. Include only servers that the project can omit, and keep their global transport and credentials in place. Add servers used by only one repository to its project configuration instead of the user configuration. Advisor never edits native configuration or starts MCP servers from doctor. [Codex configuration layers](https://learn.chatgpt.com/docs/config-file/config-basic), [native specialist limits](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+
+```toml
+[agents]
+max_concurrent_threads_per_session = 1
+
+[mcp_servers.radare2]
+enabled = false
+
+[mcp_servers.semgrep]
+enabled = false
+```
+
+When the checkout needs a server for a one-off task, explicitly enable it at the next interactive launch. For example, start `codex -c mcp_servers.radare2.enabled=true` from the checkout and inspect `/mcp` once the session opens. This uses Codex's normal trust, approval and startup controls. For browser, database, and cloud MCP servers, use the same scoped setting with the local server's configured name. Doctor reports static transport and executable discovery separately from live health. [Codex MCP setup and status](https://learn.chatgpt.com/docs/extend/mcp), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
