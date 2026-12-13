@@ -1,0 +1,19 @@
+{
+  "name": "Codex Advisor",
+  "headline": "Intelligence behind your intelligence.",
+  "tagline": "Think smarter. Route better. Build more.",
+  "summary": "Classify engineering tasks, choose an appropriate reasoning level, and plan the checks and escalation steps that fit the work.",
+  "description": "An open-source, capability-aware task routing and specialist-agent orchestration toolkit for Codex CLI, designed to reduce unnecessary reasoning, improve engineering workflows and provide bounded escalation for complex tasks.",
+  "repository": "https://github.com/jyothiprajith1323/codex-advisor",
+  "website": "https://jyothiprajith1323.github.io/codex-advisor/",
+  "publishedRelease": "0.1.0",
+  "license": "MIT",
+  "categories": ["Agents & Orchestration", "Code Quality & Review"],
+  "keywords": ["Codex CLI", "agent skills", "model routing", "task delegation", "developer tools"],
+  "highlights": [
+    "Classify engineering tasks by risk and complexity.",
+    "Recommend an effort level that matches the task.",
+    "Choose a focused verification check.",
+    "Escalate repeated failures within a defined budget."
+  ]
+}
