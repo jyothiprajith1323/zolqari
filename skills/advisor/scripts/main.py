@@ -7,8 +7,10 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+COMMAND_NAME = "zolqari" if os.environ.get("ADVISOR_INVOKED_AS") == "zolqari" else "codex-advisor"
+
 if sys.version_info < (3, 11):
-    sys.exit("Codex Advisor requires Python 3.11 or newer.")
+    sys.exit(f"{COMMAND_NAME} requires Python 3.11 or newer.")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -20,7 +22,7 @@ from policy import EVENTS, decide, resource_slots, usage_status
 
 
 def arguments():
-    parser = argparse.ArgumentParser(prog="codex-advisor", description="Local engineering routing and verification advice")
+    parser = argparse.ArgumentParser(prog=COMMAND_NAME, description="Local engineering routing and verification advice")
     parser.add_argument("--version", action="version", version=VERSION)
     parser.add_argument("--project", type=Path, default=Path.cwd(),
                         help="working directory for project configuration")
@@ -242,5 +244,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except (AdvisorError, OSError, UnicodeError) as error:
         detail = str(error) if isinstance(error, AdvisorError) else "Local file or input operation failed."
-        print(f"codex-advisor: {detail}", file=sys.stderr)
+        print(f"{COMMAND_NAME}: {detail}", file=sys.stderr)
         sys.exit(2)

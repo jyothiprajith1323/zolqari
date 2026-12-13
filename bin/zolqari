@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+ADVISOR_INVOKED_AS=zolqari exec "$here/codex-advisor" "$@"

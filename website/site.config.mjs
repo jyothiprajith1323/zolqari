@@ -1,5 +1,7 @@
 import metadata from '../marketplace/metadata.json' with { type: 'json' };
 
+export const identity = metadata;
+
 export function siteConfig(value = metadata.website) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {

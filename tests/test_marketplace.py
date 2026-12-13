@@ -35,6 +35,7 @@ class MarketplaceTests(unittest.TestCase):
             full = next(name for name in names if "-full-" in name)
             with ZipFile(first / full) as archive:
                 self.assertEqual(archive.getinfo("bin/cadv").external_attr >> 16, 0o100755)
+                self.assertEqual(archive.getinfo("bin/zolqari").external_attr >> 16, 0o100755)
             candidate = next(name for name in names if "-agensi-" in name)
             with ZipFile(first / candidate) as archive:
                 self.assertEqual(set(archive.namelist()), {"SKILL.md", "scripts/route.py", "LICENSE"})
@@ -62,6 +63,9 @@ class MarketplaceTests(unittest.TestCase):
             outputs = [
                 subprocess.run([str(ROOT / "bin" / command), *options], cwd=project, env=env,
                                capture_output=True, text=True, timeout=5, check=True).stdout
-                for command in ("codex-advisor", "cadv")
+                for command in ("codex-advisor", "cadv", "zolqari")
             ]
-        self.assertEqual(outputs[0], outputs[1])
+            help_text = subprocess.run([str(ROOT / "bin/zolqari"), "--help"], cwd=project, env=env,
+                                       capture_output=True, text=True, timeout=5, check=True).stdout
+        self.assertEqual(outputs, [outputs[0]] * 3)
+        self.assertIn("usage: zolqari", help_text)

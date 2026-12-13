@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+import { copyFile, readFile } from 'node:fs/promises';
+import identity from '../../marketplace/metadata.json' with { type: 'json' };
 
 const origin = process.env.ADVISOR_PREVIEW ?? 'http://127.0.0.1:4321/codex-advisor/';
 const output = new URL('../public/', import.meta.url);
@@ -18,15 +19,17 @@ try {
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.goto(origin);
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: new URL('social/preview.png', output).pathname });
+  const social = new URL(identity.assets.socialPreview, output);
+  await page.screenshot({ path: social.pathname });
+  await copyFile(social, new URL(identity.assets.marketplaceCover, output));
   await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto(origin);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: new URL('social/github-preview.png', output).pathname });
   await page.setViewportSize({ width: 512, height: 512 });
-  const mark = await readFile(new URL('icons/mark.svg', output), 'utf8');
+  const mark = await readFile(new URL(identity.assets.mark, output), 'utf8');
   await page.setContent(`<body style="margin:0;background:#111110;display:grid;place-items:center;height:100vh"><div style="width:350px">${mark}</div></body>`);
-  await page.screenshot({ path: new URL('marketplace/icon-512.png', output).pathname });
+  await page.screenshot({ path: new URL(identity.assets.marketplaceIcon, output).pathname });
 } finally {
   await browser.close();
 }

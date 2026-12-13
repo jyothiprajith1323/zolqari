@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { environmentSiteConfig } from '../../site.config.mjs';
-import identity from '../../../marketplace/metadata.json';
+import { environmentSiteConfig, identity } from '../../site.config.mjs';
 
 const config = environmentSiteConfig();
 const base = config.base.replace(/\/$/, '') + '/';

@@ -1,4 +1,4 @@
-# Codex Advisor
+# Zolqari
 
 **Summary**
 
@@ -17,7 +17,7 @@ Software developers who want a consistent way to plan a change, investigate fail
 
 ## About this skill
 
-Small edits, compiler failures and high-risk changes deserve different verification. Codex Advisor turns a task objective into an explained routing recommendation. It identifies the task category and risk, proposes a reasoning level, and suggests the first check. If a correction fails for the same reason, it explains when a bounded diagnosis makes sense.
+Small edits, compiler failures and high-risk changes deserve different verification. Zolqari turns a task objective into an explained routing recommendation. It identifies the task category and risk, proposes a reasoning level, and suggests the first check. If a correction fails for the same reason, it explains when a bounded diagnosis makes sense.
 
 ### How it works
 

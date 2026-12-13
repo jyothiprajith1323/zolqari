@@ -19,4 +19,4 @@ Choose a new output directory. The generator writes deterministic ZIP files and 
 
 The packaged planner works without sending network requests. For tagged software and source provenance, consult the public release history.
 
-The full archive also provides a checkout-relative `bin/cadv` alias for the current advisory CLI. It forwards the same commands and exit codes. It leaves independently installed `cadv` executables on your PATH alone.
+The full archive provides `bin/zolqari` and a checkout-relative `bin/cadv` alias for the current advisory CLI. It forwards the same commands and exit codes. It leaves independently installed `cadv` executables on your PATH alone.

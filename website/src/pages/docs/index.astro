@@ -12,10 +12,10 @@ const base = import.meta.env.BASE_URL;
       <p>Install a standalone skill, run a terminal recommendation, or evaluate a native plugin from a reviewed source checkout.</p></header>
     <section class="doc-section" id="commands"><h2>Commands</h2>
       <div class="commands">
-        <Command title="Preview a local route" type="Standalone terminal" command="./bin/codex-advisor plan 'Implement a REST endpoint'" />
+        <Command title="Preview a local route" type="Source checkout or full archive" command={`./bin/${product.cliDisplayName} plan 'Implement a REST endpoint'`} />
         <Command title="Run the installed skill" type="Codex skill invocation" command="$advisor plan Investigate a concurrency bug" />
-        <Command title="Inspect settings" type="Standalone terminal" command="./bin/codex-advisor status" />
-        <Command title="Check the source-preview budget" type="Standalone terminal" command="./bin/codex-advisor budget --remaining-percent 23" />
+        <Command title="Inspect settings" type="Source checkout or full archive" command={`./bin/${product.cliDisplayName} status`} />
+        <Command title="Check the source-preview budget" type="Source checkout or full archive" command={`./bin/${product.cliDisplayName} budget --remaining-percent 23`} />
         <Command title="Choose the active model yourself" type="Native Codex command" command="/model" />
         <Command title="Inspect current session information" type="Native Codex command" command="/status" />
       </div>

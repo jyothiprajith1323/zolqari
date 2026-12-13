@@ -1,13 +1,13 @@
-# Codex Advisor
+# Zolqari
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="website/public/icons/logo-light.svg">
-  <img src="website/public/icons/logo-dark.svg" width="276" height="64" alt="Codex Advisor">
+  <img src="website/public/icons/logo-dark.svg" width="208" height="64" alt="Zolqari">
 </picture>
 
-**Intelligence behind your intelligence.**
+**Every task. The right intelligence.**
 
-Codex Advisor is an open-source routing toolkit for Codex CLI. It recommends model and reasoning settings, identifies the checks that would verify a change, and gives a bounded next step when a correction fails.
+Zolqari is an open-source routing toolkit for AI-assisted engineering. It is compatible with Codex CLI. It recommends model and reasoning settings, identifies the checks that would verify a change, and gives a bounded next step when a correction fails.
 
 [Product website](https://jyothiprajith1323.github.io/codex-advisor/) · [Interactive routing demo](https://jyothiprajith1323.github.io/codex-advisor/#demo) · [Releases](https://github.com/jyothiprajith1323/codex-advisor/releases)
 
@@ -15,7 +15,7 @@ A variable rename can start with one focused check. A deadlock needs a reproduci
 
 ## Install the latest release
 
-Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Review the tagged checkout before installing:
+Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. The v0.1.0 release was published as Codex Advisor and uses its original CLI name. Review the tagged checkout before installing:
 
 ```sh
 git clone --branch v0.1.0 https://github.com/jyothiprajith1323/codex-advisor.git
@@ -50,12 +50,12 @@ $codex-advisor:advisor status
 The terminal companion runs the same policy without a Codex conversation:
 
 ```sh
-./bin/codex-advisor plan 'Implement a REST endpoint'
-./bin/codex-advisor explain 'Diagnose repeated test failures' --event test --corrected --same-failure
-./bin/codex-advisor doctor
+./bin/zolqari plan 'Implement a REST endpoint'
+./bin/zolqari explain 'Diagnose repeated test failures' --event test --corrected --same-failure
+./bin/zolqari doctor
 ```
 
-The installed companion lives in the skill's `bin` directory. Use its full path from any project to apply that project's settings. `codex plugin list --marketplace codex-advisor-local --json` reports the native plugin's installed and enabled state.
+The Zolqari launcher ships in the source checkout and full local archive. The installed companion remains `codex-advisor` in the skill’s `bin` directory, and the checkout-relative `cadv` alias still works. Use its full path from any project to apply that project's settings. `codex plugin list --marketplace codex-advisor-local --json` reports the native plugin's installed and enabled state.
 
 ## Commands
 
@@ -122,4 +122,4 @@ The [distribution guide](marketplace/installation.md) covers the full installati
 
 Advisor's runtime is local. It sends no telemetry and stores no task history. Optional routing diagnostics contain category, risk, and action on stderr. The installer backs up instruction edits and preserves unrelated files. [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-Codex Advisor is an independent community project and is unaffiliated with OpenAI. Distributed under the [MIT License](LICENSE).
+Zolqari is an independent open-source project with no affiliation with or endorsement by OpenAI. Distributed under the [MIT License](LICENSE).

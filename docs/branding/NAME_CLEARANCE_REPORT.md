@@ -93,3 +93,18 @@ The USPTO opposition docket verifies that **JS Commerce Group LLC** asserted the
 ### Publication gate
 
 Approval is required for one public identity before repository renaming, Cloudflare project creation, marketplace publication, or subdomain registration. Registry searches with pending access and class filters remain scope limits. No claim of legal clearance is made. The approved identity will replace the public display values in the [canonical configuration](IDENTITY_CONFIGURATION.md); the current installation and runtime IDs remain compatible. The current public repository and site continue under Codex Advisor.
+
+## Phase 16 class-specific follow-up
+
+**Search date:** 2026-12-13 UTC. **Selected identity:** Zolqari (zol-KAR-ee). The project owner chose to wait for the outstanding registry results before publication.
+
+| Registry | Phase 16 result |
+| --- | --- |
+| USPTO | The public search UI showed **No results found** for the exact wordmark `Zolqari`, the class-specific expression `CM:(zolqari OR zolkari OR zolcari OR "zol qari") AND IC:(009 042)`, and the unfiltered spelling expansion `CM:(zolkari OR zolcari OR zolkary OR "zol qari")`. No relevant record was identified in those queries. [USPTO search](https://tmsearch.uspto.gov/) · [USPTO field-tag guide](https://www.uspto.gov/trademarks/search/federal-trademark-searching) |
+| EUIPO and TMview | EUIPO's advanced trademark page timed out. The TMview hostname did not resolve in the browser. The previous basic zero results do not substitute for the class-specific and broader checks. [Official EU search tools](https://www.euipo.europa.eu/en/search-ip) |
+| India | CAPTCHA and OTP require the account holder. In Public Search, finish both, then open **Wordmark**. Search `ZOLQARI`, `ZOL QARI`, `ZOLKARI` and `ZOLCARI` one at a time in class 9 and again in class 42. Repeat in **Phonetic** mode. [India Trade Marks Registry](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/) |
+| WIPO | The Global Brand Database browser challenge requires manual access. In **Brand Name**, use **Match exact expression**, **Fuzzy**, and **Phonetic** for Zolqari and the same variants. Apply Nice class 9 and class 42, then do an unfiltered pass to catch related goods outside those classes. [WIPO search](https://branddb.wipo.int/en) · [WIPO search strategy guide](https://www.wipo.int/documents/d/global-brand-database/docs-en-user-guide.pdf#page=11) |
+
+If EU access is available in a regular browser, open **eSearch plus → Advanced search → Trade marks**, query the mark name with exact and contains matching, and run class 9 and class 42 separately. In TMview repeat these terms in the mark-name search, including EUIPO and relevant national offices. Save the result counts and any relevant official record IDs, owners, status, filed classes and goods/services. Public result links or redacted screenshots are sufficient. Credentials, OTPs and session data are unnecessary.
+
+No material conflict was identified in the completed Zolqari searches. The incomplete jurisdictions can still contain similar marks or prior rights. The local product assets are ready for review. The public repository, hosting and domain remain at the publication gate.

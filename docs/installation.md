@@ -9,7 +9,7 @@ Use Bash, Python 3.11+, and Codex CLI 0.177.4+. The Python standard library is t
 | Project persistent | `bash scripts/install.sh --project /path/to/project --persistent` | Project skill plus the active project instruction file |
 | User-wide persistent | `bash scripts/install.sh --global --persistent --allow-global-instructions` | User skill plus the active instruction file in `$CODEX_HOME` or `~/.codex` |
 
-Add `--dry-run` to preview a command. Quote paths containing spaces. The terminal command lives at `bin/codex-advisor` inside the installed skill. Both the checkout and installed launchers accept `--project DIRECTORY` before the subcommand to evaluate configuration from another directory.
+Add `--dry-run` to preview a command. Quote paths containing spaces. Run `./bin/zolqari` from the current checkout or full archive. The installed skill retains `bin/codex-advisor`, and the checkout-relative `bin/cadv` alias still works. Use `./bin/codex-advisor` in the historical v0.1.0 checkout. Both the checkout and installed launchers accept `--project DIRECTORY` before the subcommand to evaluate configuration from another directory.
 
 Persistent activation appends a marked block to the nonempty `AGENTS.override.md` or to `AGENTS.md`. Codex reads instructions when constructing session context. Restart Codex after changing them. A project instruction chain has a byte limit. Advisor checks the target file against the default 32 KiB limit and leaves Codex's configured limits and trust settings in place. [Codex instruction precedence](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
