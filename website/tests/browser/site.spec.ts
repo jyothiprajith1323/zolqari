@@ -1,14 +1,18 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { environmentSiteConfig } from '../../site.config.mjs';
 
-const base = '/codex-advisor/';
+const config = environmentSiteConfig();
+const base = config.base.replace(/\/$/, '') + '/';
 
 for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
   test(`navigation, routing and layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const unsuccessful: string[] = [];
     page.on('response', (response) => {
-      if (!response.ok() && response.url().includes('127.0.0.1')) unsuccessful.push(response.url());
+      if (!response.ok() && response.status() !== 304 && response.url().includes('127.0.0.1')) {
+        unsuccessful.push(response.url());
+      }
     });
     const response = await page.goto(base);
     expect(response?.ok()).toBe(true);
@@ -23,7 +27,7 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
       await nav.getByRole('link', { name: 'Interactive Demo' }).click();
       await expect(menu).toHaveAttribute('aria-expanded', 'false');
     } else await nav.getByRole('link', { name: 'Interactive Demo' }).click();
-    await expect(page).toHaveURL(/#demo$/);
+    await expect(page).toHaveURL(new RegExp(`${base}playground/$`));
     await page.getByLabel('Example task').selectOption('Investigate a concurrency bug');
     await expect(page.locator('[data-result="agent"]')).toHaveText('advisor_diagnosis');
     await page.getByLabel('Resource constraints').selectOption('busy');
@@ -92,11 +96,31 @@ test('deep links, input privacy, and package delivery under the Pages base', asy
   expect(links.length).toBe(5);
   for (const link of links) {
     const href = await link.getAttribute('href');
-    expect(href).toMatch(/^\/codex-advisor\/downloads\//);
+    expect(href?.startsWith(base + 'downloads/')).toBe(true);
     const archive = await request.get(href!);
     expect(archive.ok()).toBe(true);
     expect((await archive.body()).subarray(0, 2).toString()).toBe('PK');
   }
-  expect(await (await request.get(base + 'sitemap.xml')).text()).toContain('https://jyothiprajith1323.github.io/codex-advisor/docs/');
+  expect(await (await request.get(base + 'sitemap.xml')).text()).toContain(config.origin + base + 'docs/');
   expect(await (await request.get(base + 'robots.txt')).text()).toContain('sitemap.xml');
+});
+
+test('required routes, canonical URLs and static host headers', async ({ page, request }) => {
+  const routes = ['', 'playground/', 'docs/', 'install/', 'compatibility/', 'architecture/',
+    'changelog/', 'marketplace/', 'privacy/', '404.html'];
+  const titles = new Set<string>();
+  for (const route of routes) {
+    const pageResponse = await page.goto(base + route);
+    expect(pageResponse?.ok()).toBe(true);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', config.origin + base + route);
+    titles.add(await page.title());
+  }
+  expect(titles.size).toBe(routes.length);
+  const headers = await (await request.get(base + '_headers')).text();
+  expect(headers).toContain("frame-ancestors 'none'");
+  expect(headers).toContain('Cache-Control: public, max-age=31536000, immutable');
+  const missing = await request.get(base + 'missing-test-page/');
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain('Return to Codex Advisor');
 });

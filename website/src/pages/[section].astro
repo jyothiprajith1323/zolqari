@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Playground from '../components/Playground.astro';
+import Architecture from '../components/Architecture.astro';
+import Command from '../components/Command.astro';
+import Distribution from '../components/Distribution.astro';
+import { sitePages } from '../data/pages';
+import { compatibility, install, product, releaseUrl, sourceVersion } from '../data/product';
+
+export function getStaticPaths() {
+  return sitePages.map((page) => ({ params: { section: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Layout title={`${page.title} — ${product.name}`} description={page.description} path={page.slug + '/'}>
+  <header class="wrap doc-hero"><h1>{page.title}</h1><p>{page.description}</p></header>
+  {page.slug === 'playground' && <><Playground /><Architecture /></>}
+  {page.slug === 'architecture' && <Architecture />}
+  {page.slug === 'install' && <div class="wrap">
+    <section class="doc-section">
+      <h2>Install the latest tagged skill</h2>
+      <p>Use Bash, Python 3.11+ and Codex CLI 0.177.4+. Review the checkout before executing its installer.</p>
+      <div class="commands">{install.map((entry) => <Command {...entry} />)}</div>
+      <p class="section-link">Use <code>.codex-advisor.toml</code> for repository settings. <a href={`${base}docs/#configuration`}>Configuration reference</a></p>
+    </section>
+  </div>}
+  {page.slug === 'compatibility' && <div class="wrap">
+    <section class="doc-section">
+      <h2>Runtime support</h2>
+      <div class="compat-list">{compatibility.map(([target, state, evidence]) =>
+        <div class="compat-row"><strong>{target}</strong><span class="chip">{state}</span><p>{evidence}</p></div>)}</div>
+    </section>
+  </div>}
+  {page.slug === 'changelog' && <div class="wrap">
+    <section class="doc-section">
+      <h2>v{product.publishedRelease} · Latest tagged release</h2>
+      <p>The tagged release includes the portable skill, local planner and managed installation.</p>
+      <p><a href={releaseUrl}>Read the release notes on GitHub</a></p>
+    </section>
+    <section class="doc-section">
+      <h2>v{sourceVersion} · Source preview</h2>
+      <p>The development branch adds native plugin packaging, usage-aware operating modes and resource-aware diagnostics.</p>
+      <p><a href={product.repository + '/blob/main/CHANGELOG.md'}>See repository changes</a></p>
+    </section>
+  </div>}
+  {page.slug === 'marketplace' && <div class="wrap">
+    <Distribution />
+    <section class="doc-section"><h2>Marketplace status</h2><p>The Agensi archive was tested locally as an isolated planner. Hosted delivery, platform review and listing approval are pending.</p>
+      <p><a href={`${base}privacy/`}>Data handling</a> · <a href={`${base}compatibility/`}>Runtime compatibility</a></p></section>
+  </div>}
+  {page.slug === 'privacy' && <div class="wrap">
+    <section class="doc-section"><h2>Browser preview</h2><p>The page evaluates example and custom tasks in your browser. It does not send the text to a server, require an account or keep task history. Local storage can remember your theme selection.</p></section>
+    <section class="doc-section"><h2>Local planner</h2><p>The terminal tool runs locally and sends no product telemetry. Optional stderr logging reports category, risk and action. Codex sessions and approved native handoffs use your configured provider and its privacy terms.</p></section>
+    <section class="doc-section"><h2>Hosting and download providers</h2><p>Static hosting and package distribution providers handle requests under their own privacy terms. The Agensi test archive contains an optional planner that receives input through standard input and makes no network requests.</p></section>
+  </div>}
+</Layout>

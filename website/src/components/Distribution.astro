@@ -1,0 +1,21 @@
+---
+import { product, sourceVersion } from '../data/product';
+
+const base = import.meta.env.BASE_URL;
+const packages = [
+  ['full', 'Full installation', 'Managed install, update and uninstall with the standalone skill.'],
+  ['skill', 'Standalone skill', 'Portable Codex skill with the bundled planner and handoff reference.'],
+  ['companion', 'Terminal companion', 'Bash and Python planner without skill activation.'],
+  ['native', 'Native plugin marketplace', 'Local Codex marketplace archive for compatible clients.'],
+  ['agensi', 'Agensi test package', 'One SKILL.md and one self-contained optional Python script.'],
+];
+---
+<section class="doc-section" id="downloads">
+  <h2>Distribution packages</h2>
+  <p>These archives are built from source preview v{sourceVersion}. For tagged software, check the <a href={product.repository + '/releases'}>public release history</a>.</p>
+  <div class="package-list">
+    {packages.map(([kind, name, description]) => <article><h3>{name}</h3><p>{description}</p>
+      <a download href={`${base}downloads/codex-advisor-${kind}-${sourceVersion}.zip`}>Download {name} ZIP</a>
+    </article>)}
+  </div>
+</section>

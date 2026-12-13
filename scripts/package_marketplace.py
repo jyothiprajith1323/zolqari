@@ -51,7 +51,7 @@ def archive(destination, entries):
         for name, data in sorted(entries.items()):
             item = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             item.compress_type = ZIP_DEFLATED
-            item.external_attr = (0o100755 if name.endswith(("bin/codex-advisor", ".sh")) else 0o100644) << 16
+            item.external_attr = (0o100755 if name.endswith(("bin/codex-advisor", "bin/cadv", ".sh")) else 0o100644) << 16
             out.writestr(item, data, compresslevel=9)
 
 
@@ -65,7 +65,7 @@ def build(destination, *, replace_generated=False):
     skill = {f"advisor/{name}": content(SOURCE / name) for name in FILES}
     full = {f"skills/{name}": data for name, data in skill.items()}
     full.update({name: content(ROOT / name) for name in (
-        "bin/codex-advisor", "scripts/manage.py", "scripts/install.sh", "scripts/update.sh",
+        "bin/codex-advisor", "bin/cadv", "scripts/manage.py", "scripts/install.sh", "scripts/update.sh",
         "scripts/uninstall.sh", "docs/installation.md", "docs/configuration.md",
     )})
     companion = {name: data for name, data in skill.items()

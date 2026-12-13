@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from fixtures import ROOT
+from fixtures import ROOT, environment
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_marketplace import build
@@ -22,6 +22,9 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(len(names), 5)
             for name in names:
                 self.assertEqual((first / name).read_bytes(), (second / name).read_bytes())
+            full = next(name for name in names if "-full-" in name)
+            with ZipFile(first / full) as archive:
+                self.assertEqual(archive.getinfo("bin/cadv").external_attr >> 16, 0o100755)
             candidate = next(name for name in names if "-agensi-" in name)
             with ZipFile(first / candidate) as archive:
                 self.assertEqual(set(archive.namelist()), {"SKILL.md", "scripts/route.py", "LICENSE"})
@@ -41,3 +44,14 @@ class MarketplaceTests(unittest.TestCase):
                                       input='{"objective":"test","remaining_percent":true}', text=True,
                                       capture_output=True, timeout=5)
             self.assertEqual(rejected.returncode, 2)
+
+    def test_checkout_alias_forwards_to_current_planner(self):
+        options = ["plan", "Rename a variable"]
+        with tempfile.TemporaryDirectory() as temp:
+            env, project, _, _, _ = environment(Path(temp).resolve())
+            outputs = [
+                subprocess.run([str(ROOT / "bin" / command), *options], cwd=project, env=env,
+                               capture_output=True, text=True, timeout=5, check=True).stdout
+                for command in ("codex-advisor", "cadv")
+            ]
+        self.assertEqual(outputs[0], outputs[1])

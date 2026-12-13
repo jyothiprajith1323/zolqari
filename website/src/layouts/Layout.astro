@@ -6,14 +6,15 @@ import { product } from '../data/product';
 interface Props { title: string; description: string; path?: string; }
 const { title, description, path = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const url = new URL(path, product.website).href;
-const social = new URL('social/preview.png', product.website).href;
-const nav = [['Overview', '#overview'], ['Interactive Demo', '#demo'], ['Documentation', 'docs/'],
-  ['Installation', '#install'], ['Releases', product.repository + '/releases'], ['GitHub', product.repository]];
+const homepage = new URL(base, Astro.site);
+const url = new URL(path, homepage).href;
+const social = new URL('social/preview.png', homepage).href;
+const nav = [['Overview', '#overview'], ['Interactive Demo', 'playground/'], ['Documentation', 'docs/'],
+  ['Installation', 'install/'], ['Releases', product.repository + '/releases'], ['GitHub', product.repository]];
 const ld = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: product.name,
   applicationCategory: 'DeveloperApplication', operatingSystem: 'Linux, macOS',
-  url: product.website, description: product.summary, softwareVersion: product.publishedRelease,
+  url: homepage.href, description: product.summary, softwareVersion: product.publishedRelease,
   downloadUrl: product.repository + '/releases/latest', license: product.repository + '/blob/main/LICENSE',
 };
 ---
@@ -69,6 +70,8 @@ const ld = {
         <p>Independent open-source software. MIT licensed.</p></div>
       <nav aria-label="Footer">
         <a href={`${base}docs/`}>Docs</a>
+        <a href={`${base}marketplace/`}>Packages</a>
+        <a href={`${base}privacy/`}>Privacy</a>
         <a href={product.repository + '/blob/main/CONTRIBUTING.md'}>Contribute</a>
         <a href={product.repository + '/blob/main/LICENSE'}>License</a>
       </nav>

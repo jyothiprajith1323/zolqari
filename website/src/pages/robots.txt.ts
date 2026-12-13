@@ -1,7 +1,8 @@
-import { product } from '../data/product';
+import type { APIRoute } from 'astro';
 
-export function GET() {
-  return new Response(`User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', product.website).href}\n`, {
+export const GET: APIRoute = ({ site }) => {
+  const home = new URL(import.meta.env.BASE_URL, site);
+  return new Response(`User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', home).href}\n`, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
-}
+};

@@ -1,15 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Command from '../../components/Command.astro';
+import Distribution from '../../components/Distribution.astro';
 import { product, sourceVersion } from '../../data/product';
 const base = import.meta.env.BASE_URL;
-const packages = [
-  ['full', 'Full installation', 'Managed install, update and uninstall with the standalone skill.'],
-  ['skill', 'Standalone skill', 'Portable Codex skill folder with the bundled planner and handoff reference.'],
-  ['companion', 'Terminal companion', 'Bash and Python planner without skill activation.'],
-  ['native', 'Native plugin marketplace', 'Local Codex marketplace archive for compatible clients.'],
-  ['agensi', 'Agensi test package', 'One SKILL.md and one self-contained, optional Python script.'],
-];
+
 ---
 <Layout title="Documentation and downloads — Codex Advisor" description="Install Codex Advisor, configure routing, and download the standalone skill, companion, or native plugin preview." path="docs/">
   <div class="wrap">
@@ -30,14 +25,7 @@ const packages = [
       <p>User preferences live in <code>~/.config/codex-advisor/config.toml</code> or under the configured XDG directory. Apply repository preferences with <code>.codex-advisor.toml</code> at the Git root. Confirm availability in your own Codex session before adding candidate models.</p>
       <p>Use <code>doctor</code> for installation diagnostics and <code>plan --help</code> for supported routing inputs. <a href={product.repository + '/blob/main/docs/configuration.md'}>Read the configuration reference</a>.</p>
     </section>
-    <section class="doc-section" id="downloads"><h2>Distribution packages</h2>
-      <p>These ZIP files come from the source preview v{sourceVersion}. For tagged software, use the <a href={product.repository + '/releases'}>public release history</a>. Unpack archives before use.</p>
-      <div class="package-list">
-        {packages.map(([kind, name, description]) => <article><h3>{name}</h3><p>{description}</p>
-          <a download href={`${base}downloads/codex-advisor-${kind}-${sourceVersion}.zip`}>Download {name} ZIP</a>
-        </article>)}
-      </div>
-    </section>
+    <Distribution />
     <section class="doc-section" id="native"><h2>Native plugin preview</h2>
       <p>Use a fresh session and a Codex CLI that provides native plugin commands. The marketplace directory must remain available for discovery and updates.</p>
       <div class="commands">
