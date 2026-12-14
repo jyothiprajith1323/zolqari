@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="11" fill="#181716" stroke="#514b46" stroke-width="2"/>
-  <path d="M16 16h0m8 0h0m8 0h0m8 0h0m8 0h0M40 24h0m-8 8h0m-8 8h0M16 48h0m8 0h0m8 0h0m8 0h0m8 0h0" fill="none" stroke="#f25448" stroke-width="6.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="zq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1145"/><stop offset="1" stop-color="#0a0620"/></linearGradient>
+    <linearGradient id="zq-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+    <linearGradient id="zq-dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".45" stop-color="#c084fc"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#zq-bg)" stroke="url(#zq-edge)" stroke-width="2"/>
+  <path d="M16 16h0m8 0h0m8 0h0m8 0h0m8 0h0M40 24h0m-8 8h0m-8 8h0M16 48h0m8 0h0m8 0h0m8 0h0m8 0h0" fill="none" stroke="url(#zq-dot)" stroke-width="6.5" stroke-linecap="round"/>
 </svg>
