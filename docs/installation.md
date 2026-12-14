@@ -2,6 +2,8 @@
 
 Use Bash, Python 3.11+, and Codex CLI 0.177.4+. The Python standard library is the only runtime dependency. The installer detects Linux, macOS, or WSL and probes the Codex executable on your `PATH` using an empty temporary home. It uses the documented user and project skill roots. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills)
 
+Get the tagged source from the [Zolqari release history](https://github.com/jyothiprajith1323/zolqari/releases), or review the [install guide and preview downloads](https://zolqari.pages.dev/install/) for the development checkout.
+
 | Mode | Command | Destination |
 | --- | --- | --- |
 | User-wide skill only (default) | `bash scripts/install.sh --global --skill-only` | `~/.agents/skills/advisor` |

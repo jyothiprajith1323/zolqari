@@ -1,6 +1,6 @@
 # Zolqari deployment readiness
 
-**Status — AUTHORIZED.** The owner approved publication and authorized one OpenRepos registration PR subject to the provider's terms. [Publication decision](PUBLICATION_APPROVAL_DRAFT.md). The current public repository is [Codex Advisor](https://github.com/jyothiprajith1323/codex-advisor), with `main` as the default branch. Keep the existing [GitHub Pages site](https://jyothiprajith1323.github.io/codex-advisor/) available until the new production site passes verification. Retain history, tags, releases, issues and redirects.
+**Status — Pages production verified.** The [Cloudflare Pages site](https://zolqari.pages.dev/) passed production browser verification before the repository was renamed to [jyothiprajith1323/zolqari](https://github.com/jyothiprajith1323/zolqari). The default branch is `main`. GitHub redirects the old repository URL to the renamed repository. The owner authorized one OpenRepos registration PR subject to the provider's terms. [Publication decision](PUBLICATION_APPROVAL_DRAFT.md)
 
 ## Exact Cloudflare Pages dashboard configuration
 
@@ -9,8 +9,8 @@ After approval, open **Workers & Pages → Create application → Pages → Conn
 | Dashboard field | Value |
 | --- | --- |
 | Account product and plan | Cloudflare Pages, Free |
-| Project name | `zolqari`, subject to availability in the selected account |
-| Git repository | `jyothiprajith1323/zolqari` after the authorized rename. Connect to the existing repository. |
+| Project name | `zolqari` |
+| Git repository | `jyothiprajith1323/zolqari` |
 | Production branch | `main`, the verified current GitHub default |
 | Production deployments | Automatic deployments enabled for `main` |
 | Preview deployments | Enable branch previews. Use the working migration branch or relevant PR branches. |
@@ -20,15 +20,30 @@ After approval, open **Workers & Pages → Create application → Pages → Conn
 | Build output directory | `dist`, relative to `website` |
 | Build image | Version 3 |
 | Environment in production and preview | `NODE_VERSION=24.22.3`, `PYTHON_VERSION=3.13.3`, `SKIP_DEPENDENCY_INSTALL=1`, `ASTRO_TELEMETRY_DISABLED=1` |
-| Canonical origin and base | Set `ADVISOR_SITE_URL` to the actual verified HTTPS production origin, with a trailing slash. Use the same canonical origin for preview builds. This sets Astro's base to `/`. Inspect the assigned Pages hostname before promoting the build. |
+| Canonical origin and base | `ADVISOR_SITE_URL=https://zolqari.pages.dev/` for production and preview builds. This sets Astro's base to `/`. |
 
 The Cloudflare build image documents the runtime variables and the setting that suppresses automatic installation. The locked npm command supplies the website dependencies without running package lifecycle scripts. The build uses the existing Astro static configuration and no adapter or Pages Functions. [Build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Build image and environment variables](https://developers.cloudflare.com/pages/configuration/build-image/) · [Branch previews](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
 
 The artifact contains `404.html` and `_headers`. Cloudflare applies site-wide security headers and one-year immutable caching to fingerprinted `/_astro/` content. Verify the live headers and the 404 status after deployment. The sitemap, canonical tags, and Open Graph image follow the verified origin. The configured brand logo, screenshots, marketplace assets and five download archives ship in the static artifact. The exposed compatibility command remains `cadv`. [Pages static headers](https://developers.cloudflare.com/pages/configuration/headers/) · [Install and archives](../../marketplace/installation.md)
 
+## Workers Static Assets compatibility check
+
+Use **Cloudflare Pages Free** for production and the planned `zolqari.sourcepage.io` claim. On 14 December 2026 the OpenRepos allowlist included `*.pages.dev`, omitted `*.workers.dev`, and had an empty `custom` list. OpenRepos can review a custom target, but adding a Workers Custom Domain also requires control of an active Cloudflare zone. A Workers route requires a proxied DNS record in such a zone. OpenRepos controls `sourcepage.io` and provisions external DNS-only CNAMEs. Pages has a supported workflow for this arrangement. [OpenRepos allowlist](https://github.com/openrepos-org/register/blob/main/targets.json) · [OpenRepos Pages setup](https://openrepos.org/guides/cloudflare-pages) · [Workers custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) · [Workers routes](https://developers.cloudflare.com/workers/configuration/routing/routes/) · [Pages external subdomains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+The existing build can also serve on an assets-only Worker. The [optional Wrangler example](wrangler.workers.example.jsonc) points to `website/dist` and declares no Worker script or bindings. It uses directory-style Astro routes and the existing `404.html` as the missing-page response. Astro copies the existing `_headers` into `dist` for Cloudflare to apply to static responses, including the security policy and immutable `/_astro/` caching. The ten-page build and the pinned Wrangler 4.173.1 dry run passed. Wrangler found 50 files and no bindings. Static asset requests are free in this configuration. [Workers static assets](https://developers.cloudflare.com/workers/static-assets/) · [Static response headers](https://developers.cloudflare.com/workers/static-assets/headers/) · [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
+
+For a future Workers-only deployment, the build settings are production branch `main`, root directory `website`, and build command `npm ci --ignore-scripts && npm run typecheck && npm test && npm run build`. Use the same build tool versions and skip-install setting as in the Pages configuration above. For the assigned Worker, the build-time `ADVISOR_SITE_URL` would be `https://zolqari.jyothiprajith1323.workers.dev/`, which sets the Astro base to `/` and generates matching canonicals, sitemap and social metadata. The following command would publish that Worker from `website/`. Add `--dry-run` for local validation. The example opts into its `workers.dev` endpoint through `workers_dev`. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Build environment](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+
+```sh
+npm exec --yes --ignore-scripts --package=wrangler@4.173.1 -- \
+  wrangler deploy --config ../docs/branding/wrangler.workers.example.jsonc
+```
+
+Local Wrangler preview served all ten routes, security and immutable asset headers, the sitemap, `robots.txt`, and the standalone ZIP. A missing path returned the branded page with HTTP 404. Workers normalized a direct `/404.html` request to `/404`. The assigned public Worker endpoint returned HTTP 404. The dashboard's previous build log was unavailable, so its failure cause could not be confirmed. The example remains outside the site's default build. Rebuild with the verified Pages `ADVISOR_SITE_URL` before any Pages upload. The approved Pages cutover still gates the GitHub repository rename.
+
 ## OpenRepos registration draft
 
-[Prepared JSON entry](openrepos.zolqari.example.json) is a merge fragment for the existing provider register. The preferred label is **zolqari.sourcepage.io**. The repository slug and `zolqari.pages.dev` are intended values until GitHub and Cloudflare verify them. Re-read the live register and reserved list when ready to submit. The prior lookup showed no merged claim or reservation and did not reserve the name.
+[Registration JSON entry](openrepos.zolqari.example.json) is a merge fragment for the existing provider register. It uses the preferred label **zolqari.sourcepage.io**, the verified renamed repository and the assigned **zolqari.pages.dev** production target. Re-read the live register and reserved list when ready to submit. The prior lookup showed no merged claim or reservation and did not reserve the name.
 
 On 2026-12-14 UTC the draft domain, label, fields, and URL/hostname formats matched the live schema. A read-only check found no merged or reserved `zolqari` label and confirmed Cloudflare Pages in the target allowlist. Ownership, the published badge, the real origin, and the provider's PR checks still need verification at submission.
 

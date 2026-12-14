@@ -9,7 +9,9 @@
 
 Zolqari is an open-source routing toolkit for AI-assisted engineering. It is compatible with Codex CLI. It recommends model and reasoning settings, identifies the checks that would verify a change, and gives a bounded next step when a correction fails.
 
-[Product website](https://jyothiprajith1323.github.io/codex-advisor/) · [Interactive routing demo](https://jyothiprajith1323.github.io/codex-advisor/#demo) · [Releases](https://github.com/jyothiprajith1323/codex-advisor/releases)
+[Product website](https://zolqari.pages.dev/) · [Interactive routing demo](https://zolqari.pages.dev/playground/) · [Releases](https://github.com/jyothiprajith1323/zolqari/releases)
+
+[![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/zolqari.sourcepage.io.json&style=flat-square)](https://zolqari.sourcepage.io/)
 
 A variable rename can start with one focused check. A deadlock needs a reproducible failure and a hypothesis about lock ordering. Advisor helps choose the investigation that fits the work. The planner is deterministic and the browser demo is a local policy simulation.
 
@@ -18,8 +20,8 @@ A variable rename can start with one focused check. A deadlock needs a reproduci
 Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. The v0.1.0 release was published as Codex Advisor and uses its original CLI name. Review the tagged checkout before installing:
 
 ```sh
-git clone --branch v0.1.0 https://github.com/jyothiprajith1323/codex-advisor.git
-cd codex-advisor
+git clone --branch v0.1.0 https://github.com/jyothiprajith1323/zolqari.git
+cd zolqari
 bash scripts/install.sh --global --skill-only
 ```
 

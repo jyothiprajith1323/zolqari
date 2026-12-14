@@ -1,6 +1,6 @@
 # Agensi rebranding email draft
 
-**Status:** Draft for review. Await naming publication approval and replace the production URL placeholder after verification. Marketplace listing text is maintained separately under the platform's link rules.
+**Status:** Unsent draft for review. Marketplace listing text follows the platform's link rules.
 
 **To:** Agensi team
 
@@ -8,12 +8,13 @@
 
 Hello Agensi team,
 
-We're preparing to rename our open-source project Codex Advisor to Zolqari. It provides task classification, reasoning guidance, verification steps, and bounded escalation for software work. The standalone Agensi package remains advisory and includes the same optional local Python planner.
+Our open-source project Codex Advisor is now Zolqari. It provides task classification, reasoning guidance, verification steps, and bounded escalation for software work. The standalone Agensi package remains advisory and includes the optional local Python planner.
 
 Could you confirm the best way to update the listing name and assets while preserving the existing listing history and package delivery, if applicable?
 
-- Website: {{verified_production_url}}
-- Interactive playground: {{verified_production_url}}playground/
+- [Website](https://zolqari.pages.dev/)
+- [Interactive playground](https://zolqari.pages.dev/playground/)
+- [GitHub repository](https://github.com/jyothiprajith1323/zolqari)
 
 Thank you,
 

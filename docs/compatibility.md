@@ -1,6 +1,6 @@
 # Compatibility
 
-GitHub identifies **v0.1.0** as the latest published release. Development packages generated from the current source are marked **v0.2.0 preview**. [Release history](https://github.com/jyothiprajith1323/codex-advisor/releases)
+GitHub identifies **v0.1.0** as the latest published release. Development packages generated from the current source are marked **v0.2.0 preview**. [Release history](https://github.com/jyothiprajith1323/zolqari/releases)
 
 | Surface | Status | Evidence and limits |
 | --- | --- | --- |
