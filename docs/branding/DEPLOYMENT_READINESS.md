@@ -1,6 +1,6 @@
 # Zolqari deployment readiness
 
-**Status:** Prepared locally. Publication awaits the outstanding trademark evidence and the owner's explicit decision. The public repository is currently [Codex Advisor](https://github.com/jyothiprajith1323/codex-advisor) and GitHub confirms public visibility and `main` as the default branch. Keep the existing [GitHub Pages site](https://jyothiprajith1323.github.io/codex-advisor/) available until the new production site passes verification. Retain history, tags, releases, issues and redirects.
+**Status — AUTHORIZED.** The owner approved publication and authorized one OpenRepos registration PR subject to the provider's terms. [Publication decision](PUBLICATION_APPROVAL_DRAFT.md). The current public repository is [Codex Advisor](https://github.com/jyothiprajith1323/codex-advisor), with `main` as the default branch. Keep the existing [GitHub Pages site](https://jyothiprajith1323.github.io/codex-advisor/) available until the new production site passes verification. Retain history, tags, releases, issues and redirects.
 
 ## Exact Cloudflare Pages dashboard configuration
 

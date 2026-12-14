@@ -112,3 +112,22 @@ No material conflict was identified in the completed Zolqari searches. The incom
 ## Phase 17 evidence intake
 
 **2026-12-14 UTC:** No new manual trademark results were supplied. The completed USPTO class 9 and 42 checks and EUIPO basic check remain on record. The EUIPO advanced, TMview, WIPO and India searches remain incomplete. Accept public result counts, record URLs, registration details or redacted screenshots for review. The chosen name remains Zolqari and publication remains on hold. [Outstanding search instructions](#phase-16-class-specific-follow-up)
+
+## Phase 18 launch gate
+
+**14 December 2026 UTC · PENDING OWNER DECISION.** The project owner supplied an independent screening update. The prior completed USPTO searches and EUIPO basic searches remain on record. The supplementary public web search reported no relevant software trademark conflict for Zolqari. This is preliminary screening evidence.
+
+| Source | Independently reported access and result |
+| --- | --- |
+| EUIPO advanced search | Inaccessible through web retrieval. Classes 9 and 42 remain unverified. [EUIPO search tools](https://www.euipo.europa.eu/en/search-ip) |
+| TMview | Inaccessible through web retrieval. Classes 9 and 42 remain unverified. [TMview](https://www.tmdn.org/tmview/) |
+| WIPO Global Brand Database | The official site opened. ALTCHA browser verification prevented retrieval of registry results. [WIPO search](https://branddb.wipo.int/en) |
+| Indian Trade Marks Registry | The official registry opened. CAPTCHA and email or mobile OTP authentication prevented the searches from being run. [Indian public search](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/) |
+
+These four access failures have no verified result counts. Similar marks or prior rights could still exist in the unchecked sources. Formal legal clearance has not been obtained. Publication remains on hold pending the owner's explicit decision on whether to proceed with these gaps or defer for further registry or counsel review. [Outstanding search instructions](#phase-16-class-specific-follow-up) · [Consolidated publication decision](PUBLICATION_APPROVAL_DRAFT.md)
+
+### Owner confirmation and final naming decision
+
+**AUTHORIZED.** The owner reports previously completing manual searches in EUIPO, TMview, WIPO and the Indian Trade Marks Registry and finding no registrations under the name Zolqari. This is user-confirmed preliminary screening evidence. The underlying queries, class filters and registry records were not supplied for independent verification. The earlier web retrieval failures retain their separate status, and the completed USPTO and EUIPO basic-search results remain on record.
+
+The owner acknowledged the remaining uncertainty and explicitly approved Zolqari for publication. Similar marks, prior rights and unregistered uses remain possible. Formal legal clearance has not been established.

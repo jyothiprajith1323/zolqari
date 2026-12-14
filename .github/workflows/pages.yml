@@ -72,7 +72,8 @@ jobs:
           path: website/dist
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Keep the existing GitHub Pages deployment available during the Cloudflare cutover.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 6
