@@ -85,7 +85,6 @@ const initial = simulate({
   </div>
 </section>
 <script>
-  import { simulate } from '../lib/simulate.mjs';
   const form = document.querySelector<HTMLFormElement>('#route-form');
   const objective = document.querySelector<HTMLTextAreaElement>('#objective');
   const preset = document.querySelector<HTMLSelectElement>('#preset');
@@ -93,9 +92,19 @@ const initial = simulate({
   const error = document.querySelector<HTMLElement>('#route-error');
   const path = document.querySelector<HTMLElement>('#routing-steps');
   const elements = [...document.querySelectorAll<HTMLElement>('[data-result]')];
+  let planner: Promise<typeof import('../lib/simulate.mjs')> | undefined;
+  let latestRequest = 0;
 
-  function update(animate = true) {
+  function loadPlanner() {
+    return planner ??= import('../lib/simulate.mjs').catch((reason: unknown) => {
+      planner = undefined;
+      throw reason;
+    });
+  }
+
+  async function update() {
     if (!form || !objective || !status || !error) return;
+    const request = ++latestRequest;
     const text = objective.value.trim();
     if (!text) {
       objective.setAttribute('aria-invalid', 'true');
@@ -107,6 +116,14 @@ const initial = simulate({
     error.textContent = '';
     const options = new FormData(form);
     const value = (name: string) => String(options.get(name) ?? '');
+    let simulate: Awaited<ReturnType<typeof loadPlanner>>['simulate'];
+    try {
+      ({ simulate } = await loadPlanner());
+    } catch {
+      if (request === latestRequest) error.textContent = 'The routing preview could not load. Please try again.';
+      return;
+    }
+    if (request !== latestRequest) return;
     const route = simulate({
       objective: text, mode: value('mode'), remaining: Number(value('remaining')),
       failures: Number(value('failures')), resources: value('resources'), models: Number(value('models')),
@@ -122,19 +139,21 @@ const initial = simulate({
       element.textContent = values[key];
     }
     status.textContent = `Route ready. ${route.category}, ${route.effort} effort, ${route.effective} policy. ${values.delegation}.`;
-    if (animate && path) {
+    if (path) {
       path.dataset.outcome = route.action;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       path.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
       path.classList.remove('routed');
       requestAnimationFrame(() => requestAnimationFrame(() => path.classList.add('routed')));
     }
   }
 
-  form?.addEventListener('submit', (event) => { event.preventDefault(); update(); });
+  form?.addEventListener('focusin', () => { void loadPlanner().catch(() => {}); }, { once: true });
+  form?.addEventListener('submit', (event) => { event.preventDefault(); void update(); });
   preset?.addEventListener('change', () => {
     if (!objective) return;
     objective.value = preset.value;
-    if (preset.value) update();
+    if (preset.value) void update();
     else objective.focus();
   });
   objective?.addEventListener('input', () => {

@@ -83,6 +83,41 @@ for (const theme of ['dark', 'light']) {
   });
 }
 
+test('the mobile hero visual stays in place while both fonts load', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 823 });
+  let releaseFonts!: () => void;
+  const fontGate = new Promise<void>((resolve) => { releaseFonts = resolve; });
+  await page.route('**/*.woff2', async (route) => {
+    await fontGate;
+    await route.continue();
+  });
+  const visual = page.locator('.hero-visual');
+  let before;
+  try {
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await expect(visual).toBeVisible();
+    before = await visual.boundingBox();
+  } finally {
+    releaseFonts();
+  }
+  await page.evaluate(() => document.fonts.ready);
+  const after = await visual.boundingBox();
+  expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(412);
+});
+
+test('the planner module loads on interaction and the first route completes', async ({ page }) => {
+  const plannerRequests: string[] = [];
+  page.on('request', (req) => {
+    if (/\/_astro\/simulate\..*\.js$/.test(new URL(req.url()).pathname)) plannerRequests.push(req.url());
+  });
+  await page.goto(base);
+  expect(plannerRequests).toHaveLength(0);
+  await page.getByLabel('Example task').selectOption('Investigate a concurrency bug');
+  await expect(page.locator('[data-result="agent"]')).toHaveText('advisor_diagnosis');
+  expect(plannerRequests).toHaveLength(1);
+});
+
 test('deep links, input privacy, and package delivery under the Pages base', async ({ page, request }) => {
   const remote: string[] = [];
   page.on('request', (req) => { if (!req.url().startsWith('http://127.0.0.1:4321/')) remote.push(req.url()); });

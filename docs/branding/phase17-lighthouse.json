@@ -1,0 +1,463 @@
+{
+  "initial": {
+    "settings": {
+      "lighthouse": "13.6.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "disableStorageReset": false
+    },
+    "runs": {
+      "prebranding": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 1037.323,
+          "lcp_ms": 1037.323,
+          "speed_index_ms": 1037.323,
+          "tbt_ms": 44.0,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1001,
+          "mainthread_ms": {
+            "styleLayout": 582,
+            "other": 490,
+            "paintCompositeRender": 120,
+            "scriptEvaluation": 76,
+            "parseHTML": 54,
+            "scriptParseCompile": 8
+          }
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 907.814,
+          "lcp_ms": 907.814,
+          "speed_index_ms": 942.662,
+          "tbt_ms": 241,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 994.5,
+          "mainthread_ms": {
+            "styleLayout": 675,
+            "other": 612,
+            "paintCompositeRender": 138,
+            "scriptEvaluation": 57,
+            "parseHTML": 35,
+            "scriptParseCompile": 7
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 1035.871,
+          "lcp_ms": 1035.871,
+          "speed_index_ms": 1035.871,
+          "tbt_ms": 87.5,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1058,
+          "mainthread_ms": {
+            "other": 662,
+            "styleLayout": 539,
+            "paintCompositeRender": 112,
+            "scriptEvaluation": 91,
+            "parseHTML": 30,
+            "scriptParseCompile": 11
+          }
+        }
+      ],
+      "branding": [
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 911.5,
+          "lcp_ms": 911.5,
+          "speed_index_ms": 1116.503,
+          "tbt_ms": 340.25,
+          "cls": 0.086,
+          "html_bytes": 31048,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 895,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 849,
+          "mainthread_ms": {
+            "other": 750,
+            "styleLayout": 714,
+            "paintCompositeRender": 99,
+            "scriptEvaluation": 82,
+            "parseHTML": 81,
+            "scriptParseCompile": 21
+          }
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 909.434,
+          "lcp_ms": 909.434,
+          "speed_index_ms": 962.006,
+          "tbt_ms": 232,
+          "cls": 0.085,
+          "html_bytes": 31048,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 895,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1010.5,
+          "mainthread_ms": {
+            "other": 697,
+            "styleLayout": 676,
+            "paintCompositeRender": 137,
+            "scriptEvaluation": 46,
+            "parseHTML": 43,
+            "scriptParseCompile": 8
+          }
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 1025.078,
+          "lcp_ms": 1025.078,
+          "speed_index_ms": 1025.078,
+          "tbt_ms": 89.5,
+          "cls": 0.086,
+          "html_bytes": 31048,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 895,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1065,
+          "mainthread_ms": {
+            "other": 645,
+            "styleLayout": 597,
+            "paintCompositeRender": 147,
+            "scriptEvaluation": 76,
+            "parseHTML": 36,
+            "scriptParseCompile": 12
+          }
+        }
+      ]
+    },
+    "medians": {
+      "prebranding": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_ms": 1035.871,
+        "lcp_ms": 1035.871,
+        "speed_index_ms": 1035.871,
+        "tbt_ms": 87.5,
+        "cls": 0.0,
+        "html_bytes": 31038,
+        "css_bytes": 17569,
+        "js_bytes": 7335,
+        "font_bytes": 29453,
+        "image_bytes": 498,
+        "requests": 7,
+        "benchmark_index": 1001
+      },
+      "branding": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_ms": 911.5,
+        "lcp_ms": 911.5,
+        "speed_index_ms": 1025.078,
+        "tbt_ms": 232,
+        "cls": 0.086,
+        "html_bytes": 31048,
+        "css_bytes": 17569,
+        "js_bytes": 7335,
+        "font_bytes": 29453,
+        "image_bytes": 895,
+        "requests": 7,
+        "benchmark_index": 1010.5
+      }
+    }
+  },
+  "recovery": {
+    "settings": {
+      "lighthouse": "13.6.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "disableStorageReset": false
+    },
+    "runs": {
+      "prebranding": [
+        {
+          "performance": 88,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 908.344,
+          "lcp_ms": 908.344,
+          "speed_index_ms": 1042.316,
+          "tbt_ms": 470.828,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1119.5,
+          "mainthread_ms": {
+            "other": 949,
+            "styleLayout": 818,
+            "paintCompositeRender": 246,
+            "scriptEvaluation": 159,
+            "parseHTML": 37,
+            "scriptParseCompile": 14
+          }
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 906.654,
+          "lcp_ms": 906.654,
+          "speed_index_ms": 906.654,
+          "tbt_ms": 187.5,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1124,
+          "mainthread_ms": {
+            "other": 663,
+            "styleLayout": 578,
+            "paintCompositeRender": 114,
+            "parseHTML": 53,
+            "scriptEvaluation": 51,
+            "garbageCollection": 15,
+            "scriptParseCompile": 10
+          }
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 905.741,
+          "lcp_ms": 905.741,
+          "speed_index_ms": 905.741,
+          "tbt_ms": 133.129,
+          "cls": 0.0,
+          "html_bytes": 31038,
+          "css_bytes": 17569,
+          "js_bytes": 7335,
+          "font_bytes": 29453,
+          "image_bytes": 498,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1147,
+          "mainthread_ms": {
+            "other": 496,
+            "styleLayout": 462,
+            "paintCompositeRender": 163,
+            "scriptEvaluation": 39,
+            "parseHTML": 38,
+            "scriptParseCompile": 7
+          }
+        }
+      ],
+      "optimized": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 988.579,
+          "lcp_ms": 988.579,
+          "speed_index_ms": 988.579,
+          "tbt_ms": 88.5,
+          "cls": 0,
+          "html_bytes": 31326,
+          "css_bytes": 17605,
+          "js_bytes": 4026,
+          "font_bytes": 29453,
+          "image_bytes": 532,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 900,
+          "mainthread_ms": {
+            "other": 530,
+            "styleLayout": 324,
+            "parseHTML": 65,
+            "scriptEvaluation": 56,
+            "paintCompositeRender": 42,
+            "scriptParseCompile": 8
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 976.675,
+          "lcp_ms": 976.675,
+          "speed_index_ms": 976.675,
+          "tbt_ms": 73,
+          "cls": 0,
+          "html_bytes": 31326,
+          "css_bytes": 17605,
+          "js_bytes": 4026,
+          "font_bytes": 29453,
+          "image_bytes": 532,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 988.5,
+          "mainthread_ms": {
+            "other": 543,
+            "styleLayout": 289,
+            "scriptEvaluation": 60,
+            "paintCompositeRender": 40,
+            "parseHTML": 30,
+            "scriptParseCompile": 7
+          }
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "fcp_ms": 974.31,
+          "lcp_ms": 974.31,
+          "speed_index_ms": 974.31,
+          "tbt_ms": 104,
+          "cls": 0,
+          "html_bytes": 31326,
+          "css_bytes": 17605,
+          "js_bytes": 4026,
+          "font_bytes": 29453,
+          "image_bytes": 532,
+          "requests": 7,
+          "off_origin": [],
+          "benchmark_index": 1081.5,
+          "mainthread_ms": {
+            "other": 558,
+            "styleLayout": 315,
+            "parseHTML": 48,
+            "paintCompositeRender": 43,
+            "scriptEvaluation": 36,
+            "scriptParseCompile": 8
+          }
+        }
+      ]
+    },
+    "medians": {
+      "prebranding": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_ms": 906.654,
+        "lcp_ms": 906.654,
+        "speed_index_ms": 906.654,
+        "tbt_ms": 187.5,
+        "cls": 0.0,
+        "html_bytes": 31038,
+        "css_bytes": 17569,
+        "js_bytes": 7335,
+        "font_bytes": 29453,
+        "image_bytes": 498,
+        "requests": 7,
+        "benchmark_index": 1124
+      },
+      "optimized": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_ms": 976.675,
+        "lcp_ms": 976.675,
+        "speed_index_ms": 976.675,
+        "tbt_ms": 88.5,
+        "cls": 0,
+        "html_bytes": 31326,
+        "css_bytes": 17605,
+        "js_bytes": 4026,
+        "font_bytes": 29453,
+        "image_bytes": 532,
+        "requests": 7,
+        "benchmark_index": 988.5
+      }
+    }
+  }
+}

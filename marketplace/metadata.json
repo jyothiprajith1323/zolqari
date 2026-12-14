@@ -18,7 +18,7 @@
     "mark": "icons/mark.svg",
     "logoOnLight": "icons/logo-dark.svg",
     "logoOnDark": "icons/logo-light.svg",
-    "favicon": "favicon.svg",
+    "favicon": "icons/mark.svg",
     "socialPreview": "social/preview.png",
     "marketplaceIcon": "marketplace/icon-512.png",
     "marketplaceCover": "marketplace/cover.png"

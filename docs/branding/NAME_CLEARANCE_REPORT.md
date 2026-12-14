@@ -108,3 +108,7 @@ Approval is required for one public identity before repository renaming, Cloudfl
 If EU access is available in a regular browser, open **eSearch plus → Advanced search → Trade marks**, query the mark name with exact and contains matching, and run class 9 and class 42 separately. In TMview repeat these terms in the mark-name search, including EUIPO and relevant national offices. Save the result counts and any relevant official record IDs, owners, status, filed classes and goods/services. Public result links or redacted screenshots are sufficient. Credentials, OTPs and session data are unnecessary.
 
 No material conflict was identified in the completed Zolqari searches. The incomplete jurisdictions can still contain similar marks or prior rights. The local product assets are ready for review. The public repository, hosting and domain remain at the publication gate.
+
+## Phase 17 evidence intake
+
+**2026-12-14 UTC:** No new manual trademark results were supplied. The completed USPTO class 9 and 42 checks and EUIPO basic check remain on record. The EUIPO advanced, TMview, WIPO and India searches remain incomplete. Accept public result counts, record URLs, registration details or redacted screenshots for review. The chosen name remains Zolqari and publication remains on hold. [Outstanding search instructions](#phase-16-class-specific-follow-up)

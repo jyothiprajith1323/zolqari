@@ -4,10 +4,16 @@ import Playground from '../components/Playground.astro';
 import Architecture from '../components/Architecture.astro';
 import Command from '../components/Command.astro';
 import Glyph from '../components/Glyph.astro';
+import displayFont from '@fontsource-variable/bitcount-prop-single/files/bitcount-prop-single-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import { compatibility, faq, features, install, modes, product, releaseUrl, sourceVersion } from '../data/product';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title={`${product.name} — ${product.socialTitleDescriptor}`} description={product.summary}>
+  <Fragment slot="head">
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
   <section class="hero wrap" id="overview" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span></span> OPEN-SOURCE ROUTING FOR CODEX CLI</p>

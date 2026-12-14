@@ -1,0 +1,11 @@
+# Consolidated Zolqari publication approval draft
+
+**Status:** Internal draft. The outstanding manual records have not been supplied. Present this request only after reviewing those records and updating the naming report.
+
+**Decision to request:** Approval to rename the existing GitHub repository to `jyothiprajith1323/zolqari` and publish the validated local migration to Free Cloudflare Pages. Include explicit acceptance of the OpenRepos terms and authorization for one PR claiming the preferred label against the verified production hostname. Marketplace listing publication and sending the Agensi email remain separate actions.
+
+- **Name and residual risk:** The completed U.S. searches showed no results for Zolqari and close variants in classes 9 and 42. The basic EUIPO search showed no exact matches. Attach the reviewed EUIPO/TMview, WIPO and India evidence and summarize any remaining uncertainty. Halt publication if a material conflict is found. [Naming evidence](NAME_CLEARANCE_REPORT.md)
+- **Performance:** Include the controlled local medians, the limits of the lab measurements and the current test results. Production Lighthouse measurements follow deployment. [Performance report](PERFORMANCE_RECOVERY.md)
+- **GitHub and Cloudflare:** Rename the existing public repository. Preserve history and the previous production site while verifying the replacement. Build from `main`, with root `website` and output `dist`. Enable Git previews and verify the assigned Pages hostname, HTTPS, routes and headers. [Exact dashboard settings](DEPLOYMENT_READINESS.md)
+- **Domain and marketplace:** Claim only `zolqari.sourcepage.io` after verifying the actual origin and availability. The standalone Agensi package is available for local testing with its existing skill ID. Hosted testing, publishing and email delivery remain separate. [Registration draft](openrepos.zolqari.example.json) · [Agensi compatibility](../../marketplace/agensi/compatibility.md)
+- **Cost and rollback:** Expected incremental cost is USD 0/month within free-plan limits. Keep the verified production and historical CLI endpoints available. Restore previous canonical values and the previous deployment if migration fails. [Rollback](HOSTING_AND_ROLLBACK.md)
