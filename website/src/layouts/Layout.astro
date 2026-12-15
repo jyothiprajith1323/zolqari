@@ -25,7 +25,7 @@ const ld = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <slot name="head" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111110" />
+    <meta name="theme-color" content="#07051a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={product.name} />
     <meta property="og:title" content={title} />
@@ -46,10 +46,12 @@ const ld = {
         const theme = localStorage.getItem('advisor-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch { /* theme storage unavailable */ }
+      document.documentElement.classList.add('js');
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(ld).replaceAll('<', '\\u003c')} />
   </head>
   <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -78,6 +80,16 @@ const ld = {
       </nav>
     </footer>
     <script>
+      const revealTargets = document.querySelectorAll<HTMLElement>('.section, .principles, .final-note, .doc-section');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        for (const target of revealTargets) { target.classList.add('reveal'); observer.observe(target); }
+      }
       const menu = document.querySelector<HTMLButtonElement>('.menu');
       const nav = document.querySelector<HTMLElement>('#primary-nav');
       const closeMenu = () => {
