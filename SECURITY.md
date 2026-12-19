@@ -13,4 +13,4 @@ Use the repository's GitHub private vulnerability reporting page when available.
 - Routing diagnostics are off by default. Opt-in stderr records category, risk, and action. Existing instruction backups may contain private guidance. They live in a private directory and remain after uninstall.
 - Work within the project and trust settings you control. Avoid placing secrets in command-line task summaries, shell history, project TOML, or handoffs.
 
-The current supported release line is `0.1.x`.
+The current supported release line is `0.2.x`.
