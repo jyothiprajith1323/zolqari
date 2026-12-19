@@ -10,6 +10,8 @@ try {
   await page.goto(origin);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: new URL('screenshots/overview.png', output).pathname });
+  // Element screenshots scroll the page, so keep the sticky header and skip link out of them.
+  await page.addStyleTag({ content: '.site-header, .skip { visibility: hidden }' });
   await page.getByLabel('Example task').selectOption('Investigate a concurrency bug');
   await page.getByLabel('Previous matching failures').selectOption('1');
   await page.getByRole('button', { name: 'Run routing preview' }).click();
