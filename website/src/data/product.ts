@@ -36,13 +36,13 @@ export const modes = [
 
 export const features = [
   ['route', 'Capability-aware routing', 'Match effort, tools and declared context against a user-confirmed model registry.', 'Released'],
-  ['nodes', 'Specialist handoffs', 'Gate optional native read-only consultation on authorization, role availability and observed capacity.', 'Source preview'],
+  ['nodes', 'Specialist handoffs', 'Gate optional native read-only consultation on authorization, role availability and observed capacity.', 'Experimental'],
   ['limit', 'Bounded escalation', 'After an evidenced correction, use the same check and cause to decide whether to escalate.', 'Released'],
-  ['slots', 'Resource policies', 'Coordinate specialist and build slots. Defaults allow one of each and two escalation transitions.', 'Source preview'],
+  ['slots', 'Resource policies', 'Coordinate specialist and build slots. Defaults allow one of each and two escalation transitions.', 'Released'],
   ['guide', 'Persistent advisory', 'Opt in to a managed instruction block at the project or user level.', 'Released'],
-  ['tools', 'Configuration and doctor', 'Validate TOML and inspect managed installation, resource availability and MCP declarations.', 'Source preview'],
+  ['tools', 'Configuration and doctor', 'Validate TOML and inspect managed installation, resource availability and MCP declarations.', 'Released'],
   ['safe', 'Managed installation', 'Verify ownership and preserve unrelated files and preferences during installation and removal.', 'Released'],
-  ['usage', 'Usage-aware operation', 'Use an explicitly supplied remaining percentage for recommendations and checkpointing.', 'Source preview'],
+  ['usage', 'Usage-aware operation', 'Use an explicitly supplied remaining percentage for recommendations and checkpointing.', 'Released'],
 ];
 
 export const compatibility = [
@@ -50,7 +50,7 @@ export const compatibility = [
   ['Linux x86_64 and WSL2', 'Supported', 'Portable Python/Bash tooling. The live integration evidence in this checkout is from WSL.'],
   ['macOS', 'Platform-dependent', 'Installer and offline test matrix target macOS. This audit did not run live native integration there.'],
   ['Standalone skill and companion', 'Supported', 'Use the skill picker or the standalone Bash/Python planner.'],
-  ['Native plugin and specialist roles', 'Experimental', 'Available from the source preview. Native roles and permissions vary by session.'],
+  ['Native plugin and specialist roles', 'Experimental', 'Included in v0.2.0. Native roles and permissions vary by session.'],
   ['Agensi delivery', 'Untested on platform', 'A standalone ZIP is prepared for platform testing. Local package checks pass.'],
   ['Shared server operation', 'Unsupported', 'Advisor has no server, scheduler or account-wide coordination service.'],
 ];
@@ -63,5 +63,5 @@ export const faq = [
   ['Does it collect telemetry?', 'Advisor sends no product telemetry. The playground keeps entered text in the page and uses no API. Native Codex and marketplace services have their own privacy policies.'],
   ['Can I uninstall it safely?', 'The installer verifies ownership and removes the managed bundle and exact instruction block. It preserves surrounding instructions, preferences and backups.'],
   ['Does it work through a skill marketplace?', 'A standalone Agensi-format skill ZIP is available for testing. It provides guidance and can run a contained Python planner where the host permits it. The full installer and native plugin are separate.'],
-  ['What happens when usage limits are reached?', 'A provider quota stop blocks escalation. In the source preview, a supplied figure below 15% recommends checkpointing and pausing nonessential work.'],
+  ['What happens when usage limits are reached?', 'A provider quota stop blocks escalation. In v0.2.0, a supplied figure below 15% recommends checkpointing and pausing nonessential work.'],
 ];

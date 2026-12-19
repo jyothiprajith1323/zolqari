@@ -6,7 +6,7 @@ import Command from '../components/Command.astro';
 import Glyph from '../components/Glyph.astro';
 import displayFont from '@fontsource-variable/bitcount-prop-single/files/bitcount-prop-single-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import { compatibility, faq, features, install, modes, product, releaseUrl, sourceVersion } from '../data/product';
+import { compatibility, faq, features, install, modes, product, releaseUrl } from '../data/product';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title={`${product.name} — ${product.socialTitleDescriptor}`} description={product.summary}>
@@ -63,7 +63,7 @@ const base = import.meta.env.BASE_URL;
   <Architecture />
   <section class="wrap section" aria-labelledby="feature-title">
     <div class="section-head"><div><p class="eyebrow"><span></span> Capabilities</p><h2 id="feature-title">A disciplined workflow.</h2></div>
-      <p>Released features ship in v{product.publishedRelease}. Source preview features are available in the v{sourceVersion} development checkout.</p></div>
+      <p>Released features ship in v{product.publishedRelease}. Experimental features depend on your Codex client.</p></div>
     <div class="feature-grid">
       {features.map(([glyph, title, description, stage]) => <article>
         <div class="feature-top"><span class="glyph-tile"><Glyph kind={glyph} /></span><span class="chip" data-stage={stage}>{stage}</span></div>
@@ -73,7 +73,7 @@ const base = import.meta.env.BASE_URL;
   </section>
   <section class="wrap section" id="modes" aria-labelledby="modes-title">
     <div class="section-head"><div><p class="eyebrow"><span></span> Operating modes</p><h2 id="modes-title">Choose how to work.</h2></div>
-      <p>Compare the four modes in the source preview. Auto chooses a policy per task. Required checks still apply in every mode.</p></div>
+      <p>Compare the four modes. Auto chooses a policy per task. Required checks still apply in every mode.</p></div>
     <div class="mode-grid">{modes.map((mode, index) => <article>
       <span class="mode-index" aria-hidden="true">0{index + 1}</span><h3>{mode.name}</h3><p>{mode.note}</p><a href="#demo" data-mode={mode.name.toLowerCase()}>Try {mode.name} <span aria-hidden="true">↗</span></a>
     </article>)}</div>

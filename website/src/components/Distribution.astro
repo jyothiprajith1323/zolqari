@@ -12,7 +12,7 @@ const packages = [
 ---
 <section class="doc-section" id="downloads">
   <h2>Distribution packages</h2>
-  <p>These archives are built from source preview v{sourceVersion}. For tagged software, check the <a href={product.repository + '/releases'}>public release history</a>.</p>
+  <p>These archives are v{sourceVersion}. Checksums and release notes are in the <a href={product.repository + '/releases'}>public release history</a>.</p>
   <div class="package-list">
     {packages.map(([kind, name, description]) => <article><h3>{name}</h3><p>{description}</p>
       <a download href={`${base}downloads/codex-advisor-${kind}-${sourceVersion}.zip`}>Download {name} ZIP</a>

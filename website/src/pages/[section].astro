@@ -5,7 +5,7 @@ import Architecture from '../components/Architecture.astro';
 import Command from '../components/Command.astro';
 import Distribution from '../components/Distribution.astro';
 import { sitePages } from '../data/pages';
-import { compatibility, install, product, releaseUrl, sourceVersion } from '../data/product';
+import { compatibility, install, product, releaseUrl } from '../data/product';
 
 export function getStaticPaths() {
   return sitePages.map((page) => ({ params: { section: page.slug }, props: { page } }));
@@ -35,13 +35,8 @@ const base = import.meta.env.BASE_URL;
   {page.slug === 'changelog' && <div class="wrap">
     <section class="doc-section">
       <h2>v{product.publishedRelease} · Latest tagged release</h2>
-      <p>The tagged release includes the portable skill, local planner and managed installation.</p>
-      <p><a href={releaseUrl}>Read the release notes on GitHub</a></p>
-    </section>
-    <section class="doc-section">
-      <h2>v{sourceVersion} · Source preview</h2>
-      <p>The development branch adds native plugin packaging, usage-aware operating modes and resource-aware diagnostics.</p>
-      <p><a href={product.repository + '/blob/main/CHANGELOG.md'}>See repository changes</a></p>
+      <p>Adds the Zolqari name and launcher, economy, quality and conservation policies, experimental native plugin packaging, and rejects oversized standalone planner input.</p>
+      <p><a href={releaseUrl}>Read the release notes on GitHub</a> · <a href={product.repository + '/blob/main/CHANGELOG.md'}>Full changelog</a></p>
     </section>
   </div>}
   {page.slug === 'marketplace' && <div class="wrap">

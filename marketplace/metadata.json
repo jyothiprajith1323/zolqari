@@ -24,7 +24,7 @@
     "marketplaceCover": "marketplace/cover.png"
   },
   "standaloneDescription": "Classify engineering tasks, recommend reasoning effort, and plan verification and bounded escalation from observed evidence. Use when asked to route a coding task or diagnose a repeated failure.",
-  "publishedRelease": "0.1.0",
+  "publishedRelease": "0.2.0",
   "license": "MIT",
   "categories": ["Agents & Orchestration", "Code Quality & Review"],
   "keywords": ["Codex CLI", "agent skills", "model routing", "task delegation", "developer tools"],
