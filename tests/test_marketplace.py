@@ -11,7 +11,9 @@ from zipfile import ZipFile
 from fixtures import ROOT, environment
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from package_marketplace import build, content, release, standalone_instructions
+from package_marketplace import build, content, release, standalone_instructions, standalone_script
+from config import Config
+from policy import decide
 
 
 class MarketplaceTests(unittest.TestCase):
@@ -98,6 +100,37 @@ class MarketplaceTests(unittest.TestCase):
                     result = run(payload)
                     self.assertEqual((result.returncode, result.stdout), (2, ""))
                     self.assertEqual(result.stderr, "Provide a valid routing request as JSON on stdin.\n")
+
+    def test_extracted_planner_matches_canonical_policy_without_execution(self):
+        rename = "Rename a variable"
+        deadlock = "Investigate a deadlock in the queue worker"
+        failed = {"objective": deadlock, "event": "test", "corrected": True, "same_failure": True}
+        cases = (
+            ({"objective": rename}, "start"),
+            ({"objective": "Implement a REST endpoint"}, "start"),
+            (failed, "escalate"),
+            (failed | {"same_failure": False}, "stop"),
+            ({"objective": rename, "event": "permission"}, "stop"),
+            ({"objective": rename, "event": "quota"}, "stop"),
+            ({"objective": "Change the authorization checks", "remaining_percent": 23}, "start"),
+        )
+        options = {"corrected": "attempted", "same_failure": "matched_failure", "escalations": "used",
+                   "remaining_percent": "remaining", "event": "event"}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            script = root / "route.py"
+            script.write_bytes(standalone_script())
+            for request, action in cases:
+                with self.subTest(request):
+                    result = subprocess.run([sys.executable, "-I", str(script)], cwd=root, env={},
+                                            input=json.dumps(request), text=True, capture_output=True,
+                                            timeout=5, check=True)
+                    actual = json.loads(result.stdout)
+                    expected = decide(Config(), request["objective"],
+                                      **{options[key]: value for key, value in request.items() if key in options})
+                    self.assertEqual(actual, json.loads(json.dumps(expected)))
+                    self.assertEqual((actual["action"], actual["execution"], actual["delegation"],
+                                      actual["native_agent"]), (action, "none", "advisory_only", None))
 
     def test_release_adds_identical_upload_alias_and_verifiable_checksums(self):
         with tempfile.TemporaryDirectory() as temp:
