@@ -32,7 +32,7 @@ Verify downloaded ZIP files in the same directory as `SHA256SUMS` with `sha256su
 
 ## Rollback
 
-To return to v0.1.0, run `bash scripts/uninstall.sh` with the same scope from the v0.2.0 checkout, then `bash scripts/install.sh --skill-only` from a v0.1.0 checkout with that scope. Add `--persistent` again if you used it. User configuration files are kept. v0.1.0 may reject newer settings, so remove any it does not accept.
+To return to v0.1.0, run `bash scripts/uninstall.sh` with the same scope from the v0.2.0 checkout, then `bash scripts/install.sh --skill-only` from a v0.1.0 checkout with that scope. Add `--persistent` again if you used it. Before uninstalling, if you saved `economy`, `quality` or `conservation`, run `./bin/zolqari balanced` in the same project. v0.1.0 cannot read a saved preset and reports `Advisor state must be a table with recognized keys`. Also remove any `policy` entry from your TOML files. User configuration files are otherwise kept.
 
 ## Compatibility and limitations
 
