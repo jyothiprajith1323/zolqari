@@ -15,21 +15,50 @@ Zolqari is an open-source routing toolkit for AI-assisted engineering. It is com
 
 A variable rename can start with one focused check. A deadlock needs a reproducible failure and a hypothesis about lock ordering. Advisor helps choose the investigation that fits the work. The planner is deterministic and the browser demo is a local policy simulation.
 
-## Install the latest release
+## Quick start
 
-Use Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. The v0.1.0 release was published as Codex Advisor and uses its original CLI name. Review the tagged checkout before installing:
+You need Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Pick the path that matches what you downloaded, because the commands differ.
+
+### Tagged release v0.1.0
+
+v0.1.0 is the latest published release. It was published as Codex Advisor and has no `bin/zolqari` launcher.
 
 ```sh
 git clone --branch v0.1.0 https://github.com/jyothiprajith1323/zolqari.git
 cd zolqari
+./bin/codex-advisor plan 'Rename a variable'
 bash scripts/install.sh --global --skill-only
 ```
 
-Open a fresh Codex session and select `$advisor` from the skill picker. See [installation, updates and removal](docs/installation.md) for scoped and persistent options.
+Remove it with `bash scripts/uninstall.sh --global`.
+
+### Source checkout or full archive (v0.2.0 preview)
+
+From a reviewed checkout of the current source, or an extracted full archive:
+
+```sh
+./bin/zolqari plan 'Rename a variable'
+bash scripts/install.sh --global --skill-only --dry-run
+bash scripts/install.sh --global --skill-only
+```
+
+The first command changes nothing and prints JSON. Expect `"category": "trivial"`, `"risk": "low"`, `"effort": "low"`, `"execution": "none"` and the check "Inspect the diff and run the smallest relevant check."
+
+Then start a fresh Codex session and select `$advisor` from the `$` picker. To remove the skill, run `bash scripts/uninstall.sh --global`. Your settings and backups are kept, and you can reinstall at any time. To try it in one project only, replace `--global` with `--project "/path/to/project"`. [Scopes, updates and persistent mode](docs/installation.md)
+
+### Which download?
+
+| Archive | Choose it when |
+| --- | --- |
+| `full` | You want install, update, uninstall and `bin/zolqari`. Start here. |
+| `skill` | You only want to copy the `advisor` skill folder yourself. |
+| `companion` | You only want the terminal planner. |
+| `native` | Your Codex client supports native plugins and you want the experimental preview. |
+| `agensi` | You are loading a skill through Agensi. |
 
 ## Native plugin preview
 
-The development checkout includes the optional native plugin for clients with native plugin commands. From a reviewed source checkout:
+The source checkout includes an experimental native plugin for clients with native plugin commands:
 
 ```sh
 python3 -B scripts/package_plugin.py ../codex-advisor-marketplace-0.2.0
@@ -37,16 +66,14 @@ codex plugin marketplace add ../codex-advisor-marketplace-0.2.0
 codex plugin add codex-advisor@codex-advisor-local
 ```
 
-Keep the exported marketplace directory for discovery and updates.
+Keep the exported directory for discovery and updates. Select `$codex-advisor:advisor` from the `$` picker. Remove it with `codex plugin remove codex-advisor@codex-advisor-local` and `codex plugin marketplace remove codex-advisor-local`.
 
-## Quick start
-
-Start a fresh Codex session and select `$codex-advisor:advisor` from the `$` picker. Select `$advisor` with the standalone installer.
+## Using the planner
 
 ```text
-$codex-advisor:advisor plan Rename a variable and verify the affected test
-$codex-advisor:advisor explain Debug a concurrency issue in the worker
-$codex-advisor:advisor status
+$advisor plan Rename a variable and verify the affected test
+$advisor explain Debug a concurrency issue in the worker
+$advisor status
 ```
 
 The terminal companion runs the same policy without a Codex conversation:

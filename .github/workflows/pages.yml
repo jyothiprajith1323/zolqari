@@ -72,6 +72,34 @@ jobs:
         with:
           path: website/dist
 
+  cloudflare-root:
+    # Production is served from the Cloudflare root. This job verifies that path and deploys nothing.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ADVISOR_SITE_URL: https://zolqari.pages.dev/
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Verify the root-path build
+        working-directory: website
+        run: |
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run test
+          npm run build
+          ./node_modules/.bin/playwright install chromium
+          npm run test:browser
+
   deploy:
     # Keep the existing GitHub Pages deployment available during the Cloudflare cutover.
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
