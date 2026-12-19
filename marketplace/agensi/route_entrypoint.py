@@ -2,8 +2,12 @@ def main():
     import json
     import sys
 
+    limit = 20_000  # Characters of total input; documented in SKILL.md.
     try:
-        request = json.loads(sys.stdin.read(20_001))
+        data = sys.stdin.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError
+        request = json.loads(data)
         flags = {"corrected", "same_failure", "essential"}
         fields = flags | {"objective", "remaining_percent", "policy", "event", "escalations"}
         if type(request) is not dict or request.keys() - fields:

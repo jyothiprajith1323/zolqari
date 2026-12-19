@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+import hashlib
 import json
 import re
 import tempfile
@@ -40,7 +41,7 @@ def standalone_script():
         raise AdvisorError("Standalone planner inventory changed.")
     policy = "\n".join(line for line in policy.splitlines() if not line.startswith("from config import "))
     entrypoint = content(ROOT / "marketplace/agensi/route_entrypoint.py").decode()
-    result = "\n\n".join(["# Generated from Advisor config.py and policy.py.", "from dataclasses import dataclass, field",
+    result = "\n\n".join(["# Generated from the canonical routing policy. Do not edit.", "from dataclasses import dataclass, field",
                           *sources, policy, entrypoint]).encode()
     compile(result, "route.py", "exec")
     if len(result) >= 20_000:
@@ -107,11 +108,23 @@ def build(destination, *, replace_generated=False):
     return artifacts
 
 
+def release(destination):
+    """Build the five archives, then add the Agensi upload alias and checksums for a release."""
+    names = build(destination)
+    agensi = f"{APP}-agensi-{VERSION}.zip"
+    alias = f"zolqari-agensi-{VERSION}.zip"
+    (destination / alias).write_bytes(content(destination / agensi))
+    names.append(alias)
+    sums = "".join(f"{hashlib.sha256(content(destination / name)).hexdigest()}  {name}\n" for name in sorted(names))
+    (destination / "SHA256SUMS").write_text(sums)
+    return [*names, "SHA256SUMS"]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new output directory")
     args = parser.parse_args()
     try:
-        print("\n".join(build(args.destination)))
+        print("\n".join(release(args.destination)))
     except (OSError, ValueError) as error:
         parser.exit(2, f"codex-advisor: {error}\n")
