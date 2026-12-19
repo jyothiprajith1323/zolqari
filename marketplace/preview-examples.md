@@ -8,7 +8,7 @@ These prompts are synthetic engineering tasks. The website and standalone script
 | Implement a REST endpoint | Cover changed behavior and the integration boundary. |
 | Investigate a concurrency bug | Reproduce the failure and verify a falsifiable hypothesis. |
 | Perform a security review | Preserve the trust-boundary checks. |
-| Review authorization at 12% remaining | Checkpoint nonessential work in the source-preview policy. |
+| Review authorization at 12% remaining | Checkpoint nonessential work in the v0.2.0 policy. |
 
 ## Actual local planner example for Agensi
 
