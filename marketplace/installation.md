@@ -7,7 +7,7 @@ python3 -B scripts/package_marketplace.py /tmp/codex-advisor-packages
 python3 -B -m unittest discover -s tests -p test_marketplace.py -v
 ```
 
-Choose a new output directory. The generator writes five deterministic ZIP files, a byte-identical `zolqari-agensi-<version>.zip` upload copy of the Agensi archive, and `SHA256SUMS`. It obtains the version from the canonical planner configuration. Verify downloads with `sha256sum --check SHA256SUMS` in the directory that holds all the files.
+Choose a new output directory. The generator writes five deterministic ZIP files, a byte-identical `zolqari-agensi-<version>.zip` upload copy of the Agensi archive, and `SHA256SUMS`. It obtains the version from the canonical planner configuration. Verify downloads with `sha256sum --check --ignore-missing SHA256SUMS` in the download directory.
 
 | Archive suffix | First step after extraction |
 | --- | --- |

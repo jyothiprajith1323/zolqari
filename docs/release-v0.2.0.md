@@ -8,7 +8,7 @@ Zolqari, formerly Codex Advisor, helps you classify engineering work, choose a v
 
 - The source checkout and full archive provide `./bin/zolqari`. `./bin/cadv` and the existing `codex-advisor` launcher remain available.
 - The standalone skill remains `$advisor`. Compatible Codex clients can use the native `codex-advisor@codex-advisor-local` plugin and its `$codex-advisor:advisor` skill.
-- Five archives cover the full installation, standalone skill, terminal companion, native plugin, and Agensi skill. `zolqari-agensi-0.2.0.zip` and `codex-advisor-agensi-0.2.0.zip` contain identical bytes. `SHA256SUMS` covers all release downloads.
+- Five archives cover the full installation, standalone skill, terminal companion, native plugin, and Agensi skill. `zolqari-agensi-0.2.0.zip` and `codex-advisor-agensi-0.2.0.zip` contain identical bytes. `SHA256SUMS` covers the archives attached to the release.
 
 ## Changes since v0.1.0
 
@@ -28,7 +28,7 @@ Bash and Python 3.11 or newer. Managed installation needs Codex CLI 0.177.4 or n
 
 Review the tagged source or the full archive before installing. From the reviewed checkout, run `bash scripts/install.sh --global --skill-only` for a new standalone install. For an existing managed install, use `bash scripts/update.sh --global`, or pass the same `--project` directory used for the original installation. `install.sh` refuses to overwrite a different installed version, so use `update.sh` to upgrade. Leave existing configuration paths, skill names and plugin identifiers in place. [Installation, updating and rollback](https://github.com/jyothiprajith1323/zolqari/blob/v0.2.0/docs/installation.md)
 
-Verify downloaded ZIP files in the same directory as `SHA256SUMS` with `sha256sum --check SHA256SUMS`.
+Verify downloaded ZIP files in the same directory as `SHA256SUMS` with `sha256sum --check --ignore-missing SHA256SUMS`.
 
 ## Rollback
 
