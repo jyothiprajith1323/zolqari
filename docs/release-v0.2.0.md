@@ -1,7 +1,5 @@
 # Zolqari v0.2.0
 
-Release candidate. Not yet published. v0.1.0 remains the latest release.
-
 Zolqari, formerly Codex Advisor, helps you classify engineering work, choose a verification step and decide when a repeated failure warrants escalation. It provides a deterministic planner and is compatible with Codex CLI.
 
 ## What's included
@@ -18,7 +16,7 @@ Zolqari, formerly Codex Advisor, helps you classify engineering work, choose a v
 - Five reproducible distribution archives.
 - Product website and interactive routing simulation.
 - The standalone Agensi planner rejects requests over 20,000 characters before parsing them. Earlier preview builds accepted some oversized input. The limit on `objective` stays at 8,000.
-- The Agensi skill is named `zolqari`. Earlier preview ZIPs used `codex-advisor`, so their bytes and checksum differ from this candidate. Local identifiers are unchanged.
+- The Agensi skill is named `zolqari`. Earlier preview ZIPs used `codex-advisor`, so their bytes and checksum differ from this release. Local identifiers are unchanged.
 
 ## Supported environments
 

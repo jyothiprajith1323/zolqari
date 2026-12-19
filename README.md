@@ -19,32 +19,25 @@ A variable rename can start with one focused check. A deadlock needs a reproduci
 
 You need Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Pick the path that matches what you downloaded, because the commands differ.
 
-### Tagged release v0.1.0
-
-v0.1.0 is the latest published release. It was published as Codex Advisor and has no `bin/zolqari` launcher.
+### Install v0.2.0
 
 ```sh
-git clone --branch v0.1.0 https://github.com/jyothiprajith1323/zolqari.git
+git clone --branch v0.2.0 https://github.com/jyothiprajith1323/zolqari.git
 cd zolqari
-./bin/codex-advisor plan 'Rename a variable'
-bash scripts/install.sh --global --skill-only
-```
-
-Remove it with `bash scripts/uninstall.sh --global`.
-
-### Source checkout or full archive (v0.2.0 preview)
-
-From a reviewed checkout of the current source, or an extracted full archive:
-
-```sh
 ./bin/zolqari plan 'Rename a variable'
 bash scripts/install.sh --global --skill-only --dry-run
 bash scripts/install.sh --global --skill-only
 ```
 
+The same commands work from an extracted `full` archive, without the `git clone`. To upgrade an existing managed install, run `bash scripts/update.sh --global`. See the [Releases page](https://github.com/jyothiprajith1323/zolqari/releases) for the latest version.
+
 The first command changes nothing and prints JSON. Expect `"category": "trivial"`, `"risk": "low"`, `"effort": "low"`, `"execution": "none"` and the check "Inspect the diff and run the smallest relevant check."
 
 Then start a fresh Codex session and select `$advisor` from the `$` picker. To remove the skill, run `bash scripts/uninstall.sh --global`. Your settings and backups are kept, and you can reinstall at any time. To try it in one project only, replace `--global` with `--project "/path/to/project"`. [Scopes, updates and persistent mode](docs/installation.md)
+
+### Earlier release v0.1.0
+
+v0.1.0 was published as Codex Advisor and has no `bin/zolqari` launcher. Use `git clone --branch v0.1.0` and `./bin/codex-advisor`. Before going back from v0.2.0, follow the [rollback steps](docs/release-v0.2.0.md#rollback).
 
 ### Which download?
 
@@ -135,7 +128,7 @@ After one compiler fix, repeat the same check. If the same error remains, Adviso
 
 ## Compatibility
 
-WSL2 provides the local integration evidence for Codex CLI 0.177.4. Linux and macOS are included in offline CI. The native plugin and optional specialist roles remain source-preview features. Custom agents ship as optional templates for Codex's documented agent directories. Confirm your model and role availability in your session before delegating. [Feature and version matrix](docs/compatibility.md)
+WSL2 provides the local integration evidence for Codex CLI 0.177.4. Linux and macOS are included in offline CI. The native plugin and optional specialist roles are experimental. Custom agents ship as optional templates for Codex's documented agent directories. Confirm your model and role availability in your session before delegating. [Feature and version matrix](docs/compatibility.md)
 
 ## Marketplace distribution
 
