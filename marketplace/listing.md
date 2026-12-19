@@ -4,6 +4,10 @@
 
 Classify engineering tasks, choose an appropriate reasoning level, and plan the checks and escalation steps that fit the work.
 
+**Short description**
+
+Plan coding tasks: risk, effort, first check, and when to escalate. Advice only.
+
 **What it does**
 
 - Classify engineering tasks by risk and complexity.
@@ -40,11 +44,44 @@ It applies the same risk and escalation policy across routine and complex work, 
 
 ### Known limitations
 
-This standalone package provides advice. It requires neither credentials nor a local Advisor installer. It does not switch models, launch native specialist agents, read account usage, modify configuration or access external services. The host provides any model calls needed to interpret the skill.
+This package provides advice only. It does not switch models, launch specialist agents, run your tests, read account usage, modify configuration or access external services. It does not install a command-line tool. Without a compatible script runner, the guidance comes from your agent following the skill instructions, so results can vary between agents. Hosted execution has not yet been verified.
+
+### Requirements
+
+An agent that can load skills. The optional planner script also needs Python 3.11 or newer and permission to pass it standard input. No credentials, project access or network access are needed. Requests are limited to 20,000 characters, with an objective of at most 8,000.
+
+### Installation
+
+1. Add Zolqari to your agent through Agensi.
+2. If you are placing the files yourself, unzip them into a folder named `zolqari` in your agent’s skills directory, for example `.agents/skills/zolqari` for Codex CLI or `.claude/skills/zolqari` for Claude Code. Start a new session.
+3. Ask your agent to route a task, for example “Use Zolqari to plan fixing a failing test.”
+
+To remove a manually placed copy, delete that folder.
+
+### Example session
+
+Request: “Investigate a concurrency bug in the queue worker. I have 23% of my usage left.”
+
+Planner input:
+
+```json
+{"objective":"Investigate a concurrency bug in the queue worker","remaining_percent":23}
+```
+
+Result, abridged:
+
+- Category: debugging. Risk: high.
+- Suggested effort: high, keeping your current model.
+- Policy: conservation, based on the 23% you supplied.
+- First check: reproduce the failure, test one falsifiable hypothesis, and rerun the same check and relevant regressions.
+- Nothing was executed.
+
+Follow-up: “The same test still fails after one correction.”
+
+- Next step: seek one read-only diagnosis, then return the bounded plan to whoever is implementing.
+- If the new failure had a different cause, Zolqari would say to establish that before escalating.
 
 - **Category:** Agents & Orchestration, Code Quality & Review
 - **Tags:** Codex CLI, agent skills, model routing, verification, task delegation
 - **License:** MIT
 - **Privacy:** The included planner reads the routing request from standard input. It uses no telemetry, credentials, file access or network services. The host’s own privacy terms apply.
-- **Version:** Use the v0.2.0 preview ZIP for local testing.
-- **Pricing:** Proposed free. Account owner review is pending.
