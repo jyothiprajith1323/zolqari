@@ -1,5 +1,7 @@
 # Cloudflare Pages staging and rollback
 
+> **Superseded (2026-12-24).** Historical record. The Cloudflare Pages project now exists and serves production at https://zolqari.pages.dev/. For current hosting, DNS and rollback steps, see [deployment](../deployment.md).
+
 **BLOCKED on naming review and account authorization.** No Cloudflare project, production hostname, custom domain, DNS record, GitHub fork or OpenRepos claim was created. The existing GitHub Pages deployment continues to serve the current public brand.
 
 ## Prepared production build

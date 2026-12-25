@@ -3,12 +3,12 @@
   src:url("@fontsource-variable/bitcount-prop-single/files/bitcount-prop-single-latin-wght-normal.woff2") format("woff2");
   font-style:normal;
   font-weight:100 900;
-  font-display:swap;
+  font-display:optional;
 }
 @font-face {
   font-family:"Space Grotesk Variable";
   src:url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
   font-style:normal;
   font-weight:300 700;
-  font-display:swap;
+  font-display:optional;
 }

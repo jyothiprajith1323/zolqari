@@ -1,0 +1,14 @@
+---
+import { compatibility, product } from '../data/product';
+---
+<div class="matrix" data-testid="support-matrix">
+  <table>
+    <caption class="sr-only">Support status for v{product.publishedRelease}</caption>
+    <thead><tr><th scope="col">Surface</th><th scope="col">Status</th><th scope="col">Evidence and limits</th></tr></thead>
+    <tbody>
+      {compatibility.map(([target, state, evidence]) => <tr>
+        <th scope="row">{target}</th><td><span class="chip" data-status={state}>{state}</span></td><td>{evidence}</td>
+      </tr>)}
+    </tbody>
+  </table>
+</div>

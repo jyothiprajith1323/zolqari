@@ -1,5 +1,7 @@
 # Zolqari production verification
 
+> **Superseded (2026-12-24).** The repository and Cloudflare rows are a dated record from 2026-12-14. The marketplace row's SHA-256 (`3bf675e6…`) came from a preview build. It does **not** match the v0.2.0 release asset, which is `ae949990…` in the release `SHA256SUMS`. Take hashes only from the release's `SHA256SUMS`. The custom domain row is out of date. See [deployment](../deployment.md#custom-domain) and [downloads](../downloads.md#verify-checksums).
+
 **14 December 2026 UTC.** The owner authorized publication following their preliminary screening. The manual registry results remain user-confirmed evidence. Formal legal clearance has not been established. [Final naming decision](NAME_CLEARANCE_REPORT.md#owner-confirmation-and-final-naming-decision)
 
 | Deliverable | Status | Evidence |

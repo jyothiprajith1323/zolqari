@@ -1,0 +1,64 @@
+---
+import Command from './Command.astro';
+import { installVariants, requirements } from '../data/product';
+---
+<div class="installer" data-testid="install-selector">
+  <div class="installer-controls" id="install-controls" hidden>
+    <fieldset class="segmented-field">
+      <legend>Client</legend>
+      <div class="segmented">
+        <label><input type="radio" name="install-client" value="skill" data-testid="install-client-skill" checked /><span>Codex CLI skill</span></label>
+        <label><input type="radio" name="install-client" value="plugin" data-testid="install-client-plugin" /><span>Native plugin <em class="tag">Preview</em></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="segmented-field" id="install-scope-field">
+      <legend>Install scope</legend>
+      <div class="segmented">
+        <label><input type="radio" name="install-scope" value="user" data-testid="install-scope-user" checked /><span>User-wide</span></label>
+        <label><input type="radio" name="install-scope" value="project" data-testid="install-scope-project" /><span>One project</span></label>
+      </div>
+    </fieldset>
+    <label class="switch" for="install-persistent">
+      <input type="checkbox" id="install-persistent" data-testid="install-persistent" role="switch" />
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>Persistent guidance <small>Also append a marked block to the instruction file, so Codex applies it every session.</small></span>
+    </label>
+    <p class="hint" id="install-scope-note" hidden>The native plugin preview has no scope or persistent option in its documented commands.</p>
+  </div>
+  <p class="hint installer-req">{requirements} Review the tagged source before running its installer.</p>
+  {installVariants.map((variant) => <section class="install-variant" data-install={variant.id} data-testid={`install-${variant.id}`}
+    aria-labelledby={`install-title-${variant.id}`}>
+    <h3 id={`install-title-${variant.id}`}>{variant.title}{variant.client === 'plugin' && <em class="tag">Preview</em>}</h3>
+    <p class="variant-summary">{variant.summary}</p>
+    <div class="install-groups">
+      <div><h4>Install</h4><ol class="steps">{variant.install.map((step) => <li><Command {...step} /></li>)}</ol></div>
+      <div><h4>Verify</h4><ol class="steps">{variant.verify.map((step) => <li><Command {...step} /></li>)}</ol></div>
+      {variant.update && <div><h4>Update</h4><ol class="steps">{variant.update.map((step) => <li><Command {...step} /></li>)}</ol></div>}
+      <div><h4>Uninstall</h4><ol class="steps">{variant.uninstall.map((step) => <li><Command {...step} /></li>)}</ol></div>
+    </div>
+  </section>)}
+</div>
+<script>
+  const controls = document.querySelector<HTMLElement>('#install-controls');
+  const variants = [...document.querySelectorAll<HTMLElement>('[data-install]')];
+  const scopeField = document.querySelector<HTMLFieldSetElement>('#install-scope-field');
+  const persistent = document.querySelector<HTMLInputElement>('#install-persistent');
+  const note = document.querySelector<HTMLElement>('#install-scope-note');
+  const checked = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
+
+  function show() {
+    const client = checked('install-client');
+    const plugin = client === 'plugin';
+    if (scopeField) scopeField.disabled = plugin;
+    if (persistent) persistent.disabled = plugin;
+    if (note) note.hidden = !plugin;
+    const id = plugin ? 'plugin' : `skill-${checked('install-scope')}${persistent?.checked ? '-persistent' : ''}`;
+    for (const variant of variants) variant.hidden = variant.dataset.install !== id;
+  }
+
+  if (controls && variants.length) {
+    controls.hidden = false;
+    controls.addEventListener('change', show);
+    show();
+  }
+</script>

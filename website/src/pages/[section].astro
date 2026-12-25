@@ -1,11 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Playground from '../components/Playground.astro';
+import TaskSimulator from '../components/TaskSimulator.astro';
+import InstallSelector from '../components/InstallSelector.astro';
+import SupportMatrix from '../components/SupportMatrix.astro';
 import Architecture from '../components/Architecture.astro';
-import Command from '../components/Command.astro';
 import Distribution from '../components/Distribution.astro';
 import { sitePages } from '../data/pages';
-import { compatibility, install, product, releaseUrl } from '../data/product';
+import { product, releaseUrl } from '../data/product';
 
 export function getStaticPaths() {
   return sitePages.map((page) => ({ params: { section: page.slug }, props: { page } }));
@@ -15,21 +16,20 @@ const base = import.meta.env.BASE_URL;
 ---
 <Layout title={`${page.title} — ${product.name}`} description={page.description} path={page.slug + '/'}>
   <header class="wrap doc-hero"><h1>{page.title}</h1><p>{page.description}</p></header>
-  {page.slug === 'playground' && <><Playground /><Architecture /></>}
+  {page.slug === 'playground' && <><div class="wrap playground"><TaskSimulator advanced /></div><Architecture /></>}
   {page.slug === 'architecture' && <Architecture />}
   {page.slug === 'install' && <div class="wrap">
-    <section class="doc-section">
-      <h2>Install the latest tagged skill</h2>
-      <p>Use Bash, Python 3.11+ and Codex CLI 0.177.4+. Review the checkout before executing its installer.</p>
-      <div class="commands">{install.map((entry) => <Command {...entry} />)}</div>
+    <section class="doc-section" aria-labelledby="install-title">
+      <h2 id="install-title">Install v{product.publishedRelease}</h2>
+      <InstallSelector />
       <p class="section-link">Use <code>.codex-advisor.toml</code> for repository settings. <a href={`${base}docs/#configuration`}>Configuration reference</a></p>
     </section>
+    <Distribution />
   </div>}
   {page.slug === 'compatibility' && <div class="wrap">
     <section class="doc-section">
       <h2>Runtime support</h2>
-      <div class="compat-list">{compatibility.map(([target, state, evidence]) =>
-        <div class="compat-row"><strong>{target}</strong><span class="chip">{state}</span><p>{evidence}</p></div>)}</div>
+      <SupportMatrix />
     </section>
   </div>}
   {page.slug === 'changelog' && <div class="wrap">

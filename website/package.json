@@ -10,7 +10,7 @@
     "dev": "npm run prepare:data && astro dev",
     "build": "npm run prepare:data && astro build",
     "typecheck": "npm run prepare:data && astro check",
-    "test": "npm run prepare:data && node --test tests/policy.test.mjs",
+    "test": "npm run prepare:data && node --test tests/policy.test.mjs tests/docs-links.test.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

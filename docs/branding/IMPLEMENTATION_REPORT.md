@@ -1,5 +1,7 @@
 # Product migration implementation report
 
+> **Superseded (2026-12-24).** Historical record of a local migration checkpoint. See the [developer guide](../development.md) for current procedures.
+
 **Date:** 2026-12-13 UTC
 
 **Local checkpoint:** `feat/ternrelay-migration`

@@ -1,105 +1,85 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Playground from '../components/Playground.astro';
+import TaskSimulator from '../components/TaskSimulator.astro';
 import Architecture from '../components/Architecture.astro';
-import Command from '../components/Command.astro';
-import Glyph from '../components/Glyph.astro';
+import InstallSelector from '../components/InstallSelector.astro';
+import Distribution from '../components/Distribution.astro';
+import SupportMatrix from '../components/SupportMatrix.astro';
 import displayFont from '@fontsource-variable/bitcount-prop-single/files/bitcount-prop-single-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import { compatibility, faq, features, install, modes, product, releaseUrl } from '../data/product';
+import { faq, product, releaseUrl } from '../data/product';
 const base = import.meta.env.BASE_URL;
 ---
-<Layout title={`${product.name} — ${product.socialTitleDescriptor}`} description={product.summary}>
+<Layout title={`${product.name} — how much work does this change need?`} description="Describe a coding task. Zolqari suggests how deeply to investigate it, what to verify first, and when to escalate.">
   <Fragment slot="head">
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
   </Fragment>
   <section class="hero wrap" id="overview" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span></span> OPEN-SOURCE ROUTING FOR CODEX CLI</p>
-      <h1 id="hero-title">{product.headline.slice(0, -1).map((line) => <>{line}<br /></>)}<em>{product.headline.at(-1)}</em></h1>
-      <p class="hero-description">Route engineering tasks by risk, choose a fitting reasoning level, and know when to bring in a specialist.</p>
+      <p class="eyebrow">Open-source skill for Codex CLI</p>
+      <h1 id="hero-title">How much work does this change need?</h1>
+      <p class="lede">Describe a coding task. {product.name} suggests how deeply to investigate it, what to verify first, and when to escalate.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#install">Install {product.name} <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="#demo">Try Interactive Demo <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#try" data-testid="cta-try">Try a task</a>
+        <a class="button secondary" href="#install" data-testid="cta-install">Install {product.name}</a>
       </div>
-      <div class="hero-meta"><a href={releaseUrl}>Latest release <strong>v{product.publishedRelease}</strong></a>
-        <a href={product.repository}>View Source <span aria-hidden="true">↗</span></a></div>
+      <dl class="hero-meta">
+        <div><dt>Stable</dt><dd><a href={releaseUrl} data-testid="stable-version">v{product.publishedRelease}</a></dd></div>
+        <div><dt>Source</dt><dd><a href={product.repository}>GitHub</a></dd></div>
+        <div><dt>License</dt><dd>MIT</dd></div>
+      </dl>
     </div>
-    <div class="hero-visual">
-      <div class="hero-dots" aria-hidden="true"></div>
-      <div class="hero-orb" aria-hidden="true"></div>
-      <div class="terminal">
-        <div class="terminal-top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span>{product.cliDisplayName} / plan</span><div class="window-mark" aria-hidden="true">◇</div></div>
-        <div class="terminal-body">
-          <p class="prompt"><span aria-hidden="true">$ </span><span class="typed">{product.cliDisplayName} plan</span></p>
-          <p class="terminal-task">“Debug a concurrency issue in the worker”</p>
-          <dl>
-            <div><dt>CLASSIFICATION</dt><dd>Debugging</dd></div>
-            <div><dt>RISK</dt><dd class="signal">High</dd></div>
-            <div><dt>REASONING EFFORT</dt><dd>High</dd></div>
-            <div><dt>MODEL</dt><dd>Current session</dd></div>
-          </dl>
-          <div class="terminal-check"><Glyph kind="route" /><div><strong>Next check</strong><p>Reproduce the failure and test one falsifiable hypothesis.</p></div></div>
-          <p class="terminal-end"><span></span> EXAMPLE ROUTE <b></b> ADVISORY ONLY</p>
-        </div>
-      </div>
-      <div class="hero-caption"><span>THE ROUTING LAYER</span><span>INPUT <i></i> DECISION</span></div>
-    </div>
+    <div class="hero-try"><TaskSimulator /></div>
   </section>
-  <div class="principles"><div class="wrap principle-inner">
-    <span><Glyph kind="tools" /> Local deterministic planner</span>
-    <span><Glyph kind="limit" /> Bounded escalation</span>
-    <span><Glyph kind="safe" /> No extra API key</span>
-  </div></div>
-  <section class="wrap section problem" aria-labelledby="problem-title">
-    <div><p class="eyebrow"><span></span> WHY ADVISOR</p><h2 id="problem-title">Match the effort<br />to the work.</h2></div>
-    <div><p>A rename, a failing build and a concurrency bug call for different levels of investigation. Treating all three alike can mean extra work on easy changes and shallow checks on risky ones.</p>
-      <ul><li>Start with a fitting effort recommendation instead of repeatedly picking a model by hand.</li>
-        <li>Limit handoffs, context sharing and repeat attempts when the evidence has changed.</li>
-        <li>Coordinate resource capacity and tie verification to the task’s actual risk.</li></ul></div>
+
+  <section class="wrap section" id="what" aria-labelledby="what-title">
+    <div class="section-head"><div><p class="eyebrow">What it does</p><h2 id="what-title">Match the effort to the work.</h2></div>
+      <p>A typo, a failing test and a concurrency bug need different depths of investigation. {product.name} is a skill and a local planner: it recommends, and your Codex session does the work.</p></div>
+    <ol class="points">
+      <li><span class="point-index" aria-hidden="true">01</span><h3>Suggests an effort</h3><p>Classifies the task by category and risk, then suggests a reasoning effort that fits.</p></li>
+      <li><span class="point-index" aria-hidden="true">02</span><h3>Names the first check</h3><p>Gives the smallest check that would decide whether the change works, without dropping required checks.</p></li>
+      <li><span class="point-index" aria-hidden="true">03</span><h3>Bounds escalation</h3><p>When the same failure survives a correction, allows one bounded diagnosis, up to a fixed limit.</p></li>
+    </ol>
   </section>
-  <Playground />
+
   <Architecture />
-  <section class="wrap section" aria-labelledby="feature-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> Capabilities</p><h2 id="feature-title">A disciplined workflow.</h2></div>
-      <p>Released features ship in v{product.publishedRelease}. Experimental features depend on your Codex client.</p></div>
-    <div class="feature-grid">
-      {features.map(([glyph, title, description, stage]) => <article>
-        <div class="feature-top"><span class="glyph-tile"><Glyph kind={glyph} /></span><span class="chip" data-stage={stage}>{stage}</span></div>
-        <h3>{title}</h3><p>{description}</p>
-      </article>)}
+
+  <section class="wrap section" id="install" aria-labelledby="install-title">
+    <div class="section-head"><div><p class="eyebrow">Install</p><h2 id="install-title">Install {product.name} v{product.publishedRelease}.</h2></div>
+      <p>Choose a client and scope. Every command comes from the <a href={`${product.repository}/blob/v${product.publishedRelease}/docs/installation.md`}>installation guide</a>.</p></div>
+    <InstallSelector />
+    <Distribution heading="h3" />
+  </section>
+
+  <section class="wrap section" id="compatibility" aria-labelledby="compatibility-title">
+    <div class="section-head"><div><p class="eyebrow">Support</p><h2 id="compatibility-title">What runs where.</h2></div>
+      <p>Status for v{product.publishedRelease}, from the <a href={`${product.repository}/blob/v${product.publishedRelease}/docs/compatibility.md`}>compatibility matrix</a>.</p></div>
+    <SupportMatrix />
+  </section>
+
+  <section class="wrap section" id="preview" aria-labelledby="preview-title">
+    <div class="section-head"><div><p class="eyebrow"><span class="tag">Preview</span></p><h2 id="preview-title">Native plugin and specialist roles.</h2></div>
+      <p>Experimental in v{product.publishedRelease}. Use it to evaluate, not to depend on.</p></div>
+    <div class="preview-body">
+      <p>Codex clients with native plugin commands can install {product.name} as a local plugin, and optional specialist roles can give one read-only diagnosis after a repeated failure.</p>
+      <ul class="limits">
+        <li>Needs a Codex client that exposes native plugin commands. Roles and permissions vary by session.</li>
+        <li>A specialist handoff needs an available role, observed capacity and your explicit authorization.</li>
+        <li>{product.name} does not switch models automatically or run work across providers in parallel. It recommends; you apply changes in Codex.</li>
+        <li>Not exercised live on macOS. Report problems on <a href={`${product.repository}/issues`}>GitHub issues</a>.</li>
+      </ul>
     </div>
   </section>
-  <section class="wrap section" id="modes" aria-labelledby="modes-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> Operating modes</p><h2 id="modes-title">Choose how to work.</h2></div>
-      <p>Compare the four modes. Auto chooses a policy per task. Required checks still apply in every mode.</p></div>
-    <div class="mode-grid">{modes.map((mode, index) => <article>
-      <span class="mode-index" aria-hidden="true">0{index + 1}</span><h3>{mode.name}</h3><p>{mode.note}</p><a href="#demo" data-mode={mode.name.toLowerCase()}>Try {mode.name} <span aria-hidden="true">↗</span></a>
-    </article>)}</div>
-  </section>
-  <section class="wrap section" id="install" aria-labelledby="install-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> Installation</p><h2 id="install-title">Start with the skill.</h2></div>
-      <p>Use Bash, Python 3.11+ and Codex CLI 0.177.4+. Review the tagged checkout before running its installer. Choose the skill from the dollar-sign picker in a fresh session.</p></div>
-    <div class="commands">{install.map((entry) => <Command {...entry} />)}</div>
-    <p class="section-link">Use user TOML for defaults and <code>.codex-advisor.toml</code> for repository overrides. <a href={`${base}docs/#configuration`}>Read configuration and package options ↗</a></p>
-  </section>
-  <section class="wrap section" id="compatibility" aria-labelledby="compatibility-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> Compatibility</p><h2 id="compatibility-title">Know what runs where.</h2></div></div>
-    <div class="compat-list">{compatibility.map(([target, state, evidence]) => <div class="compat-row"><strong>{target}</strong><span class="chip" data-stage={state}>{state}</span><p>{evidence}</p></div>)}</div>
-  </section>
+
   <section class="wrap section" id="faq" aria-labelledby="faq-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> FAQ</p><h2 id="faq-title">Common questions.</h2></div></div>
+    <div class="section-head"><div><p class="eyebrow">FAQ</p><h2 id="faq-title">Straight answers.</h2></div></div>
     <div class="faq">{faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    <p class="section-link">More in the <a href={`${base}docs/`}>documentation</a> and the <a href={`${base}privacy/`}>privacy notes</a>.</p>
   </section>
-  <section class="wrap final-note"><div><p>{product.tagline}</p><a href="#install" class="button primary">Install {product.name} <span aria-hidden="true">↗</span></a></div></section>
 </Layout>
 <script>
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mode]')) link.addEventListener('click', () => {
-    const form = document.querySelector<HTMLFormElement>('#route-form');
-    const mode = form?.querySelector<HTMLSelectElement>('#mode');
-    if (!form || !mode || !link.dataset.mode) return;
-    mode.value = link.dataset.mode;
-    form.requestSubmit();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#try"]')) link.addEventListener('click', () => {
+    requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>('#task-input')?.focus({ preventScroll: true }));
   });
 </script>

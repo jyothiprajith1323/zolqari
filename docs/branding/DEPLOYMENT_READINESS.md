@@ -1,5 +1,7 @@
 # Zolqari deployment readiness
 
+> **Superseded (2026-12-24).** The Pages settings below are still the recorded production configuration. The custom-domain plan (`zolqari.sourcepage.io`) is waiting on an owner decision, and `zolqari.is-a.software` is pending verification. See [deployment](../deployment.md#custom-domain).
+
 **Status — Pages production verified.** The [Cloudflare Pages site](https://zolqari.pages.dev/) passed production browser verification before the repository was renamed to [jyothiprajith1323/zolqari](https://github.com/jyothiprajith1323/zolqari). The default branch is `main`. GitHub redirects the old repository URL to the renamed repository. The owner authorized one OpenRepos registration PR subject to the provider's terms. [Publication decision](PUBLICATION_APPROVAL_DRAFT.md)
 
 ## Exact Cloudflare Pages dashboard configuration

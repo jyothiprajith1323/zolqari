@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Documentation only. No change to the planner, the installer or the release archives.
+
+- Shorter README with a captured first-command output, examples, limitations and a documentation index.
+- New pages: CLI and skill reference, settings precedence and policies, downloads and checksum verification, privacy and data deletion, troubleshooting, developer guide, deployment and rollback, file map, claims and evidence, and a roadmap marked as unreleased.
+- Updated architecture (execution flow, data boundaries, fallback, retry limits and parallelism) and the compatibility matrix (status and versions tested).
+- Superseded notes added to outdated records in `docs/branding/`.
+- Issue template for routing misclassifications, and updated bug, feature and pull request templates.
+- `website/tests/docs-links.test.mjs` checks documentation links and that "current stable" mentions match the published release.
+- Draft launch kit in `docs/launch/`, not to be published without owner approval.
+
 ## 0.2.0
 
 - Zolqari branding and a `bin/zolqari` launcher for the source checkout and full archive. Existing `cadv`, installed command, skill and plugin identifiers remain compatible.

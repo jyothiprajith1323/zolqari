@@ -11,6 +11,8 @@ on:
       - 'skills/advisor/**'
       - 'plugin.json'
       - 'LICENSE'
+      - 'README.md'
+      - 'docs/**'
   push:
     branches: [main]
     paths: *site_paths

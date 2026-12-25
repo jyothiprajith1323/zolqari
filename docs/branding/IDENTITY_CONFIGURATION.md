@@ -1,5 +1,7 @@
 # Product identity configuration
 
+> **Superseded (2026-12-24).** Historical record. The repository and website URLs in `marketplace/metadata.json` now point to the renamed repository and https://zolqari.pages.dev/. See [deployment](../deployment.md).
+
 `marketplace/metadata.json` is the source for the public display name, repository owner and slug, HTTPS website, displayed CLI label, headline, description, social metadata and asset paths. The Astro build consumes these fields for navigation, release links, page titles, structured data and site metadata. The marketplace packager uses the configured display name and description in the generated Agensi skill.
 
 The migration checkout presents **Zolqari** (zol-KAR-ee). The tracked repository URL and website still point to the verified public Codex Advisor endpoints while publication is on hold. Use `ADVISOR_SITE_URL` to override the canonical origin and base together in a local preview. The expected Pages hostname is a candidate value. Update the tracked website and repository URLs only after the real production deployment and repository rename are verified.

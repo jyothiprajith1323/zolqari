@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { copyFile, readFile } from 'node:fs/promises';
 import identity from '../../marketplace/metadata.json' with { type: 'json' };
 
-const origin = process.env.ADVISOR_PREVIEW ?? 'http://127.0.0.1:4321/codex-advisor/';
+const origin = process.env.ADVISOR_PREVIEW ?? 'http://127.0.0.1:4321/';
 const output = new URL('../public/', import.meta.url);
 const browser = await chromium.launch();
 try {
@@ -12,11 +12,11 @@ try {
   await page.screenshot({ path: new URL('screenshots/overview.png', output).pathname });
   // Element screenshots scroll the page, so keep the sticky header and skip link out of them.
   await page.addStyleTag({ content: '.site-header, .skip { visibility: hidden }' });
-  await page.getByLabel('Example task').selectOption('Investigate a concurrency bug');
-  await page.getByLabel('Previous matching failures').selectOption('1');
-  await page.getByRole('button', { name: 'Run routing preview' }).click();
-  await page.locator('#demo').screenshot({ path: new URL('screenshots/playground.png', output).pathname });
-  await page.getByRole('button', { name: 'Routing policy' }).click();
+  await page.getByTestId('example-concurrency').check();
+  await page.getByTestId('toggle-repeated').check();
+  await page.getByTestId('change-explanation').waitFor();
+  await page.locator('#try').screenshot({ path: new URL('screenshots/playground.png', output).pathname });
+  await page.getByRole('button', { name: 'Classification' }).click();
   await page.locator('#architecture').screenshot({ path: new URL('screenshots/architecture.png', output).pathname });
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.goto(origin);

@@ -14,3 +14,15 @@ Use the repository's GitHub private vulnerability reporting page when available.
 - Work within the project and trust settings you control. Avoid placing secrets in command-line task summaries, shell history, project TOML, or handoffs.
 
 The current supported release line is `0.2.x`.
+
+## Supported versions
+
+| Version | Security fixes |
+| --- | --- |
+| 0.2.x | Yes |
+| 0.1.x | No. Upgrade with `bash scripts/update.sh`. |
+| Unreleased branches and the roadmap | No |
+
+## Fixes and disclosure
+
+Fixes ship as a new patch release with its own `SHA256SUMS`. Published release assets are never replaced. See [privacy and data](docs/privacy.md) for what Zolqari stores and how to delete it.
