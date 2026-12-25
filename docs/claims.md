@@ -31,5 +31,5 @@ Each claim made in the README and the docs, with its evidence: a test, a source 
 | The website passes automated accessibility checks | axe checks in `website/tests/browser/site.spec.ts`, run by `pages.yml` | Covered by CI. Not run here. |
 | Native plugin and specialist roles | `tests/test_plugin.py` covers packaging only | Experimental |
 | Hosted Agensi delivery | Not tested | Pending |
-| `zolqari.is-a.software` serves the site | Returned HTTP 403 on 2026-12-24 | Pending verification |
+| `zolqari.is-a.software` serves the site | Active on 2026-12-25: CNAME, Pages status and certificate verified; see [test report](test-report-2026-12-25.md) | Verified |
 | Token, cost or speed savings | Owner-run pilots found advice overhead, and one automatic Codex run falsely reported an edit | **Not supported. Must not be claimed.** |

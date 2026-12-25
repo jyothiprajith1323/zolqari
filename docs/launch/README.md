@@ -24,7 +24,7 @@ Describe the Agensi skill as advisory. Do not claim a launcher, model switching,
 ## Public URL
 
 - Use **https://zolqari.is-a.software/** and **https://zolqari.is-a.software/playground/** in every post (the pages.dev address stays as a fallback).
-- `https://zolqari.is-a.software/` is pending verification. On 2026-12-24 it returned HTTP 403. Switch to it only after it serves Zolqari content with a valid certificate and the steps in [deployment](../deployment.md#custom-domain) are done. Then use that host consistently everywhere.
+- `https://zolqari.is-a.software/` is the canonical host, active since 2026-12-25 (see [deployment](../deployment.md#custom-domain)). `https://zolqari.pages.dev/` stays available as the fallback.
 
 ## Known limitations to state plainly
 

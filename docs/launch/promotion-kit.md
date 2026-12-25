@@ -29,7 +29,7 @@ Try the playground with a public example at [demo]. What kind of task would you 
 
 I wanted a repeatable way to decide when a focused test is enough and when a bug deserves more investigation. Zolqari classifies a task description, suggests a reasoning effort and a first check, and after a correction fails on the same check, recommends one read-only diagnosis rather than more retries.
 
-The browser playground runs the routing rules locally. It's a simulation with example model tiers, and nothing you type leaves the page. The same rules run in a stdlib-only Python CLI (`./bin/zolqari plan '...'`) and in a Codex CLI skill.
+The browser playground runs the routing rules locally. It's a simulation with no model tiers configured, like the default registry, and nothing you type leaves the page. The same rules run in a stdlib-only Python CLI (`./bin/zolqari plan '...'`) and in a Codex CLI skill.
 
 Try two wordings of the same bug. In v0.2.0, "A queue worker sometimes processes the same job twice" comes back as routine and low risk, while "Investigate a concurrency bug in the job queue worker" comes back as debugging and high risk. The classifier is keyword rules, so I'm especially interested in cases where the wording changes the risk estimate.
 

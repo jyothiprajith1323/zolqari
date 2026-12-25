@@ -12,7 +12,7 @@
 | A launcher that applies recommendations, switches models or runs parallel work | Experimental, unverified | No claims about this are made for any release. It needs a separately verified version first. |
 | Evidence about token use or speed | Open question | Early owner-run pilots found advice overhead. There is no evidence of savings. See [benchmark limits](development.md#benchmark-protocol-and-evidence-limits). |
 | More tested platforms and Codex versions | Planned | Live macOS integration, and Codex releases after 0.177.4 |
-| Custom domain `zolqari.is-a.software` | Pending verification | See [deployment](deployment.md#custom-domain). |
+| Custom domain `zolqari.is-a.software` | Done (active 2026-12-25) | See [deployment](deployment.md#custom-domain). |
 
 ## How items move to released
 

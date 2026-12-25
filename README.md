@@ -15,7 +15,7 @@ Current stable release: v0.2.0 · [Website](https://zolqari.is-a.software/) · [
 
 ![The Zolqari playground. A concurrency bug example is classified as Debugging with high risk and high reasoning effort, and the verification panel says to reproduce the failure and test one falsifiable hypothesis.](website/public/screenshots/playground.png)
 
-The screenshot shows the browser playground, a local simulation of the same policy with example model tiers. Nothing you type there leaves the page.
+The screenshot shows the browser playground, a local simulation of the same policy with no model tiers configured, like the default registry. Nothing you type there leaves the page.
 
 ## Requirements
 

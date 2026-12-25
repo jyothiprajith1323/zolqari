@@ -73,7 +73,7 @@ npm run test:browser
 - Set `ADVISOR_SITE_URL` (an HTTPS URL with a trailing slash) to build for another origin or base path. Without it, the site uses `website` from `marketplace/metadata.json`.
 - Serve a built site locally with `python3 -B scripts/serve.py`. Refresh screenshots with `node scripts/capture.mjs` while the preview is running.
 
-Design and accessibility rules: the site must pass the axe checks in both themes, work with the keyboard alone, respect reduced motion, and keep the playground labeled as a local simulation with example model tiers. Fonts are self-hosted under the SIL Open Font License ([asset list](../marketplace/assets/README.md)).
+Design and accessibility rules: the site must pass the axe checks in both themes, work with the keyboard alone, respect reduced motion, and keep the playground labeled as a local simulation with no model tiers configured (like the default registry). Fonts are self-hosted under the SIL Open Font License ([asset list](../marketplace/assets/README.md)).
 
 ## Generated files
 
