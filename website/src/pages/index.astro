@@ -15,10 +15,11 @@ const base = import.meta.env.BASE_URL;
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
   </Fragment>
+  <div class="hero-stage"><div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div><div class="grid-glow" aria-hidden="true"></div>
   <section class="hero wrap" id="overview" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Open-source skill for Codex CLI</p>
-      <h1 id="hero-title">How much work does this change need?</h1>
+      <p class="eyebrow"><span class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span>Open-source skill for Codex CLI</span></p>
+      <h1 id="hero-title">How much work does <span class="grad-text">this change need?</span></h1>
       <p class="lede">Describe a coding task. {product.name} suggests how deeply to investigate it, what to verify first, and when to escalate.</p>
       <div class="hero-actions">
         <a class="button primary" href="#try" data-testid="cta-try">Try a task</a>
@@ -31,12 +32,12 @@ const base = import.meta.env.BASE_URL;
       </dl>
     </div>
     <div class="hero-try"><TaskSimulator /></div>
-  </section>
+  </section></div>
 
   <section class="wrap section" id="what" aria-labelledby="what-title">
-    <div class="section-head"><div><p class="eyebrow">What it does</p><h2 id="what-title">Match the effort to the work.</h2></div>
+    <div class="section-head" data-reveal><div><p class="eyebrow">What it does</p><h2 id="what-title">Match the effort to the work.</h2></div>
       <p>A typo, a failing test and a concurrency bug need different depths of investigation. {product.name} is a skill and a local planner: it recommends, and your Codex session does the work.</p></div>
-    <ol class="points">
+    <ol class="points" data-reveal>
       <li><span class="point-index" aria-hidden="true">01</span><h3>Suggests an effort</h3><p>Classifies the task by category and risk, then suggests a reasoning effort that fits.</p></li>
       <li><span class="point-index" aria-hidden="true">02</span><h3>Names the first check</h3><p>Gives the smallest check that would decide whether the change works, without dropping required checks.</p></li>
       <li><span class="point-index" aria-hidden="true">03</span><h3>Bounds escalation</h3><p>When the same failure survives a correction, allows one bounded diagnosis, up to a fixed limit.</p></li>
@@ -46,22 +47,22 @@ const base = import.meta.env.BASE_URL;
   <Architecture />
 
   <section class="wrap section" id="install" aria-labelledby="install-title">
-    <div class="section-head"><div><p class="eyebrow">Install</p><h2 id="install-title">Install {product.name} v{product.publishedRelease}.</h2></div>
+    <div class="section-head" data-reveal><div><p class="eyebrow">Install</p><h2 id="install-title">Install {product.name} v{product.publishedRelease}.</h2></div>
       <p>Choose a client and scope. Commands use the same flags as the <a href={`${product.repository}/blob/v${product.publishedRelease}/docs/installation.md`}>installation guide</a>.</p></div>
     <InstallSelector />
     <Distribution heading="h3" />
   </section>
 
   <section class="wrap section" id="compatibility" aria-labelledby="compatibility-title">
-    <div class="section-head"><div><p class="eyebrow">Support</p><h2 id="compatibility-title">What runs where.</h2></div>
+    <div class="section-head" data-reveal><div><p class="eyebrow">Support</p><h2 id="compatibility-title">What runs where.</h2></div>
       <p>Status for v{product.publishedRelease}, from the <a href={`${product.repository}/blob/v${product.publishedRelease}/docs/compatibility.md`}>compatibility matrix</a>.</p></div>
     <SupportMatrix />
   </section>
 
   <section class="wrap section" id="preview" aria-labelledby="preview-title">
-    <div class="section-head"><div><p class="eyebrow"><span class="tag">Preview</span></p><h2 id="preview-title">Native plugin and specialist roles.</h2></div>
+    <div class="section-head" data-reveal><div><p class="eyebrow"><span class="tag">Preview</span></p><h2 id="preview-title">Native plugin and specialist roles.</h2></div>
       <p>Experimental in v{product.publishedRelease}. Use it to evaluate, not to depend on.</p></div>
-    <div class="preview-body">
+    <div class="preview-body" data-reveal>
       <p>Codex clients with native plugin commands can install {product.name} as a local plugin, and optional specialist roles can give one read-only diagnosis after a repeated failure.</p>
       <ul class="limits">
         <li>Needs a Codex client that exposes native plugin commands. Roles and permissions vary by session.</li>
@@ -73,8 +74,8 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <section class="wrap section" id="faq" aria-labelledby="faq-title">
-    <div class="section-head"><div><p class="eyebrow">FAQ</p><h2 id="faq-title">Straight answers.</h2></div></div>
-    <div class="faq">{faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    <div class="section-head" data-reveal><div><p class="eyebrow">FAQ</p><h2 id="faq-title">Straight answers.</h2></div></div>
+    <div class="faq" data-reveal>{faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
     <p class="section-link">More in the <a href={`${base}docs/`}>documentation</a> and the <a href={`${base}privacy/`}>privacy notes</a>.</p>
   </section>
 </Layout>

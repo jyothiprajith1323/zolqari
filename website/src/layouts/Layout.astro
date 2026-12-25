@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/site.css';
 import { product } from '../data/product';
+import markSvg from '../../public/icons/mark.svg?raw';
 
 interface Props { title: string; description: string; path?: string; }
 const { title, description, path = '' } = Astro.props;
@@ -9,6 +10,9 @@ const base = import.meta.env.BASE_URL;
 const homepage = new URL(base, Astro.site);
 const url = new URL(path, homepage).href;
 const social = new URL(product.assets.socialPreview, homepage).href;
+// Inline the mark in the header so its effort bars can animate; the footer keeps the <img>.
+const brandMark = markSvg.replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">',
+  '<svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">');
 const nav = [['Interactive Demo', 'playground/'], ['Installation', 'install/'], ['Documentation', 'docs/'],
   ['Releases', product.repository + '/releases'], ['GitHub', product.repository]];
 const ld = {
@@ -25,8 +29,8 @@ const ld = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <slot name="head" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#151718" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07061a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={product.name} />
     <meta property="og:title" content={title} />
@@ -55,7 +59,7 @@ const ld = {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={base}><img src={`${base}${product.assets.mark}`} width="32" height="32" alt="" /> <span>{product.name}</span></a>
+        <a class="brand" href={base}><Fragment set:html={brandMark} /> <span>{product.name}</span></a>
         <button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
         <nav id="primary-nav" aria-label="Main navigation">
           {nav.map(([label, href]) => <a href={href.startsWith('https://') ? href : base + href}>{label}</a>)}
@@ -112,6 +116,26 @@ const ld = {
           if (theme.value === 'system') delete document.documentElement.dataset.theme;
           else document.documentElement.dataset.theme = theme.value;
           try { localStorage.setItem('advisor-theme', theme.value); } catch { /* preference stays in this tab */ }
+        });
+      }
+
+      // Scroll reveal: anything already on screen starts revealed, so nothing above the fold moves.
+      const revealables = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still || !('IntersectionObserver' in window)) revealables.forEach((el) => el.classList.add('in'));
+      else {
+        for (const el of revealables) if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+        const io = new IntersectionObserver((entries) => {
+          for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        revealables.filter((el) => !el.classList.contains('in')).forEach((el) => io.observe(el));
+      }
+      // Pointer-following light on the simulator card.
+      for (const card of document.querySelectorAll<HTMLElement>('.sim')) {
+        card.addEventListener('pointermove', (event) => {
+          const box = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+          card.style.setProperty('--my', `${event.clientY - box.top}px`);
         });
       }
 

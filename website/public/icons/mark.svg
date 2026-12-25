@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="zq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1145"/><stop offset="1" stop-color="#0a0620"/></linearGradient>
-    <linearGradient id="zq-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
-    <linearGradient id="zq-dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".45" stop-color="#c084fc"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#zq-bg)" stroke="url(#zq-edge)" stroke-width="2"/>
-  <path d="M16 16h0m8 0h0m8 0h0m8 0h0m8 0h0M40 24h0m-8 8h0m-8 8h0M16 48h0m8 0h0m8 0h0m8 0h0m8 0h0" fill="none" stroke="url(#zq-dot)" stroke-width="6.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="zq-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3df5"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><radialGradient id="zq-sheen" cx=".2" cy=".1" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="16" fill="url(#zq-tile)"/><rect width="64" height="64" rx="16" fill="url(#zq-sheen)"/><g fill="#fff"><rect class="zq-b1" x="14" y="14.5" width="10.5" height="8" rx="2.5" opacity=".55"/><rect class="zq-b2" x="26.75" y="14.5" width="10.5" height="8" rx="2.5" opacity=".78"/><rect class="zq-b3" x="39.5" y="14.5" width="10.5" height="8" rx="2.5"/><rect x="14" y="41.5" width="36" height="8" rx="2.5"/></g><path d="M45.5 20.5 18.5 43.5" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>

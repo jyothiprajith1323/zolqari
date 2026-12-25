@@ -118,3 +118,9 @@ export function planText(task, view) {
   ].join('\n');
 }
 
+
+/** Map an effort label to a 0-4 meter level (decorative; the text label stays the source of truth). */
+export function effortLevel(label) {
+  const levels = { None: 0, Minimal: 1, Low: 1, Medium: 2, High: 3, 'Extra high': 4, Maximum: 4, Ultra: 4 };
+  return levels[label] ?? 0;
+}
