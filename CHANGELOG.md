@@ -2,12 +2,12 @@
 
 ## Unreleased
 
-Documentation only. No change to the planner, the installer or the release archives.
-
 Website rebrand (no change to the planner, installer or release archives):
 
 - New logo: a Z whose top stroke is a three-step effort meter, on a violet-to-amber tile. Favicon, wordmarks, social and marketplace images updated.
 - New look: deep ink and soft lavender themes, gradient accents, glass header, animated hero background, scroll reveals and an animated effort meter in the simulator. Motion stops with reduced-motion settings.
+
+Documentation (no change to the planner, the installer or the release archives):
 
 - Shorter README with a captured first-command output, examples, limitations and a documentation index.
 - New pages: CLI and skill reference, settings precedence and policies, downloads and checksum verification, privacy and data deletion, troubleshooting, developer guide, deployment and rollback, file map, claims and evidence, and a roadmap marked as unreleased.
