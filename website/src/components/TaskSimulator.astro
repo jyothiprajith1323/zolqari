@@ -1,6 +1,6 @@
 ---
 import { simulate } from '../lib/simulate.mjs';
-import { describe, examples, planText, toInput } from '../lib/explain.mjs';
+import { describe, effortLevel, examples, planText, toInput } from '../lib/explain.mjs';
 
 interface Props { advanced?: boolean; }
 const { advanced = false } = Astro.props;
@@ -64,7 +64,8 @@ const fields = [
       <p class="hint">The planner never reads account quotas. It uses a percentage only when you pass one.</p>
     </details>}
     <div class="sim-result" data-testid="result" role="region" aria-labelledby="result-title">
-      <h3 id="result-title" class="label">Suggestion</h3>
+      <div class="result-head"><h3 id="result-title" class="label">Suggestion</h3>
+        <div class="meter" data-testid="effort-meter" aria-hidden="true" data-level={effortLevel(view.effort)}><span class="meter-label">Effort</span><span class="meter-track"><i></i><i></i><i></i><i></i></span></div></div>
       <p class="sim-empty" id="sim-empty" data-testid="empty-state" hidden>Describe a task, or pick an example, to see a suggestion.</p>
       <dl class="sim-fields">
         {fields.map(([key, name]) => <div class={`sim-field sim-field-${key}`} data-field={key}>
@@ -157,6 +158,7 @@ const fields = [
     if (!text) {
       empty.hidden = false;
       for (const output of outputs) output.textContent = '—';
+      root?.querySelector<HTMLElement>('.meter')?.setAttribute('data-level', '0');
       plan.textContent = '';
       copy.disabled = true;
       why.hidden = true;
@@ -189,6 +191,8 @@ const fields = [
     };
     const view = run(state);
     for (const output of outputs) output.textContent = view[output.dataset.result as keyof View] ?? '';
+    const meter = root?.querySelector<HTMLElement>(".meter");
+    if (meter) meter.dataset.level = String(explain.effortLevel(view.effort));
     plan.textContent = explain.planText(text, view);
     // The server rendered the first suggestion, so the first toggle derives its baseline by undoing itself.
     const before = previous ?? (cause === 'consequential' || cause === 'repeated'

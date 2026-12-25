@@ -137,6 +137,17 @@ test.describe('task simulator', () => {
     expect(new URL(page.url()).searchParams.has('example')).toBe(false);
   });
 
+  test('effort meter follows the suggested effort', async ({ page }) => {
+    await page.goto(base);
+    const meter = page.getByTestId('effort-meter');
+    await expect(meter).toHaveAttribute('aria-hidden', 'true');
+    await expect(meter).toHaveAttribute('data-level', '1');
+    await page.getByTestId('example-concurrency').check();
+    await expect(meter).toHaveAttribute('data-level', '3');
+    await page.getByTestId('task-input').fill('   ');
+    await expect(meter).toHaveAttribute('data-level', '0');
+  });
+
   test('empty input shows the empty state', async ({ page }) => {
     await page.goto(base);
     await page.getByTestId('task-input').fill('   ');
