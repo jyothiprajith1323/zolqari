@@ -6,6 +6,8 @@ Website rebrand (no change to the planner, installer or release archives):
 
 - New logo: a Z whose top stroke is a three-step effort meter, on a violet-to-amber tile. Favicon, wordmarks, social and marketplace images updated.
 - New look: deep ink and soft lavender themes, gradient accents, glass header, animated hero background, scroll reveals and an animated effort meter in the simulator. Motion stops with reduced-motion settings.
+- The hero no longer moves when web fonts load, at any width from 320 to 1023 px. The page sends `Strict-Transport-Security`.
+- Lighter motion: decorative animations use only transform and opacity, the logo animates on hover, and the hero glow has a fixed size (no layout shift).
 
 Documentation (no change to the planner, the installer or the release archives):
 

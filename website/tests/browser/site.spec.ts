@@ -545,6 +545,7 @@ test('required routes, canonical URLs and static host headers', async ({ page, r
   expect(titles.size).toBe(routes.length);
   const headers = await (await request.get(base + '_headers')).text();
   expect(headers).toContain("frame-ancestors 'none'");
+  expect(headers).toContain('Strict-Transport-Security: max-age=31536000; includeSubDomains');
   expect(headers).toContain('Cache-Control: public, max-age=31536000, immutable');
 });
 
