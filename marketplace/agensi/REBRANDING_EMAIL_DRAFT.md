@@ -12,8 +12,8 @@ Our open-source project Codex Advisor is now Zolqari. It provides task classific
 
 Could you confirm the best way to update the listing name and assets while preserving the existing listing history and package delivery, if applicable?
 
-- [Website](https://zolqari.pages.dev/)
-- [Interactive playground](https://zolqari.pages.dev/playground/)
+- [Website](https://zolqari.is-a.software/)
+- [Interactive playground](https://zolqari.is-a.software/playground/)
 - [GitHub repository](https://github.com/jyothiprajith1323/zolqari)
 
 Thank you,

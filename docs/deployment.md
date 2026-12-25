@@ -25,16 +25,20 @@ The `deploy` job in `pages.yml` publishes the subpath build to GitHub Pages. It 
 
 ## Custom domain
 
-`zolqari.is-a.software` is **pending verification**. The intended setup is a CNAME at is-a.software pointing to `zolqari.pages.dev`, added as a custom domain on the Pages project. On 2026-12-25 the custom domain was attached to the Pages project but still **pending** ("CNAME record not set"): the is-a.software record is proxied, so `https://zolqari.is-a.software/` returns HTTP 403 with Cloudflare "error code: 1014" (cross-account CNAME). The fix is to make that record DNS-only.
+`zolqari.is-a.software` is the **canonical host** and has been **active** since 2026-12-25. It is a DNS-only CNAME at is-a.software pointing to `zolqari.pages.dev`, attached as a custom domain on the Pages project.
 
-Until every item below is checked, keep using `https://zolqari.pages.dev/` in the README, metadata, listings and posts:
+Verification on 2026-12-25:
 
-1. The Pages project shows the custom domain as **Active**.
-2. `https://zolqari.is-a.software/` and `/playground/` serve Zolqari content with a valid certificate.
-3. With owner approval, `website` in `marketplace/metadata.json` and `ADVISOR_SITE_URL` are changed together, and the site is rebuilt and re-verified with `npm run test:browser`.
-4. `zolqari.pages.dev` keeps working.
+- 1.1.1.1 and 8.8.8.8 both resolve `zolqari.is-a.software` as a CNAME to `zolqari.pages.dev`.
+- Cloudflare Pages shows the domain, its verification and its validation (HTTP method) as `active`. The certificate is issued by Google Trust Services.
+- The certificate has subject and SAN `zolqari.is-a.software` and is valid from 2026-12-25 to 2027-02-23. Cloudflare renews it automatically.
+- `http://` redirects to `https://` (301). The site serves Zolqari content.
 
-The owner chose `zolqari.is-a.software` as the custom host. The switch (metadata `website` and `preferredHostname`, `ADVISOR_SITE_URL`, the canonical test and public links) is prepared in a separate pull request that merges only after the checks above pass. The README keeps the OpenRepos badge only while the earlier `zolqari.sourcepage.io` claim (openrepos-org/register PR 93) is still open. It is not the current site.
+The switch changed these together: `website` and `preferredHostname` in `marketplace/metadata.json`, the production `ADVISOR_SITE_URL` (`https://zolqari.is-a.software/`, with the trailing slash), the root-build CI job, the canonical test and the public links. Canonical tags, the sitemap, `robots.txt`, Open Graph, Twitter and JSON-LD URLs all derive from `ADVISOR_SITE_URL` at build time.
+
+`https://zolqari.pages.dev/` stays available as the fallback and is not redirected. `expectedPagesHostname` and the legacy `/downloads/` paths are unchanged. `docs/installation.md` still links to pages.dev because that file is packed into the v0.2.0 archive, and the link keeps working.
+
+The README keeps the OpenRepos badge only while the earlier `zolqari.sourcepage.io` claim (openrepos-org/register PR 93) is still open. It is not the current site.
 
 ## Rollback
 
