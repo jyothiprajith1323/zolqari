@@ -28,3 +28,30 @@ The browser suite covers: the hero and actions; each example's category, risk, e
 - **Install commands.** The four Codex CLI skill variants shown in the selector (user-wide or one project, skill only or persistent guidance) were run end to end in a throwaway home directory on WSL with Codex 0.179.0. In every variant, the dry run wrote no files, and install, `plan`, `doctor`, update and uninstall all exited 0 with no skill left behind. The experimental native plugin variant was not executed, because its commands change the real Codex plugin configuration.
 - **Custom domain.** `zolqari.is-a.software` is pending (see [deployment](deployment.md#custom-domain)).
 - **macOS website build.** Not run; CI runs the website jobs on Ubuntu only.
+
+## Production verification after the host switch (2026-12-25)
+
+Production deployment of merge commit `5db6d25` (pull request 6), with production `ADVISOR_SITE_URL=https://zolqari.is-a.software/`.
+
+| Check | Result |
+| --- | --- |
+| DNS (1.1.1.1 and 8.8.8.8) | CNAME `zolqari.is-a.software` → `zolqari.pages.dev` |
+| Cloudflare Pages custom domain | `active` (verification and HTTP validation) |
+| Certificate | Subject and SAN `zolqari.is-a.software`; Google Trust Services WE6; valid 2026-12-25 to 2027-02-23 |
+| HTTP | Redirects to HTTPS (301) |
+| Nine sitemap routes (`/`, `/docs/`, `/playground/`, `/install/`, `/compatibility/`, `/architecture/`, `/changelog/`, `/marketplace/`, `/privacy/`) plus `sitemap.xml` and `robots.txt` | HTTP 200 on both `zolqari.is-a.software` and the `zolqari.pages.dev` fallback |
+| Unknown route | 404 on both hosts |
+| Canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, sitemap `<loc>`, robots `Sitemap:` | All `https://zolqari.is-a.software/...`, including pages served from the fallback host |
+| Security headers | CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` present. `Strict-Transport-Security` is not sent |
+| Downloads | Five legacy `/downloads/` archives and the GitHub release assets match the v0.2.0 `SHA256SUMS` |
+| Browser suite on the production configuration | 47/47 (axe in both themes, seven widths, no-JavaScript, keyboard, clipboard fallback, 404) |
+
+### Lighthouse (mobile, Lighthouse 12.8.2, default simulated throttling)
+
+Three runs against `https://zolqari.is-a.software/`. Medians:
+
+| Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | 100 | 100 | 100 | 2.4 s | 3.7 s | 2.5 s | 0 |
+
+The runs used a shared two-core machine with a load average of about 4.5 to 6, so the performance numbers are noisy. Three runs on the previous production deployment, from the same machine and session, scored 26, 60 and 73 (median 60). These figures support no before-and-after performance claim. Rerun on an idle machine before quoting any of them.
