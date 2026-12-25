@@ -423,8 +423,8 @@ test.describe('navigation and header', () => {
   });
 });
 
-test('the mobile hero simulator stays in place while both fonts load', async ({ page }) => {
-  await page.setViewportSize({ width: 412, height: 823 });
+for (const fontWidth of [320, 375, 390, 412, 768]) test(`the hero simulator stays in place while both fonts load at ${fontWidth}px`, async ({ page }) => {
+  await page.setViewportSize({ width: fontWidth, height: 823 });
   let releaseFonts!: () => void;
   const fontGate = new Promise<void>((resolve) => { releaseFonts = resolve; });
   await page.route('**/*.woff2', async (route) => {
@@ -443,7 +443,7 @@ test('the mobile hero simulator stays in place while both fonts load', async ({ 
   await page.evaluate(() => document.fonts.ready);
   const after = await simulator.boundingBox();
   expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(1);
-  await noHorizontalOverflow(page, 412);
+  await noHorizontalOverflow(page, fontWidth);
 });
 
 for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
