@@ -7,8 +7,8 @@
   --button:#ecebe8; --button-text:#141618;
   --ok:#86d4a1; --warn:#e8c46e; --bad:#f4a093;
   --mono:ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --display:"Bitcount Prop Single Variable", ui-monospace, monospace;
-  --body:"Space Grotesk Variable", system-ui, sans-serif;
+  --display:"Bitcount Prop Single Variable", "Bitcount Fallback", ui-monospace, monospace;
+  --body:"Space Grotesk Variable", "Space Grotesk Fallback", system-ui, sans-serif;
   --radius:12px;
 }
 @media (prefers-color-scheme:light) {

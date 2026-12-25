@@ -3,12 +3,41 @@
   src:url("@fontsource-variable/bitcount-prop-single/files/bitcount-prop-single-latin-wght-normal.woff2") format("woff2");
   font-style:normal;
   font-weight:100 900;
-  font-display:optional;
+  font-display:swap;
 }
 @font-face {
   font-family:"Space Grotesk Variable";
   src:url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
   font-style:normal;
   font-weight:300 700;
-  font-display:optional;
+  font-display:swap;
+}
+/* Metric-matched fallbacks so the swap to the web fonts does not move the layout.
+   size-adjust is the measured rendered-width ratio of each web font to Arial/Liberation Sans at that weight;
+   ascent/descent overrides are the bundled woff2 metrics (UPM 1000) divided by size-adjust. */
+@font-face {
+  font-family:"Space Grotesk Fallback";
+  src:local("ArialMT"), local("LiberationSans"), local("Liberation Sans"), local("Arial"), local("Arimo"), local("Helvetica");
+  font-weight:100 550;
+  size-adjust:109%;
+  ascent-override:90.28%;
+  descent-override:26.79%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:"Space Grotesk Fallback";
+  src:local("Arial-BoldMT"), local("LiberationSans-Bold"), local("Liberation Sans Bold"), local("Arial Bold"), local("Arimo Bold"), local("Helvetica Bold");
+  font-weight:551 900;
+  size-adjust:99.4%;
+  ascent-override:98.99%;
+  descent-override:29.38%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:"Bitcount Fallback";
+  src:local("ArialMT"), local("LiberationSans"), local("Liberation Sans"), local("Arial"), local("Arimo"), local("Helvetica");
+  size-adjust:98.5%;
+  ascent-override:85.28%;
+  descent-override:36.55%;
+  line-gap-override:0%;
 }
