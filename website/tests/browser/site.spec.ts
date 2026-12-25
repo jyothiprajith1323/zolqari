@@ -517,7 +517,7 @@ test('sitemap and robots use the canonical origin', async ({ request }) => {
   const robots = await request.get(base + 'robots.txt');
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toContain(`Sitemap: ${home}sitemap.xml`);
-  if (base === '/') expect(home).toBe('https://zolqari.pages.dev/');
+  if (base === '/') expect(home).toBe('https://zolqari.is-a.software/');
 });
 
 test('required routes, canonical URLs and static host headers', async ({ page, request }) => {

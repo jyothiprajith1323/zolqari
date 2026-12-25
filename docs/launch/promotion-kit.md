@@ -1,6 +1,6 @@
 # Promotion kit
 
-> **DRAFT. The owner must approve before posting.** Replace [demo] with `https://zolqari.pages.dev/playground/` (or the verified custom host). Before you share, run each example on the deployed playground and confirm it gives the result the copy describes.
+> **DRAFT. The owner must approve before posting.** Replace [demo] with `https://zolqari.is-a.software/playground/` (or the verified custom host). Before you share, run each example on the deployed playground and confirm it gives the result the copy describes.
 
 ## Changes from the source plan
 

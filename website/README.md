@@ -1,6 +1,6 @@
 # Zolqari website
 
-Static Astro site served from the root of https://zolqari.pages.dev/ on Cloudflare Pages. Use Node 24+, Python 3.11+ and the checked-in npm lockfile.
+Static Astro site served from the root of https://zolqari.is-a.software/ (fallback https://zolqari.pages.dev/) on Cloudflare Pages. Use Node 24+, Python 3.11+ and the checked-in npm lockfile.
 
 ```sh
 npm ci --ignore-scripts
