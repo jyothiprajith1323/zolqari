@@ -28,9 +28,9 @@
   font-family:"Space Grotesk Fallback";
   src:local("Arial-BoldMT"), local("LiberationSans-Bold"), local("Liberation Sans Bold"), local("Arial Bold"), local("Arimo Bold"), local("Helvetica Bold");
   font-weight:551 900;
-  size-adjust:99.4%;
-  ascent-override:98.99%;
-  descent-override:29.38%;
+  size-adjust:97.3%;
+  ascent-override:101.13%;
+  descent-override:30.01%;
   line-gap-override:0%;
 }
 @font-face {

@@ -22,6 +22,7 @@ Current stable release: v0.2.0. These pages describe what v0.2.0 does. Work that
 | [Architecture](architecture.md) | Execution flow, modules, data boundaries, fallback, retry limits, parallelism and tradeoffs |
 | [Compatibility and feature matrix](compatibility.md) | Status of each feature (released, experimental, planned or unsupported) and the versions tested |
 | [Claims and evidence](claims.md) | Each documented claim, with the test, source file or stated limitation behind it |
+| [Test report, 2026-12-25](test-report-2026-12-25.md) | Checks run for the website and documentation release, with known limitations |
 | [Roadmap](roadmap.md) | Planned and experimental work. None of it is released. |
 
 ## Develop and operate

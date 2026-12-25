@@ -25,7 +25,7 @@ The `deploy` job in `pages.yml` publishes the subpath build to GitHub Pages. It 
 
 ## Custom domain
 
-`zolqari.is-a.software` is **pending verification**. The intended setup is a CNAME at is-a.software pointing to `zolqari.pages.dev`, added as a custom domain on the Pages project. On 2026-12-24, a request to `https://zolqari.is-a.software/` returned HTTP 403, so it is not serving Zolqari yet.
+`zolqari.is-a.software` is **pending verification**. The intended setup is a CNAME at is-a.software pointing to `zolqari.pages.dev`, added as a custom domain on the Pages project. On 2026-12-25 the custom domain was attached to the Pages project but still **pending** ("CNAME record not set"): the is-a.software record is proxied, so `https://zolqari.is-a.software/` returns HTTP 403 with Cloudflare "error code: 1014" (cross-account CNAME). The fix is to make that record DNS-only.
 
 Until every item below is checked, keep using `https://zolqari.pages.dev/` in the README, metadata, listings and posts:
 
@@ -34,7 +34,7 @@ Until every item below is checked, keep using `https://zolqari.pages.dev/` in th
 3. With owner approval, `website` in `marketplace/metadata.json` and `ADVISOR_SITE_URL` are changed together, and the site is rebuilt and re-verified with `npm run test:browser`.
 4. `zolqari.pages.dev` keeps working.
 
-`marketplace/metadata.json` still lists `preferredHostname: zolqari.sourcepage.io` from an earlier OpenRepos registration, and the README carries its badge. The owner needs to decide which custom host to use before either one is called canonical.
+The owner chose `zolqari.is-a.software` as the custom host. The switch (metadata `website` and `preferredHostname`, `ADVISOR_SITE_URL`, the canonical test and public links) is prepared in a separate pull request that merges only after the checks above pass. The README keeps the OpenRepos badge only while the earlier `zolqari.sourcepage.io` claim (openrepos-org/register PR 93) is still open. It is not the current site.
 
 ## Rollback
 
