@@ -5,143 +5,156 @@
   <img src="website/public/icons/logo-dark.svg" width="208" height="64" alt="Zolqari">
 </picture>
 
-**Every task. The right intelligence.**
+**Zolqari helps developers decide how deeply to investigate a coding task, what to check first, and when to escalate a repeated failure.**
 
-Zolqari is an open-source routing toolkit for AI-assisted engineering. It is compatible with Codex CLI. It recommends model and reasoning settings, identifies the checks that would verify a change, and gives a bounded next step when a correction fails.
+Zolqari is an advisory, open-source skill and terminal planner, compatible with Codex CLI. It classifies a task description and returns a category, a risk level, a suggested reasoning effort, a first verification check, and a bounded next step after a failed correction. It runs locally, makes no model calls, and does not switch models or run anything for you.
 
-[Product website](https://zolqari.pages.dev/) · [Interactive routing demo](https://zolqari.pages.dev/playground/) · [Releases](https://github.com/jyothiprajith1323/zolqari/releases)
+Current stable release: v0.2.0 · [Website](https://zolqari.pages.dev/) · [Playground](https://zolqari.pages.dev/playground/) · [Releases](https://github.com/jyothiprajith1323/zolqari/releases) · [Documentation](docs/README.md)
 
 [![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/zolqari.sourcepage.io.json&style=flat-square)](https://zolqari.sourcepage.io/)
 
-A variable rename can start with one focused check. A deadlock needs a reproducible failure and a hypothesis about lock ordering. Advisor helps choose the investigation that fits the work. The planner is deterministic and the browser demo is a local policy simulation.
+![The Zolqari playground. A concurrency bug example is classified as Debugging with high risk and high reasoning effort, and the verification panel says to reproduce the failure and test one falsifiable hypothesis.](website/public/screenshots/playground.png)
 
-## Quick start
+The screenshot shows the browser playground, a local simulation of the same policy with example model tiers. Nothing you type there leaves the page.
 
-You need Bash, Python 3.11 or newer, and Codex CLI 0.177.4 or newer. Pick the path that matches what you downloaded, because the commands differ.
+## Requirements
 
-### Install v0.2.0
+| Use | You need |
+| --- | --- |
+| Terminal planner (`./bin/zolqari`) | Bash and Python 3.11 or newer. No third-party Python packages. |
+| Managed skill install | The above, plus Codex CLI 0.177.4 or newer on `PATH`. |
+| Platforms | Linux and WSL2 are tested locally. macOS runs in offline CI only. Windows outside WSL is unsupported. |
+
+More detail: [compatibility matrix](docs/compatibility.md).
+
+## First command
+
+This command changes nothing. It prints a plan as JSON.
 
 ```sh
 git clone --branch v0.2.0 https://github.com/jyothiprajith1323/zolqari.git
 cd zolqari
 ./bin/zolqari plan 'Rename a variable'
+```
+
+The output below was captured from the v0.2.0 source with an empty user configuration. If you have added models to your own registry, `model` and `availability` will be different.
+
+<details>
+<summary>Expected output</summary>
+
+```json
+{
+  "enabled": true,
+  "mode": "advisory",
+  "policy": "balanced",
+  "effective_policy": "balanced",
+  "task": {
+    "category": "trivial",
+    "complexity": "routine",
+    "risk": "low",
+    "score": 0,
+    "signals": [
+      "trivial"
+    ],
+    "ambiguous": false
+  },
+  "recommendation": {
+    "model": "current",
+    "effort": "low",
+    "availability": "unverified",
+    "justification": "Keep the current model. No confirmed registry entry meets the requirements."
+  },
+  "delegation": "advisory_only",
+  "native_agent": null,
+  "action": "start",
+  "reason": "Use the initial route.",
+  "escalations_used": 0,
+  "max_escalations": 2,
+  "resources": {
+    "max_specialists": {
+      "limit": 1,
+      "active": null,
+      "available": null
+    },
+    "max_heavy_jobs": {
+      "limit": 1,
+      "active": null,
+      "available": null
+    }
+  },
+  "usage": {
+    "source": "unavailable",
+    "remaining_percent": null,
+    "suggested_mode": null,
+    "checkpoint": false
+  },
+  "verification": "Inspect the diff and run the smallest relevant check.",
+  "focused_review": false,
+  "execution": "none"
+}
+```
+
+</details>
+
+The fields to read first are `task.category`, `task.risk`, `recommendation.effort`, `verification` and `action`. `"execution": "none"` means nothing was run.
+
+## Install the skill
+
+From the checkout, preview the install and then run it:
+
+```sh
 bash scripts/install.sh --global --skill-only --dry-run
 bash scripts/install.sh --global --skill-only
 ```
 
-The same commands work from an extracted `full` archive, without the `git clone`. To upgrade an existing managed install, run `bash scripts/update.sh --global`. See the [Releases page](https://github.com/jyothiprajith1323/zolqari/releases) for the latest version.
+Start a fresh Codex session and pick `$advisor` from the `$` picker. To install into a single project, use `--project /path/to/project` in place of `--global`. [Installation guide](docs/installation.md)
 
-The first command changes nothing and prints JSON. Expect `"category": "trivial"`, `"risk": "low"`, `"effort": "low"`, `"execution": "none"` and the check "Inspect the diff and run the smallest relevant check."
-
-Then start a fresh Codex session and select `$advisor` from the `$` picker. To remove the skill, run `bash scripts/uninstall.sh --global`. Your settings and backups are kept, and you can reinstall at any time. To try it in one project only, replace `--global` with `--project "/path/to/project"`. [Scopes, updates and persistent mode](docs/installation.md)
-
-### Earlier release v0.1.0
-
-v0.1.0 was published as Codex Advisor and has no `bin/zolqari` launcher. Use `git clone --branch v0.1.0` and `./bin/codex-advisor`. Before going back from v0.2.0, follow the [rollback steps](docs/release-v0.2.0.md#rollback).
-
-### Which download?
-
-| Archive | Choose it when |
-| --- | --- |
-| `full` | You want install, update, uninstall and `bin/zolqari`. Start here. |
-| `skill` | You only want to copy the `advisor` skill folder yourself. |
-| `companion` | You only want the terminal planner. |
-| `native` | Your Codex client supports native plugins and you want the experimental preview. |
-| `agensi` | You are loading a skill through Agensi. |
-
-## Native plugin preview
-
-The source checkout includes an experimental native plugin for clients with native plugin commands:
+## Examples
 
 ```sh
-python3 -B scripts/package_plugin.py ../codex-advisor-marketplace-0.2.0
-codex plugin marketplace add ../codex-advisor-marketplace-0.2.0
-codex plugin add codex-advisor@codex-advisor-local
+# A risky task: debugging, high risk, high effort
+./bin/zolqari plan 'Debug a concurrency issue in the worker'
+
+# The same test failed again after one correction: recommends one read-only diagnosis
+./bin/zolqari plan 'Debug a concurrency issue in the worker' --event test --corrected --same-failure
+
+# The failure changed after the correction: stop and work out whether it has the same cause
+./bin/zolqari plan 'Debug a concurrency issue in the worker' --event test --corrected
 ```
 
-Keep the exported directory for discovery and updates. Select `$codex-advisor:advisor` from the `$` picker. Remove it with `codex plugin remove codex-advisor@codex-advisor-local` and `codex plugin marketplace remove codex-advisor-local`.
+In a Codex session, run `$advisor plan Rename a variable and verify the affected test`. Every command and flag is in the [CLI and skill reference](docs/cli-reference.md).
 
-## Using the planner
+Classification uses English keyword rules. The way a task is worded changes the result. For example, "A queue worker sometimes processes the same job twice" comes back as `routine` and low risk, while "Investigate a concurrency bug in the job queue worker" comes back as `debugging` and high risk. If the result looks wrong, pass `--category`, and please [report the misclassification](https://github.com/jyothiprajith1323/zolqari/issues/new?template=routing_misclassification.md).
 
-```text
-$advisor plan Rename a variable and verify the affected test
-$advisor explain Debug a concurrency issue in the worker
-$advisor status
-```
+## Upgrade
 
-The terminal companion runs the same policy without a Codex conversation:
-
-```sh
-./bin/zolqari plan 'Implement a REST endpoint'
-./bin/zolqari explain 'Diagnose repeated test failures' --event test --corrected --same-failure
-./bin/zolqari doctor
-```
-
-The Zolqari launcher ships in the source checkout and full local archive. The installed companion remains `codex-advisor` in the skill’s `bin` directory, and the checkout-relative `cadv` alias still works. Use its full path from any project to apply that project's settings. `codex plugin list --marketplace codex-advisor-local --json` reports the native plugin's installed and enabled state.
-
-## Commands
-
-| After selecting the skill | Terminal command | Result |
-| --- | --- | --- |
-| Bare invocation or `status` | `codex-advisor [status]` | Show settings and installation evidence |
-| `balanced` or `on` | `codex-advisor balanced` | Enable the default policy |
-| `economy` | `codex-advisor economy` | Prefer focused checks and limit extra review |
-| `conservation` | `codex-advisor conservation` | Prioritize essential work and required checks |
-| `quality` | `codex-advisor quality` | Add verification for medium- and high-risk work |
-| `auto` | `codex-advisor auto` | Select a policy per task and consider explicitly authorized native handoffs |
-| `off` | `codex-advisor off` | Disable Advisor routing in user state |
-| `explain [task]` | `codex-advisor explain ['<task>']` | Show the policy or explain a particular recommendation |
-| `plan <task>` | `codex-advisor plan '<task>'` | Classify the task, recommend settings, and specify verification |
-| `doctor` | `codex-advisor doctor` | Check CLI and installation evidence, resource availability, policy, and MCP declarations |
-| `models`, `budget`, `help` | `codex-advisor models`, `budget`, or `help` | Inspect the local registry, policy limits, or command help |
-
-The installed CLI exposes a fixed set of native slash commands. Use the `$` skill picker for Advisor. Codex's built-in `/model` applies user-selected model changes, `/status` shows session settings and token usage, and `/usage` shows account limits where available. [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
-
-## Routing
-
-The offline policy uses the objective, task category, risk signals, and observed failures. It checks model capability, supported effort, tool requirements, and any declared context requirement, then chooses the lowest configured relative cost among eligible candidates. A compatible model preference takes precedence. The default registry is empty. Advisor recommends an effort for the current model until you confirm model access in your own Codex installation.
-
-```toml
-# User config or project overrides
-max_escalations = 1
-review = "high-risk"
-
-[efforts]
-moderate = "medium"
-debugging = "high"
-```
-
-Set user defaults in `${XDG_CONFIG_HOME:-$HOME/.config}/codex-advisor/config.toml`. Use `.codex-advisor.toml` at the Git root for project overrides. [Configuration and model registry example](docs/configuration.md)
-
-```mermaid
-flowchart LR
-    A["$advisor or terminal"] --> B["Validate user and project TOML"]
-    B --> C["Classify task and risk"]
-    C --> D["Match confirmed model capabilities"]
-    C --> E["Evaluate failures and escalation"]
-    D --> F["Recommendation and verification"]
-    E --> F
-    F --> G["Optional authorized native read-only handoff"]
-```
-
-After one compiler fix, repeat the same check. If the same error remains, Advisor recommends one read-only diagnosis and returns implementation to the original writer. A changed error calls for diagnosis before escalation. Conflicting requirements, missing permissions, and quota limits stop the escalation path. [Architecture and handoff](docs/architecture.md) · [Ten simulated routing scenarios](docs/scenarios.md)
-
-## Compatibility
-
-WSL2 provides the local integration evidence for Codex CLI 0.177.4. Linux and macOS are included in offline CI. The native plugin and optional specialist roles are experimental. Custom agents ship as optional templates for Codex's documented agent directories. Confirm your model and role availability in your session before delegating. [Feature and version matrix](docs/compatibility.md)
-
-## Marketplace distribution
-
-The [distribution guide](marketplace/installation.md) covers the full installation, standalone skill, terminal companion, native marketplace preview, and an isolated Agensi test package. The standalone Agensi build can provide guidance without local installation. Review the [Agensi compatibility report](marketplace/agensi/compatibility.md) before submitting.
+Check out the new tag, review it, and run `bash scripts/update.sh --global`, or `--project DIR` with the same directory you installed into. `install.sh` will not overwrite an installed version that differs from the checkout. See [upgrade and migration](docs/installation.md#update).
 
 ## Troubleshooting
 
-- If the skill is missing, start a fresh session and check `/plugins` or `/skills` for the installed scope.
-- If persistent routing fails, run `doctor` and check for an instruction override or truncation. See [installation troubleshooting](docs/installation.md).
-- If Advisor keeps the current model, check the model's availability and effort in Codex's model picker and then review `codex-advisor models`.
+- **The skill is missing in Codex.** Start a new session. Then run `./bin/zolqari doctor` from the project.
+- **`doctor` exits with status 1.** The Codex CLI is missing or older than 0.177.4, the configuration is invalid, or there is no managed install. The JSON output names the problem.
+- **The command exits with status 2.** There was an input or configuration error, and the message is on stderr. Run `./bin/zolqari validate`.
+- **The recommendation always says `"model": "current"`.** This is expected. The model registry ships empty. See [configuration](docs/configuration.md#user-model-registry).
 
-## Security and contribution
+More cases: [troubleshooting](docs/troubleshooting.md).
 
-Advisor's runtime is local. It sends no telemetry and stores no task history. Optional routing diagnostics contain category, risk, and action on stderr. The installer backs up instruction edits and preserves unrelated files. [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+## Uninstall
 
-Zolqari is an independent open-source project with no affiliation with or endorsement by OpenAI. Distributed under the [MIT License](LICENSE).
+```sh
+bash scripts/uninstall.sh --global
+```
+
+Use the same scope you installed with. Your settings and instruction backups are kept. [Uninstall and data removal](docs/privacy.md#delete-your-data)
+
+## Limitations
+
+- Zolqari gives advice. It does not change models, read account quotas, run checks or measure savings.
+- It does not claim lower token use or faster work. In early owner-run pilots, adding the advice increased overhead. [Evidence and limits](docs/development.md#benchmark-protocol-and-evidence-limits)
+- The native plugin and the optional specialist roles are experimental.
+
+## License and contributing
+
+MIT, see [LICENSE](LICENSE). Zolqari is an independent open-source project with no affiliation with or endorsement by OpenAI.
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Developer guide](docs/development.md) · [Roadmap](docs/roadmap.md)

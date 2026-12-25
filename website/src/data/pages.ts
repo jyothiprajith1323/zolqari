@@ -1,6 +1,6 @@
 export const sitePages = [
-  { slug: 'playground', title: 'Routing playground', description: 'Simulate a routing decision with your own engineering task, risk evidence and resource constraints.' },
-  { slug: 'install', title: 'Installation', description: 'Install the tagged skill, open it in Codex, and manage your local installation.' },
+  { slug: 'playground', title: 'Playground', description: 'Try the shipped policy on your own coding task. It runs in your browser: no model is called and nothing is sent.' },
+  { slug: 'install', title: 'Installation', description: 'Install, verify, update and remove Zolqari for your Codex CLI client and scope.' },
   { slug: 'compatibility', title: 'Compatibility', description: 'Check the supported runtime, host requirements and experimental distribution options.' },
   { slug: 'architecture', title: 'Architecture', description: 'Follow a task through classification, policy evaluation, delegated advice and verification.' },
   { slug: 'changelog', title: 'Changelog', description: 'Find the current public release and distinguish development features from tagged software.' },

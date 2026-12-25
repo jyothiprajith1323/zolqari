@@ -1,5 +1,7 @@
 # Rebranding migration inventory
 
+> **Superseded (2026-12-24).** Historical record of the rename baseline. The migration is complete. See the [file map](../file-map.md) for the current layout.
+
 **Baseline:** remote `main` at `181f8e8`, published tag `v0.1.0`, development source `0.2.0`, and working GitHub Pages at `https://jyothiprajith1323.github.io/codex-advisor/`. The dedicated local branch is `feat/ternrelay-migration`. The pre-existing untracked workstation audit remains local and untouched. No configuration, license, release or Git history was replaced.
 
 | Surface | Current product-owned names and paths | Migration requirement |

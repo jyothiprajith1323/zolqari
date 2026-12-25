@@ -2,22 +2,22 @@
 import { architecture } from '../data/product';
 ---
   <section class="wrap section" id="architecture" aria-labelledby="architecture-title">
-    <div class="section-head"><div><p class="eyebrow"><span></span> How it works</p><h2 id="architecture-title">Follow the route.</h2></div>
-      <p>Select a stage to see what the advisor evaluates and what the parent session owns.</p></div>
+    <div class="section-head"><div><p class="eyebrow">How it decides</p><h2 id="architecture-title">From task to first check.</h2></div>
+      <p>Select a stage to see what the planner evaluates and what your Codex session owns.</p></div>
     <ol class="routing-steps" id="routing-steps">
-      {architecture.map((step, i) => <li style={`--step:${i}`}>
+      {architecture.map((step, i) => <li>
         <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-detail" data-stage={i}>
-          <span class="node-dot" aria-hidden="true"></span>{step.title}</button>
+          <span class="node-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{step.title}</button>
       </li>)}
     </ol>
     <div class="node-detail" id="node-detail" aria-live="polite"><strong>{architecture[0].title}</strong><p>{architecture[0].detail}</p></div>
     <script type="application/json" id="architecture-data" set:html={JSON.stringify(architecture).replaceAll('<', '\\u003c')} />
-    <noscript><ol>{architecture.map((step) => <li><strong>{step.title}</strong> {step.detail}</li>)}</ol></noscript>
+    <noscript><ol class="noscript-steps">{architecture.map((step) => <li><strong>{step.title}</strong> {step.detail}</li>)}</ol></noscript>
   </section>
 <script>
   const data = document.querySelector('#architecture-data');
   const detail = document.querySelector('#node-detail');
-  const stages = [...document.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+  const stages = [...document.querySelectorAll<HTMLButtonElement>('#routing-steps [data-stage]')];
   const nodes: { title: string; detail: string }[] = JSON.parse(data?.textContent ?? '[]');
   for (const button of stages) button.addEventListener('click', () => {
     const node = nodes[Number(button.dataset.stage)];

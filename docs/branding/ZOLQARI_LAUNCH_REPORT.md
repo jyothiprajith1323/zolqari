@@ -1,5 +1,7 @@
 # Zolqari launch checkpoint
 
+> **Superseded (2026-12-24).** Historical record from before publication. The repository was renamed and the site is live at https://zolqari.pages.dev/. For current status, see [deployment](../deployment.md) and the [launch kit](../launch/README.md).
+
 **Status:** Local branding complete. Production publication is on hold at the project owner's direction until the outstanding registry results are available.
 
 | Deliverable | Status and evidence |

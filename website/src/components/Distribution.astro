@@ -1,21 +1,22 @@
 ---
-import { product, sourceVersion } from '../data/product';
+import { checksumsUrl, product, releaseAssets, releaseUrl } from '../data/product';
 
-const base = import.meta.env.BASE_URL;
-const packages = [
-  ['full', 'Full installation', 'Managed install, update and uninstall with the standalone skill.'],
-  ['skill', 'Standalone skill', 'Portable Codex skill with the bundled planner and handoff reference.'],
-  ['companion', 'Terminal companion', 'Bash and Python planner without skill activation.'],
-  ['native', 'Native plugin marketplace', 'Local Codex marketplace archive for compatible clients.'],
-  ['agensi', 'Agensi test package', 'One SKILL.md and one self-contained optional Python script.'],
-];
+interface Props { heading?: 'h2' | 'h3'; }
+const { heading = 'h2' } = Astro.props;
+const Heading = heading;
 ---
-<section class="doc-section" id="downloads">
-  <h2>Distribution packages</h2>
-  <p>These archives are v{sourceVersion}. Checksums and release notes are in the <a href={product.repository + '/releases'}>public release history</a>.</p>
-  <div class="package-list">
-    {packages.map(([kind, name, description]) => <article><h3>{name}</h3><p>{description}</p>
-      <a download href={`${base}downloads/codex-advisor-${kind}-${sourceVersion}.zip`}>Download {name} ZIP</a>
-    </article>)}
-  </div>
+<section class="doc-section downloads" id="downloads" data-testid="downloads" aria-labelledby="downloads-title">
+  <Heading id="downloads-title">Distribution packages</Heading>
+  <p>Archives attached to the published <a href={releaseUrl}>v{product.publishedRelease} release</a> on GitHub. Verify them in the download directory with
+    <code>sha256sum --check --ignore-missing SHA256SUMS</code>.</p>
+  <ul class="package-list">
+    {releaseAssets.map((asset) => <li data-package={asset.kind}>
+      <div><strong>{asset.name}</strong><p>{asset.detail}</p></div>
+      <a href={asset.href}>Download {asset.name} ZIP <span class="file">{asset.file}</span></a>
+    </li>)}
+    <li data-package="checksums">
+      <div><strong>Checksums</strong><p>SHA-256 sums for the archives above.</p></div>
+      <a href={checksumsUrl}>Download SHA256SUMS</a>
+    </li>
+  </ul>
 </section>

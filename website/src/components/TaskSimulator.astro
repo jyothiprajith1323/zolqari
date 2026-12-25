@@ -1,0 +1,285 @@
+---
+import { simulate } from '../lib/simulate.mjs';
+import { describe, examples, planText, toInput } from '../lib/explain.mjs';
+
+interface Props { advanced?: boolean; }
+const { advanced = false } = Astro.props;
+const first = examples[0];
+const input = toInput({ task: first.text, consequential: false, repeated: false });
+const view = describe(input, simulate(input));
+const fields = [
+  ['category', 'Category'], ['risk', 'Risk'], ['effort', 'Suggested effort'], ['check', 'First check'], ['next', 'Next step'],
+] as const;
+---
+<section class="sim" id="try" data-testid="simulator" data-advanced={advanced ? 'true' : 'false'} aria-labelledby="sim-title">
+  <div class="sim-head">
+    <h2 id="sim-title">Try a task</h2>
+    <p class="sim-note" data-testid="simulation-label">Local simulation — runs in your browser; no model is called and nothing is sent.</p>
+  </div>
+  <div class="sim-body">
+    <fieldset class="sim-examples" data-testid="example-picker">
+      <legend>Example task</legend>
+      <div class="segmented">
+        {examples.map((example, index) => <label>
+          <input type="radio" name="sim-example" value={example.id} id={`example-${example.id}`} data-text={example.text}
+            data-testid={`example-${example.id}`} checked={index === 0} />
+          <span>{example.label}</span>
+        </label>)}
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="task-input">Task objective</label>
+      <textarea id="task-input" data-testid="task-input" rows="2" maxlength="4000" spellcheck="false" autocomplete="off"
+        aria-describedby="task-hint">{first.text}</textarea>
+      <p class="hint" id="task-hint">Edit the text or write your own. It stays on this page.</p>
+    </div>
+    <div class="sim-toggles">
+      <label class="switch" for="toggle-consequential">
+        <input type="checkbox" id="toggle-consequential" data-testid="toggle-consequential" role="switch" />
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Consequential <small>Touches security, authentication or access. Same as the planner’s <code>--category security</code>.</small></span>
+      </label>
+      <label class="switch" for="toggle-repeated">
+        <input type="checkbox" id="toggle-repeated" data-testid="toggle-repeated" role="switch" />
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Same failure after a correction <small>The fix was applied and the same check still fails.</small></span>
+      </label>
+    </div>
+    {advanced && <details class="sim-advanced" data-testid="advanced-inputs">
+      <summary>More policy inputs</summary>
+      <div class="fields">
+        <div class="field"><label for="sim-mode">Operating mode</label>
+          <select id="sim-mode" data-testid="mode-select">
+            <option value="auto">Auto · choose per task</option><option value="balanced">Balanced</option>
+            <option value="economy">Economy</option><option value="quality">Quality</option><option value="conservation">Conservation</option>
+          </select>
+        </div>
+        <div class="field"><label for="sim-remaining">Remaining usage (you supply it)</label>
+          <select id="sim-remaining" data-testid="remaining-select">
+            <option value="-1">Not supplied</option><option value="80">80%</option><option value="45">45%</option>
+            <option value="23">23%</option><option value="12">12%</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">The planner never reads account quotas. It uses a percentage only when you pass one.</p>
+    </details>}
+    <div class="sim-result" data-testid="result" role="region" aria-labelledby="result-title">
+      <h3 id="result-title" class="label">Suggestion</h3>
+      <p class="sim-empty" id="sim-empty" data-testid="empty-state" hidden>Describe a task, or pick an example, to see a suggestion.</p>
+      <dl class="sim-fields">
+        {fields.map(([key, name]) => <div class={`sim-field sim-field-${key}`} data-field={key}>
+          <dt>{name}</dt><dd data-result={key} data-testid={`result-${key}`}>{view[key]}</dd>
+        </div>)}
+      </dl>
+      <p class="sim-reason"><strong>Why</strong> <span data-result="reason" data-testid="result-reason">{view.reason}</span></p>
+      <p class="sim-why" id="sim-why" data-testid="change-explanation" hidden></p>
+      <div class="sim-actions">
+        <button type="button" class="button small" id="copy-plan" data-testid="copy-plan" hidden>Copy plan</button>
+        <button type="button" class="button small quiet" id="sim-reset" data-testid="reset" hidden>Reset</button>
+        <span class="copy-status" id="copy-status" data-testid="copy-status" role="status"></span>
+      </div>
+      <details class="plan-details" id="plan-details">
+        <summary>Plan text</summary>
+        <pre id="plan-text" data-testid="plan-text" tabindex="0">{planText(first.text, view)}</pre>
+      </details>
+    </div>
+    <p class="error" id="sim-error" data-testid="error" role="alert"></p>
+    <p class="sr-only" id="route-announcement" data-testid="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="hint">JavaScript is off, so this shows the suggestion for the typo example. The install commands on this site work without it.</p></noscript>
+  </div>
+</section>
+<script>
+  import { copyOrSelect } from '../lib/copy';
+
+  type Explain = typeof import('../lib/explain.mjs');
+  type View = ReturnType<Explain['describe']>;
+  type Cause = 'consequential' | 'repeated' | 'task' | 'reset' | 'options';
+
+  const root = document.querySelector<HTMLElement>('#try');
+  const task = document.querySelector<HTMLTextAreaElement>('#task-input');
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="sim-example"]')];
+  const consequential = document.querySelector<HTMLInputElement>('#toggle-consequential');
+  const repeated = document.querySelector<HTMLInputElement>('#toggle-repeated');
+  const mode = document.querySelector<HTMLSelectElement>('#sim-mode');
+  const remaining = document.querySelector<HTMLSelectElement>('#sim-remaining');
+  const empty = document.querySelector<HTMLElement>('#sim-empty');
+  const why = document.querySelector<HTMLElement>('#sim-why');
+  const error = document.querySelector<HTMLElement>('#sim-error');
+  const live = document.querySelector<HTMLElement>('#route-announcement');
+  const copy = document.querySelector<HTMLButtonElement>('#copy-plan');
+  const reset = document.querySelector<HTMLButtonElement>('#sim-reset');
+  const copyStatus = document.querySelector<HTMLElement>('#copy-status');
+  const plan = document.querySelector<HTMLElement>('#plan-text');
+  const planDetails = document.querySelector<HTMLDetailsElement>('#plan-details');
+  const outputs = [...(root?.querySelectorAll<HTMLElement>('[data-result]') ?? [])];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const allowedExamples = new Set(radios.map((radio) => radio.value));
+
+  let engine: Promise<[typeof import('../lib/simulate.mjs'), Explain]> | undefined;
+  let previous: View | undefined;
+  let request = 0;
+  let typingTimer: number | undefined;
+  let copyTimer: number | undefined;
+
+  function loadEngine() {
+    return engine ??= Promise.all([import('../lib/simulate.mjs'), import('../lib/explain.mjs')]).catch((reason: unknown) => {
+      engine = undefined;
+      throw reason;
+    });
+  }
+
+  function syncExampleParam(id: string | null) {
+    const url = new URL(location.href);
+    if (id && allowedExamples.has(id)) url.searchParams.set('example', id);
+    else url.searchParams.delete('example');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function selectedExample() {
+    return radios.find((radio) => radio.checked && radio.dataset.text === task?.value) ?? null;
+  }
+
+  function highlight(keys: string[]) {
+    for (const field of root?.querySelectorAll<HTMLElement>('[data-field]') ?? []) {
+      const changed = keys.includes(field.dataset.field ?? '');
+      field.toggleAttribute('data-changed', changed);
+      if (!changed || reduceMotion.matches) continue;
+      field.classList.remove('flash');
+      void field.offsetWidth;
+      field.classList.add('flash');
+    }
+  }
+
+  async function update(cause: Cause) {
+    if (!task || !live || !error || !empty || !why || !plan || !copy) return;
+    const current = ++request;
+    const text = task.value.trim();
+    if (!text) {
+      empty.hidden = false;
+      for (const output of outputs) output.textContent = '—';
+      plan.textContent = '';
+      copy.disabled = true;
+      why.hidden = true;
+      highlight([]);
+      previous = undefined;
+      error.textContent = '';
+      window.clearTimeout(typingTimer);
+      live.textContent = 'No task entered. Describe a task or pick an example.';
+      return;
+    }
+    let modules: Awaited<ReturnType<typeof loadEngine>>;
+    try {
+      modules = await loadEngine();
+    } catch {
+      if (current === request) error.textContent = 'The local simulation could not load. Reload the page to try again.';
+      return;
+    }
+    if (current !== request) return;
+    const [{ simulate }, explain] = modules;
+    error.textContent = '';
+    empty.hidden = true;
+    copy.disabled = false;
+    const state = {
+      task: text, consequential: Boolean(consequential?.checked), repeated: Boolean(repeated?.checked),
+      mode: mode?.value, remaining: remaining ? Number(remaining.value) : undefined,
+    };
+    const run = (value: typeof state) => {
+      const input = explain.toInput(value);
+      return explain.describe(input, simulate(input));
+    };
+    const view = run(state);
+    for (const output of outputs) output.textContent = view[output.dataset.result as keyof View] ?? '';
+    plan.textContent = explain.planText(text, view);
+    // The server rendered the first suggestion, so the first toggle derives its baseline by undoing itself.
+    const before = previous ?? (cause === 'consequential' || cause === 'repeated'
+      ? run({ ...state, [cause]: !state[cause] }) : undefined);
+    previous = view;
+    if (before && (cause === 'consequential' || cause === 'repeated')) {
+      const toggle = cause === 'consequential' ? consequential : repeated;
+      const change = explain.explainChange(cause, Boolean(toggle?.checked), before, view);
+      why.textContent = change.text;
+      why.hidden = false;
+      highlight(change.changed);
+      live.textContent = change.text;
+      return;
+    }
+    const changed = before ? (Object.keys(explain.fieldNames) as (keyof View)[]).filter((key) => before[key] !== view[key]) : [];
+    why.hidden = true;
+    highlight(cause === 'reset' ? [] : changed);
+    const summary = `Suggestion: ${view.category}, ${view.risk.toLowerCase()} risk, ${view.effort.toLowerCase()} effort. ${view.next}.`;
+    if (cause === 'task') {
+      window.clearTimeout(typingTimer);
+      typingTimer = window.setTimeout(() => { live.textContent = summary; }, 900);
+    } else live.textContent = cause === 'reset' ? `Reset to the typo example. ${summary}` : summary;
+  }
+
+  function chooseExample(id: string) {
+    const radio = radios.find((item) => item.value === id);
+    if (!radio || !task) return false;
+    radio.checked = true;
+    task.value = radio.dataset.text ?? '';
+    return true;
+  }
+
+  if (root && task) {
+    if (copy) copy.hidden = false;
+    if (reset) reset.hidden = false;
+    const warm = () => { void loadEngine().catch(() => {}); };
+    root.addEventListener('focusin', warm, { once: true });
+    root.addEventListener('pointerenter', warm, { once: true });
+
+    for (const radio of radios) radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      task.value = radio.dataset.text ?? '';
+      syncExampleParam(radio.value);
+      void update('options');
+    });
+    task.addEventListener('input', () => {
+      const match = radios.find((radio) => radio.dataset.text === task.value);
+      for (const radio of radios) radio.checked = radio === match;
+      syncExampleParam(match?.value ?? null);
+      void update('task');
+    });
+    consequential?.addEventListener('change', () => { void update('consequential'); });
+    repeated?.addEventListener('change', () => { void update('repeated'); });
+    mode?.addEventListener('change', () => { void update('options'); });
+    remaining?.addEventListener('change', () => { void update('options'); });
+
+    reset?.addEventListener('click', () => {
+      chooseExample(radios[0]?.value ?? '');
+      if (consequential) consequential.checked = false;
+      if (repeated) repeated.checked = false;
+      if (mode) mode.value = 'auto';
+      if (remaining) remaining.value = '-1';
+      syncExampleParam(null);
+      void update('reset');
+    });
+
+    copy?.addEventListener('click', async () => {
+      if (!plan || !copyStatus || !plan.textContent) return;
+      const wasOpen = planDetails?.open ?? true;
+      if (planDetails) planDetails.open = true;
+      const result = await copyOrSelect(plan.textContent, plan);
+      if (result === 'copied') {
+        if (planDetails) planDetails.open = wasOpen;
+        copy.textContent = 'Copied';
+        copyStatus.textContent = 'Plan copied to the clipboard.';
+      } else {
+        copy.textContent = 'Text selected';
+        copyStatus.textContent = 'Clipboard unavailable. The plan text is selected: press Ctrl+C or ⌘C to copy it.';
+      }
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => { copy.textContent = 'Copy plan'; copyStatus.textContent = ''; }, 4000);
+    });
+
+    const requested = new URL(location.href).searchParams.get('example');
+    if (requested && allowedExamples.has(requested) && requested !== selectedExample()?.value) {
+      if (chooseExample(requested)) void update('options');
+    } else if (requested && !allowedExamples.has(requested)) syncExampleParam(null);
+    else if (task.value !== radios[0]?.dataset.text || consequential?.checked || repeated?.checked) {
+      // Restored form state (back/forward cache or autofill) differs from the server render.
+      for (const radio of radios) radio.checked = radio.dataset.text === task.value;
+      void update('options');
+    }
+  }
+</script>
