@@ -23,7 +23,7 @@ The browser suite covers: the hero and actions; each example's category, risk, e
 
 ## Known limitations
 
-- **Font swap shift.** Metric-matched fallback faces remove the hero layout shift at most widths (0 px at 14 of 16 measured widths from 320 to 1920 px). Near about 380 px and 480 px, the hero can still move by 27–70 px when the web fonts arrive, because a heading line wraps differently. The browser test checks 320, 375, 390, 412 and 768 px.
+- **Font swap shift.** Fixed after this report: the hero reserves the taller of the fallback and web-font wraps, so a sweep of every 4 px from 320 to 1023 px measured no movement. The browser test checks 320, 375, 390, 412 and 768 px.
 - **Lighthouse.** Not run for this release; no performance figures are claimed.
 - **Install commands.** The four Codex CLI skill variants shown in the selector (user-wide or one project, skill only or persistent guidance) were run end to end in a throwaway home directory on WSL with Codex 0.179.0. In every variant, the dry run wrote no files, and install, `plan`, `doctor`, update and uninstall all exited 0 with no skill left behind. The experimental native plugin variant was not executed, because its commands change the real Codex plugin configuration.
 - **Custom domain.** `zolqari.is-a.software` is pending (see [deployment](deployment.md#custom-domain)).
@@ -42,7 +42,7 @@ Production deployment of merge commit `5db6d25` (pull request 6), with productio
 | Nine sitemap routes (`/`, `/docs/`, `/playground/`, `/install/`, `/compatibility/`, `/architecture/`, `/changelog/`, `/marketplace/`, `/privacy/`) plus `sitemap.xml` and `robots.txt` | HTTP 200 on both `zolqari.is-a.software` and the `zolqari.pages.dev` fallback |
 | Unknown route | 404 on both hosts |
 | Canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, sitemap `<loc>`, robots `Sitemap:` | All `https://zolqari.is-a.software/...`, including pages served from the fallback host |
-| Security headers | CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` present. `Strict-Transport-Security` is not sent |
+| Security headers | CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` present. `Strict-Transport-Security` (one year, subdomains, no preload) added after this report |
 | Downloads | Five legacy `/downloads/` archives and the GitHub release assets match the v0.2.0 `SHA256SUMS` |
 | Browser suite on the production configuration | 47/47 (axe in both themes, seven widths, no-JavaScript, keyboard, clipboard fallback, 404) |
 
