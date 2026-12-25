@@ -9,7 +9,7 @@
 
 Zolqari is an advisory, open-source skill and terminal planner, compatible with Codex CLI. It classifies a task description and returns a category, a risk level, a suggested reasoning effort, a first verification check, and a bounded next step after a failed correction. It runs locally, makes no model calls, and does not switch models or run anything for you.
 
-Current stable release: v0.2.0 · [Website](https://zolqari.pages.dev/) · [Playground](https://zolqari.pages.dev/playground/) · [Releases](https://github.com/jyothiprajith1323/zolqari/releases) · [Documentation](docs/README.md)
+Current stable release: v0.2.0 · [Website](https://zolqari.is-a.software/) · [Playground](https://zolqari.is-a.software/playground/) · [Releases](https://github.com/jyothiprajith1323/zolqari/releases) · [Documentation](docs/README.md)
 
 [![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/zolqari.sourcepage.io.json&style=flat-square)](https://zolqari.sourcepage.io/)
 

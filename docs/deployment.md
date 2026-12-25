@@ -12,8 +12,8 @@ This page replaces the older notes in [`branding/HOSTING_AND_ROLLBACK.md`](brand
 | Framework preset | Astro |
 | Build command | `npm ci --ignore-scripts && npm run typecheck && npm test && npm run build` |
 | Output directory | `dist`, relative to `website` |
-| Environment variables | `ADVISOR_SITE_URL=https://zolqari.pages.dev/` (with the trailing slash), `NODE_VERSION=24.22.3`, `PYTHON_VERSION=3.13.3`, `SKIP_DEPENDENCY_INSTALL=1`, `ASTRO_TELEMETRY_DISABLED=1` |
-| Canonical public URL | https://zolqari.pages.dev/ (playground at `/playground/`) |
+| Environment variables | `ADVISOR_SITE_URL=https://zolqari.is-a.software/` (with the trailing slash), `NODE_VERSION=24.22.3`, `PYTHON_VERSION=3.13.3`, `SKIP_DEPENDENCY_INSTALL=1`, `ASTRO_TELEMETRY_DISABLED=1` |
+| Canonical public URL | https://zolqari.is-a.software/ (playground at `/playground/`); https://zolqari.pages.dev/ stays available as the fallback |
 
 The build needs the whole checkout, not only `website/`. `export.py` reads the Python planner, `marketplace/` and the packaging scripts. Cloudflare builds every push to `main`. Branch previews follow the project's preview setting in the dashboard. No deploy credentials are stored in this repository. These settings were recorded in [`branding/PRODUCTION_VERIFICATION.md`](branding/PRODUCTION_VERIFICATION.md) and `branding/DEPLOYMENT_READINESS.md`. Check them against the dashboard before you change anything.
 
