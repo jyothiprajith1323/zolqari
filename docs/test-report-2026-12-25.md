@@ -25,6 +25,6 @@ The browser suite covers: the hero and actions; each example's category, risk, e
 
 - **Font swap shift.** Metric-matched fallback faces remove the hero layout shift at most widths (0 px at 14 of 16 measured widths from 320 to 1920 px). Near about 380 px and 480 px, the hero can still move by 27–70 px when the web fonts arrive, because a heading line wraps differently. The browser test checks 320, 375, 390, 412 and 768 px.
 - **Lighthouse.** Not run for this release; no performance figures are claimed.
-- **Install commands.** The selector renders every variant from the documented commands. Each command was not executed end to end in a clean home directory for this report.
+- **Install commands.** The four Codex CLI skill variants shown in the selector (user-wide or one project, skill only or persistent guidance) were run end to end in a throwaway home directory on WSL with Codex 0.179.0. In every variant, the dry run wrote no files, and install, `plan`, `doctor`, update and uninstall all exited 0 with no skill left behind. The experimental native plugin variant was not executed, because its commands change the real Codex plugin configuration.
 - **Custom domain.** `zolqari.is-a.software` is pending (see [deployment](deployment.md#custom-domain)).
 - **macOS website build.** Not run; CI runs the website jobs on Ubuntu only.
