@@ -24,7 +24,7 @@ The browser suite covers: the hero and actions; each example's category, risk, e
 ## Known limitations
 
 - **Font swap shift.** Fixed after this report: the hero reserves the taller of the fallback and web-font wraps, so a sweep of every 4 px from 320 to 1023 px measured no movement. The browser test checks 320, 375, 390, 412 and 768 px.
-- **Lighthouse.** Not run for this release; no performance figures are claimed.
+- **Lighthouse.** Not run before the release; see the production measurements below.
 - **Install commands.** The four Codex CLI skill variants shown in the selector (user-wide or one project, skill only or persistent guidance) were run end to end in a throwaway home directory on WSL with Codex 0.179.0. In every variant, the dry run wrote no files, and install, `plan`, `doctor`, update and uninstall all exited 0 with no skill left behind. The experimental native plugin variant was not executed, because its commands change the real Codex plugin configuration.
 - **Custom domain.** `zolqari.is-a.software` is pending (see [deployment](deployment.md#custom-domain)).
 - **macOS website build.** Not run; CI runs the website jobs on Ubuntu only.
@@ -55,3 +55,14 @@ Three runs against `https://zolqari.is-a.software/`. Medians:
 | 52 | 100 | 100 | 100 | 2.4 s | 3.7 s | 2.5 s | 0 |
 
 The runs used a shared two-core machine with a load average of about 4.5 to 6, so the performance numbers are noisy. Three runs on the previous production deployment, from the same machine and session, scored 26, 60 and 73 (median 60). These figures support no before-and-after performance claim. Rerun on an idle machine before quoting any of them.
+
+### Google PageSpeed Insights (2026-12-26)
+
+After the rebrand (pull request 10) and the HSTS, font-shift and motion changes (pull request 11), the owner ran PageSpeed Insights against `https://zolqari.is-a.software/` through the PageSpeed Insights API. Google runs these tests on its own servers, so they are not affected by local machine load.
+
+| Run | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile (three runs, identical) | 100 | 100 | 100 | 100 | 0.9 s | 0 ms | 0 |
+| Desktop (one run) | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0.001 |
+
+These are lab results for the home page on one day, not field data from real visitors. Results can change with Google's test conditions and with later site changes.
